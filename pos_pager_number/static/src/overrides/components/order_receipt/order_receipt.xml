@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates id="template" xml:space="preserve">
+    <!-- Added at the END of 'pos-receipt-contact', a div of point_of_sale's own base
+         ReceiptHeader template. The Saudi/GCC localization (l10n_gcc_pos) inserts its
+         "Simplified Tax Invoice" title AFTER this div, so the pager number is always
+         above that title, whatever order the two modules are loaded in, and the
+         module needs no localization. -->
+    <t t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-receipt-contact')]" position="inside">
+            <div t-if="props.data.pager_number" class="pager-number-display">
+                <div class="pager-number-label">رقم جهاز النداء / Pager Number</div>
+                <div class="pager-number-value" t-esc="props.data.pager_number"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
