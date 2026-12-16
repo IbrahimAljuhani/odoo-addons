@@ -27,8 +27,23 @@
 
 ### مع InstallOdooScript
 
-على سيرفر مثبّت بـ [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript)،
-الخطوة 1 هي الأوامر التالية. استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
+على سيرفر مثبّت بـ [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript)
+من الإصدار 3.3.0، يكفي أمر واحد: يعرض موديلات إصدارك، ويأخذ نسخة احتياطية من القاعدة،
+ويثبّت الموديل، ويرجع كل شيء إن فشل.
+
+</div>
+
+```bash
+sudo odoo-manage addons --instance prod                                          # القائمة
+sudo odoo-manage addons --instance prod --install MODULE_NAME --db mycompany      # التثبيت
+sudo odoo-manage addons --instance prod --update                                 # التحديثات
+```
+
+<div dir="rtl">
+
+وهو في القائمة أيضاً: `sudo odoo-manage` ثم **Modules & Updates** ثم **Add modules from odoo-addons**.
+
+ استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
 
 </div>
 
