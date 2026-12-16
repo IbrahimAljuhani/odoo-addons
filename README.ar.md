@@ -12,7 +12,7 @@
 
 | الموديل | ماذا يفعل | الإصدار |
 |---|---|---|
-| *(قريباً)* | | |
+| [pos_pager_number](pos_pager_number/README.ar.md) | نقطة البيع: يسجّل رقم جهاز نداء العميل في الطلب ويطبعه بخط كبير على الفاتورة | `18.0.1.1.0` |
 
 رقم إصدار الموديل يبدأ بإصدار Odoo. مثلاً `18.0.1.2.0` يعني الإصدار 1.2.0 من الموديل لـ Odoo 18.
 
@@ -27,8 +27,23 @@
 
 ### مع InstallOdooScript
 
-على سيرفر مثبّت بـ [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript)،
-الخطوة 1 هي الأوامر التالية. استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
+على سيرفر مثبّت بـ [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript)
+من الإصدار 3.3.0، يكفي أمر واحد: يعرض موديلات إصدارك، ويأخذ نسخة احتياطية من القاعدة،
+ويثبّت الموديل، ويرجع كل شيء إن فشل.
+
+</div>
+
+```bash
+sudo odoo-manage addons --instance prod                                          # القائمة
+sudo odoo-manage addons --instance prod --install MODULE_NAME --db mycompany      # التثبيت
+sudo odoo-manage addons --instance prod --update                                 # التحديثات
+```
+
+<div dir="rtl">
+
+وهو في القائمة أيضاً: `sudo odoo-manage` ثم **Modules & Updates** ثم **Add modules from odoo-addons**.
+
+في الإصدارات الأقدم، الخطوة 1 هي الأوامر التالية. استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
 
 </div>
 

@@ -9,7 +9,7 @@ the other versions: [main branch](../../tree/main).
 
 | Module | What it does | Version |
 |---|---|---|
-| *(coming soon)* | | |
+| [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `18.0.1.1.0` |
 
 Module versions start with the Odoo version: `18.0.1.2.0` is module version 1.2.0
 for Odoo 18.
@@ -27,8 +27,20 @@ Try a module on a copy of your database before installing it on your live databa
 ### With InstallOdooScript
 
 On a server installed with
-[InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript), step 1 is
-the commands below. Replace `prod` with your instance and `MODULE_NAME` with the
+[InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript) 3.3.0 or
+later, one command does everything: it lists the modules for your Odoo version, backs
+up the database, installs the module and rolls back if anything fails.
+
+```bash
+sudo odoo-manage addons --instance prod                                          # list
+sudo odoo-manage addons --instance prod --install MODULE_NAME --db mycompany      # install
+sudo odoo-manage addons --instance prod --update                                 # updates
+```
+
+It is also in the menu: `sudo odoo-manage` → **Modules & Updates** → **Add modules
+from odoo-addons**.
+
+On older versions, step 1 is the commands below. Replace `prod` with your instance and `MODULE_NAME` with the
 module:
 
 ```bash
