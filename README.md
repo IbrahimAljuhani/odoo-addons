@@ -27,8 +27,20 @@ Try a module on a copy of your database before installing it on your live databa
 ### With InstallOdooScript
 
 On a server installed with
-[InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript), step 1 is
-the commands below. Replace `prod` with your instance and `MODULE_NAME` with the
+[InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript) 3.3.0 or
+later, one command does everything: it lists the modules for your Odoo version, backs
+up the database, installs the module and rolls back if anything fails.
+
+```bash
+sudo odoo-manage addons --instance prod                                          # list
+sudo odoo-manage addons --instance prod --install MODULE_NAME --db mycompany      # install
+sudo odoo-manage addons --instance prod --update                                 # updates
+```
+
+It is also in the menu: `sudo odoo-manage` → **Modules & Updates** → **Add modules
+from odoo-addons**.
+
+ Replace `prod` with your instance and `MODULE_NAME` with the
 module:
 
 ```bash
