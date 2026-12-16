@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Never commit secrets or local data
+.env
+*.env
+*.pem
+*.key
+*.dump
+*.sql
+*.zip
