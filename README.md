@@ -1,85 +1,66 @@
-# odoo-addons
+# odoo-addons — Odoo 18 (`18.0`)
 
-**Odoo modules for self-hosted servers**, by Ibrahim Aljuhani.
+Modules for **Odoo 18**, by Ibrahim Aljuhani. About the project and the other
+versions: [main branch](../../tree/main).
 
 [العربية](#العربية) · Website: [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · Contact: info@ia.sa
 
-## About the project
-
-Small, focused Odoo modules that solve everyday needs on servers you run yourself.
-Every module is:
-
-- **Open source** under LGPL-3, so you can read all of it before installing.
-- **Made for each Odoo version separately**, never one copy forced onto all versions.
-- **Tested on a real server** installed with
-  [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript), the
-  companion toolkit that installs, backs up and updates Odoo.
-- **Free of trackers and outside calls.** A module does not send your data anywhere
-  unless that is its stated purpose.
-
-## Choose your Odoo version
-
-This branch (`main`) only introduces the project. **The modules are in the branch of
-your Odoo version:**
-
-| Odoo | Branch |
-|---|---|
-| Odoo 20 | [`20.0`](../../tree/20.0) |
-| Odoo 19 | [`19.0`](../../tree/19.0) |
-| Odoo 18 | [`18.0`](../../tree/18.0) |
-| Odoo 17 | [`17.0`](../../tree/17.0) |
-
-Not sure which version you run? On a server installed with InstallOdooScript:
-`sudo odoo-manage list`.
-
 ## Modules
 
-| Module | What it does | 17 | 18 | 19 | 20 |
-|---|---|:-:|:-:|:-:|:-:|
-| *(coming soon)* | | | | | |
+| Module | What it does | Version |
+|---|---|---|
+| *(coming soon)* | | |
 
-The installation steps are in each branch's README.
+Module versions start with the Odoo version: `18.0.1.2.0` is module version 1.2.0
+for Odoo 18.
 
-## Security
+## Install
 
-Report a vulnerability privately to **info@ia.sa**, not in a public issue. Security
-notices are published on [odoo.ia.sa/news](https://odoo.ia.sa/en/news/).
+On a server installed with
+[InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript). Replace
+`prod` with your instance and `MODULE_NAME` with the module:
 
-## License
+```bash
+git clone --depth 1 -b 18.0 https://github.com/IbrahimAljuhani/odoo-addons.git /tmp/odoo-addons
+sudo cp -r /tmp/odoo-addons/MODULE_NAME /prod/custom/addons/
+sudo chown -R prod:prod /prod/custom/addons/MODULE_NAME
+sudo systemctl restart prod-server
+rm -rf /tmp/odoo-addons
+```
 
-[LGPL-3.0](LICENSE). Independent project, not affiliated with Odoo S.A. "Odoo" is a
-trademark of Odoo S.A.
+Then in Odoo:
+1. Turn on developer mode (`?debug=1`).
+2. Go to **Apps → Update Apps List**.
+3. Remove the "Apps" filter, search for the module and install it.
+
+**Update** a module later: copy the new folder the same way, then run
+`sudo odoo-manage update-modules --instance prod --modules MODULE_NAME`. It takes a
+backup first and rolls back if the update fails.
+
+Try a module on a copy of your database first:
+`sudo odoo-manage duplicate --instance prod --db mydb --to mydb_test --neutralize`.
+
+## Security and license
+
+- **Vulnerabilities:** report them privately to info@ia.sa, not in a public issue.
+- **License:** [LGPL-3.0](LICENSE).
+- **Independence:** an independent project, not affiliated with Odoo S.A.
 
 ---
 
 ## العربية
 
-**موديلات Odoo للسيرفرات التي تديرها بنفسك**، من إعداد إبراهيم الجهني.
+موديلات **Odoo 18** من إعداد إبراهيم الجهني. التعريف بالمشروع وبقية الإصدارات في
+[الفرع الرئيسي](../../tree/main).
 
-الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: info@ia.sa
+### التثبيت
 
-### عن المشروع
+الأوامر في قسم Install أعلاه. استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل. ثم في Odoo:
+1. فعّل وضع المطوّر (`?debug=1`).
+2. اذهب إلى **التطبيقات ← تحديث قائمة التطبيقات**.
+3. احذف فلتر «التطبيقات»، وابحث عن الموديل وثبّته.
 
-موديلات صغيرة ومحددة، تحل احتياجات يومية على سيرفرات Odoo التي تديرها بنفسك. كل موديل:
+**جرّب أولاً على نسخة من قاعدة البيانات.** وللتحديث لاحقاً استخدم
+`odoo-manage update-modules`: يأخذ نسخة احتياطية قبل التحديث، ويرجع كل شيء كما كان إذا فشل.
 
-- **مفتوح المصدر** بترخيص LGPL-3، فتستطيع قراءة كوده كاملاً قبل تثبيته.
-- **مكتوب لكل إصدار من Odoo على حدة**، لا نسخة واحدة تُفرض على كل الإصدارات.
-- **مُختبر على سيرفر حقيقي** مثبّت بـ
-  [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript)، الأداة المرافقة
-  التي تثبّت Odoo وتنسخه احتياطياً وتحدّثه.
-- **بلا تتبّع ولا اتصالات خارجية.** لا يرسل الموديل بياناتك إلى أي مكان، إلا إن كان هذا هو
-  غرضه المعلن.
-
-### اختر إصدار Odoo
-
-هذا الفرع (`main`) للتعريف فقط. **الموديلات في فرع إصدارك:** `20.0`، أو `19.0`، أو
-`18.0`، أو `17.0`. تجد الروابط في الجدول أعلاه.
-
-لا تعرف إصدارك؟ على سيرفر مثبّت بـ InstallOdooScript شغّل: `sudo odoo-manage list`.
-
-### الأمان والترخيص
-
-- **الثغرات:** أبلغ عنها بشكل خاص على **info@ia.sa**، وليس في Issue عام.
-- **التنبيهات الأمنية:** تُنشر في [odoo.ia.sa/news](https://odoo.ia.sa/news/).
-- **الترخيص:** LGPL-3.0.
-- **الاستقلالية:** مشروع مستقل، غير تابع لشركة Odoo S.A.
+الثغرات: أبلغ عنها بشكل خاص على info@ia.sa. مشروع مستقل، غير تابع لشركة Odoo S.A.
