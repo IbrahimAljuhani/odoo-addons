@@ -1,0 +1,55 @@
+<div dir="rtl">
+
+# odoo-addons — Odoo 19 (`19.0`)
+
+**موديلات Odoo 19 مفتوحة المصدر**
+
+المطوّر: إبراهيم الجهني · [English](README.md) · الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: info@ia.sa
+
+التعريف بالمشروع وبقية الإصدارات في [الفرع الرئيسي](../../tree/main/README.ar.md).
+
+## الموديلات
+
+| الموديل | ماذا يفعل | الإصدار |
+|---|---|---|
+| *(قريباً)* | | |
+
+رقم إصدار الموديل يبدأ بإصدار Odoo. مثلاً `19.0.1.2.0` يعني الإصدار 1.2.0 من الموديل لـ Odoo 19.
+
+## التثبيت
+
+1. **انسخ مجلد الموديل** إلى أحد مجلدات `addons_path` في Odoo، ثم أعد تشغيل Odoo.
+2. في Odoo فعّل **وضع المطوّر** (`?debug=1`).
+3. اذهب إلى **التطبيقات ← تحديث قائمة التطبيقات**.
+4. احذف فلتر «التطبيقات»، وابحث عن الموديل وثبّته.
+
+جرّب الموديل على نسخة من قاعدة البيانات قبل تثبيته على قاعدتك الفعلية.
+
+### مع InstallOdooScript
+
+على سيرفر مثبّت بـ [InstallOdooScript](https://github.com/IbrahimAljuhani/InstallOdooScript)،
+الخطوة 1 هي الأوامر التالية. استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
+
+</div>
+
+```bash
+git clone --depth 1 -b 19.0 https://github.com/IbrahimAljuhani/odoo-addons.git /tmp/odoo-addons
+sudo cp -r /tmp/odoo-addons/MODULE_NAME /prod/custom/addons/
+sudo chown -R prod:prod /prod/custom/addons/MODULE_NAME
+sudo systemctl restart prod-server
+rm -rf /tmp/odoo-addons
+```
+
+<div dir="rtl">
+
+للتحديث لاحقاً: انسخ المجلد الجديد بالطريقة نفسها، ثم شغّل
+`sudo odoo-manage update-modules --instance prod --modules MODULE_NAME`. يأخذ هذا الأمر نسخة
+احتياطية قبل التحديث، ويرجع كل شيء كما كان إذا فشل.
+
+## الأمان والترخيص
+
+- **الثغرات:** أبلغ عنها بشكل خاص على info@ia.sa، وليس في Issue عام.
+- **الترخيص:** [LGPL-3.0](LICENSE).
+- **الاستقلالية:** مشروع مستقل، غير تابع لشركة Odoo S.A.
+
+</div>
