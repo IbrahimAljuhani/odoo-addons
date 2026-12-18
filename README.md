@@ -9,7 +9,7 @@ the other versions: [main branch](../../tree/main).
 
 | Module | What it does | Version |
 |---|---|---|
-| *(coming soon)* | | |
+| [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `17.0.1.2.0` |
 
 Module versions start with the Odoo version: `17.0.1.2.0` is module version 1.2.0
 for Odoo 17.
@@ -40,7 +40,7 @@ sudo odoo-manage addons --instance prod --update                                
 It is also in the menu: `sudo odoo-manage` → **Modules & Updates** → **Add modules
 from odoo-addons**.
 
- Replace `prod` with your instance and `MODULE_NAME` with the
+**By hand** (without InstallOdooScript): replace `prod` with your instance and `MODULE_NAME` with the
 module:
 
 ```bash
