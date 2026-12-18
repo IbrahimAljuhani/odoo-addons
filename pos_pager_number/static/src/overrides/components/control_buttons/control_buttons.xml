@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates id="template" xml:space="preserve">
+    <!-- Right after Odoo's "Note" button on the cashier bar (the first InternalNoteButton;
+         the second one is in the Actions dialog). Odoo 20 conventions: Owl 3 templates
+         use `this.`, and the POS uses Material Symbols icons (`oi` + data-icon) instead
+         of Font Awesome. -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//InternalNoteButton" position="after">
+            <button class="btn btn-secondary btn-lg lh-lg pager-number-button"
+                    t-on-click="() => this.clickPagerNumber()">
+                <i class="oi" data-icon="notifications" aria-hidden="true"/>
+                <span t-if="this.currentOrder?.pager_number" class="ms-1" t-out="this.currentOrder.pager_number"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

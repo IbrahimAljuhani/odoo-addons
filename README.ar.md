@@ -12,7 +12,7 @@
 
 | الموديل | ماذا يفعل | الإصدار |
 |---|---|---|
-| *(قريباً)* | | |
+| [pos_pager_number](pos_pager_number/README.ar.md) | نقطة البيع: يسجّل رقم جهاز نداء العميل في الطلب ويطبعه بخط كبير على الفاتورة | `20.0.1.2.0` |
 
 رقم إصدار الموديل يبدأ بإصدار Odoo. مثلاً `20.0.1.2.0` يعني الإصدار 1.2.0 من الموديل لـ Odoo 20.
 
@@ -43,7 +43,7 @@ sudo odoo-manage addons --instance prod --update                                
 
 وهو في القائمة أيضاً: `sudo odoo-manage` ثم **Modules & Updates** ثم **Add modules from odoo-addons**.
 
- استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
+**يدوياً** (بدون InstallOdooScript): استبدل `prod` باسم نسختك، و`MODULE_NAME` باسم الموديل:
 
 </div>
 

@@ -1,0 +1,5 @@
+/* ====== Pager button on the cashier screen ======
+   (The receipt is a server template in Odoo 20: its styles are inline there.) */
+.pager-number-button {
+    white-space: nowrap;
+}

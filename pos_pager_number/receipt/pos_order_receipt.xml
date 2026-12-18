@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- Odoo 20 builds the receipt from a server QWeb template, also used by the POS
+         in the browser. `order` is the order record's data (a dict), so the stored
+         pager_number field is read directly.
+
+         Placed right after the "Served by" line. The Saudi/GCC localization
+         (l10n_gcc_pos) inserts its "Simplified Tax Invoice" title after that same
+         line; priority 99 applies this view after it, so the pager number sits
+         between "Served by" and the title, whatever order the modules load in, and
+         the module needs no localization.
+
+         The receipt is drawn in its own page with its own styles (pos_receipt_common):
+         only those classes apply here, so the sizes are inline. -->
+    <template id="pos_order_receipt_header" inherit_id="point_of_sale.pos_order_receipt_header" priority="99">
+        <div name="cashier_name" position="after">
+            <div t-if="order.get('pager_number')" name="pager_number" class="w-100 text-center mb-2">
+                <div class="text-bold" style="font-size: 16px;" t-translation="off">رقم جهاز النداء / Pager Number</div>
+                <div class="text-bold" style="font-size: 48px; line-height: 60px;" t-out="order['pager_number']"/>
+            </div>
+        </div>
+    </template>
+</odoo>
