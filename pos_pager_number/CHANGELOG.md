@@ -1,5 +1,25 @@
 # Changelog — pos_pager_number (Odoo 18)
 
+## 18.0.1.2.0 — 2026-12-18
+
+### Added
+- **Arabic translation** (`i18n/ar.po`) and the template (`i18n/pos_pager_number.pot`):
+  the number pad title, the field label and its help follow the user's language.
+- **App icon** (`static/description/icon.png`) and a **description page**
+  (`static/description/index.html`, English and Arabic) shown in Apps.
+
+### Fixed
+- **Clearing the number did not work.** Deleting the shown number with Backspace and
+  pressing Ok kept the old number on the order (and on the bell). Odoo's number buffer starts
+  empty, so Backspace on the shown value returns `null`, which was treated like Discard.
+  Now only Discard/close keeps the number; Ok with an empty pad clears it.
+
+### Changed
+- The number pad shows one title in the user's language ("Pager Number" or
+  "رقم جهاز النداء") instead of an English title plus a fixed Arabic subtitle.
+- License header added to `control_buttons.xml`.
+- New screenshots of the bell (empty and with a number) and of the number pad.
+
 ## 18.0.1.1.0 — 2026-12-16
 
 Published in [odoo-addons](https://github.com/IbrahimAljuhani/odoo-addons).

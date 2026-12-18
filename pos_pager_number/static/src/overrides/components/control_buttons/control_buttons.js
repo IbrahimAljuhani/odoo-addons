@@ -14,13 +14,16 @@ patch(ControlButtons.prototype, {
         const order = this.currentOrder;
         const payload = await makeAwaitable(this.dialog, NumberPopup, {
             title: _t("Pager Number"),
-            subtitle: _t("رقم جهاز النداء"),
             startingValue: order.pager_number || "",
             buttons: getButtons([EMPTY, ZERO, BACKSPACE]),
         });
-
-        if (payload !== undefined && payload !== null) {
-            order.update({ pager_number: payload || false });
+        // makeAwaitable resolves with undefined when the popup is discarded/closed.
+        // "Ok" resolves with the buffer: a number, "" or null. The number buffer
+        // starts empty (not at startingValue), so Backspace on the shown number
+        // gives null: that is "clear the number", not "cancel".
+        if (payload === undefined) {
+            return;
         }
+        order.update({ pager_number: payload ? String(payload) : false });
     },
 });

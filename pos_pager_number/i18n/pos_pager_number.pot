@@ -1,0 +1,33 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * pos_pager_number
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 00:00+0000\n"
+"PO-Revision-Date: 2026-12-18 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+#. module: pos_pager_number
+#: model:ir.model.fields,help:pos_pager_number.field_pos_order__pager_number
+msgid ""
+"Guest pager device number given to the customer, printed on the receipt"
+msgstr ""
+
+#. module: pos_pager_number
+#. odoo-javascript
+#: code:addons/pos_pager_number/static/src/overrides/components/control_buttons/control_buttons.js:0
+#: model:ir.model.fields,field_description:pos_pager_number.field_pos_order__pager_number
+msgid "Pager Number"
+msgstr ""
+
+#. module: pos_pager_number
+#: model:ir.model,name:pos_pager_number.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""

@@ -3,7 +3,7 @@
 **Guest pager number for the Odoo 18 Point of Sale.** For restaurants and cafés that
 hand customers a pager (coaster pager / buzzer).
 
-[العربية](README.ar.md) · Version `18.0.1.1.0` · License LGPL-3
+[العربية](README.ar.md) · Version `18.0.1.2.0` · License LGPL-3
 
 The cashier taps a bell icon, types the pager number, and the number is printed large
 at the top of the receipt. No configuration.
@@ -19,6 +19,7 @@ at the top of the receipt. No configuration.
   above the "Simplified Tax Invoice" title.
 - **Nothing changes when no number is entered:** the receipt looks as before.
 - **Saved on the order:** the `pager_number` field of `pos.order`.
+- **In Arabic and English:** the number pad title and the field follow the user's language (Arabic translation included).
 
 ## Screenshots
 
