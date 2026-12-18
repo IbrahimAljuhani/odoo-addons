@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates id="template" xml:space="preserve">
+    <!-- Right after Odoo's "Note" button (InternalNoteButton in 19.0), inside the same
+         condition: on the cashier bar, or in the Actions dialog on small screens. -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//InternalNoteButton" position="after">
+            <button class="btn btn-light btn-lg lh-lg pager-number-button"
+                    t-on-click="() => this.clickPagerNumber()">
+                <i class="fa fa-bell me-1"/>
+                <t t-if="currentOrder?.pager_number" t-out="currentOrder.pager_number"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

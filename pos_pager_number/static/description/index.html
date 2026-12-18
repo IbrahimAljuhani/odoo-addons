@@ -1,0 +1,124 @@
+<!--
+  Module description page (static/description/index.html), shown by Odoo on the module's page in Apps.
+  Odoo 17-20 sanitize this file: <head>, <style>, <link>, <script>, <title> and <meta> are removed,
+  inline style="" and class="" are kept, and relative image paths point to static/description/.
+  So: inline styles only, no web fonts, no scripts. Brand = odoo.ia.sa (theme.css colours).
+  Dark mode (Enterprise only) cannot be targeted without <style>, so every text sits on its own light panel:
+  never put text directly on the page background.
+  Fill every "TODO" and remove the screenshot block if there is no screenshot. "odoo-dev check" flags leftovers.
+-->
+<section style="font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;color:#1F2937;line-height:1.7;max-width:1100px;margin:0 auto;padding:20px;border-radius:24px;background:linear-gradient(160deg,#E6D9E3 0%,#E3E1EC 50%,#D6E9EC 100%)">
+
+  <!-- HERO -->
+  <div style="background:linear-gradient(135deg,#714B67 0%,#5A3B52 60%,#01585C 140%);color:#FFFFFF;border-radius:20px;padding:36px 32px;margin-bottom:24px">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:22px">
+      <img src="icon.png" alt="POS Pager Number" width="88" height="88" style="width:88px;height:88px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;font-weight:600">
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-family:ui-monospace,Consolas,monospace;direction:ltr">pos_pager_number</span>
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">Odoo 19.0</span>
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">Community + Enterprise</span>
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">LGPL-3</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px">
+      <div dir="ltr" style="flex:1 1 320px;text-align:left">
+        <h1 style="font-size:32px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#FFFFFF">POS Pager Number</h1>
+        <p style="font-size:17px;color:#F3E8F0;margin:0">Record the guest pager number on POS orders and print it on the receipt.</p>
+      </div>
+      <div dir="rtl" style="flex:1 1 320px;text-align:right">
+        <h1 style="font-size:32px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#FFFFFF">رقم جهاز النداء في نقطة البيع</h1>
+        <p style="font-size:17px;color:#F3E8F0;margin:0">سجّل رقم جهاز نداء العميل على طلب نقطة البيع، واطبعه على الفاتورة.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES: one card per feature, English on top, Arabic under it -->
+  <div style="margin-bottom:24px;background:rgba(113,75,103,.10);border-radius:16px;padding:24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:18px">
+      <div dir="ltr" style="text-align:left"><span style="font-size:14px;font-weight:600;color:#01585C">Features</span><h2 style="font-size:26px;font-weight:700;margin:0;color:#1F2937">What it does</h2></div>
+      <div dir="rtl" style="text-align:right"><span style="font-size:14px;font-weight:600;color:#01585C">الخصائص</span><h2 style="font-size:26px;font-weight:700;margin:0;color:#1F2937">ماذا يفعل</h2></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:1 1 300px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-top:4px solid #714B67;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">A bell in the cashier's buttons</h3><p style="margin:0;color:#4B5563">Tap it and type the number on Odoo's digits-only pad. Tap it again to correct the number.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">جرس في أزرار الكاشير</h3><p style="margin:0;color:#4B5563">اضغطه واكتب الرقم بلوحة أرقام Odoo. اضغطه مرة أخرى لتصحيح الرقم.</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-top:4px solid #017E84;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">Printed on the receipt</h3><p style="margin:0;color:#4B5563">Large and bold at the top of the receipt, under a small Arabic and English label. With the Saudi localization it sits above the “Simplified Tax Invoice” title.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">يُطبع على الفاتورة</h3><p style="margin:0;color:#4B5563">بخط كبير عريض أعلى الفاتورة، تحت عنوان صغير بالعربية والإنجليزية. ومع الحزمة السعودية يظهر فوق عنوان «فاتورة ضريبية مبسطة».</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#E1F3EC;border:1px solid rgba(15,122,100,.18);border-top:4px solid #21B799;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#0F7A64">No setup</h3><p style="margin:0;color:#4B5563">Depends on Point of Sale only. When no number is entered, the receipt stays as it was.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#0F7A64">بلا إعداد</h3><p style="margin:0;color:#4B5563">يعتمد على نقطة البيع فقط. وإن لم يُدخل رقم تبقى الفاتورة كما كانت.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <div style="margin-bottom:24px;background:rgba(1,126,132,.12);border-radius:16px;padding:24px">
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:1 1 300px;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_1_icon_empty.png" alt="The bell before a number is entered" style="display:block;max-width:100%;max-height:300px;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">The bell before a number is entered</span><span dir="rtl">الجرس قبل إدخال الرقم</span>
+        </div>
+      </div>
+      <div style="flex:1 1 300px;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_2_numpad.png" alt="Digits-only number pad" style="display:block;max-width:100%;max-height:300px;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">Digits-only number pad</span><span dir="rtl">لوحة الأرقام</span>
+        </div>
+      </div>
+      <div style="flex:1 1 300px;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_3_icon_filled.png" alt="The bell shows the number" style="display:block;max-width:100%;max-height:300px;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">The bell shows the number</span><span dir="rtl">الجرس يعرض الرقم</span>
+        </div>
+      </div>
+      <div style="flex:1 1 300px;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_4_receipt.png" alt="The printed receipt" style="display:block;max-width:100%;max-height:300px;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">The printed receipt</span><span dir="rtl">الفاتورة المطبوعة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+    <div dir="ltr" style="flex:1 1 320px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-radius:12px;padding:20px;text-align:left">
+      <span style="font-size:14px;font-weight:600;color:#01585C">How to use</span>
+      <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;color:#1F2937">In three steps</h2>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">1</span>Install the module from <b>Apps</b>.</p>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">2</span>Open a POS session and tap the bell.</p>
+      <p style="margin:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">3</span>Type the pager number and confirm: it is printed on the receipt.</p>
+    </div>
+    <div dir="rtl" style="flex:1 1 320px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-radius:12px;padding:20px;text-align:right">
+      <span style="font-size:14px;font-weight:600;color:#01585C">كيفية الاستخدام</span>
+      <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;color:#1F2937">في ثلاث خطوات</h2>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">١</span>ثبّت الموديل من <b>التطبيقات</b>.</p>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">٢</span>افتح جلسة نقطة البيع واضغط أيقونة الجرس.</p>
+      <p style="margin:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">٣</span>اكتب رقم جهاز النداء وأكّد، فيُطبع على الفاتورة.</p>
+    </div>
+  </div>
+
+  <!-- SUPPORT / FOOTER -->
+  <div style="background:linear-gradient(135deg,#714B67 0%,#5A3B52 60%,#01585C 140%);color:#FFFFFF;border-radius:20px;padding:28px 32px">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+      <div dir="ltr" style="flex:1 1 320px;text-align:left">
+        <div style="font-size:20px;font-weight:700;margin-bottom:4px">Need help?</div>
+        <div style="color:#F3E8F0">Free and open source by Ibrahim Aljuhani. Questions and bug reports are welcome.</div>
+      </div>
+      <div dir="rtl" style="flex:1 1 320px;text-align:right">
+        <div style="font-size:20px;font-weight:700;margin-bottom:4px">تحتاج مساعدة؟</div>
+        <div style="color:#F3E8F0">موديل مجاني ومفتوح المصدر من إبراهيم الجهني. أسئلتك وبلاغاتك مرحّب بها.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center">
+      <a href="mailto:info@ia.sa" style="display:inline-block;padding:9px 18px;border-radius:10px;background:#FFFFFF;color:#714B67;font-weight:600;text-decoration:none">info@ia.sa</a>
+      <a href="https://odoo.ia.sa/modules/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:600;text-decoration:none">odoo.ia.sa/modules</a>
+      <a href="https://github.com/IbrahimAljuhani/odoo-addons/tree/19.0/pos_pager_number" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:600;text-decoration:none">GitHub</a>
+    </div>
+  </div>
+
+</section>
