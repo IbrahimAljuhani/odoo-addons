@@ -9,7 +9,7 @@ the other versions: [main branch](../../tree/main).
 
 | Module | What it does | Version |
 |---|---|---|
-| [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `18.0.1.1.0` |
+| [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `18.0.1.2.0` |
 
 Module versions start with the Odoo version: `18.0.1.2.0` is module version 1.2.0
 for Odoo 18.
