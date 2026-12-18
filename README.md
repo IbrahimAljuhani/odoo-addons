@@ -37,7 +37,7 @@ Your version is shown in Odoo under **Settings**, at the bottom of the page.
 
 | Module | What it does | 17 | 18 | 19 | 20 |
 |---|---|:-:|:-:|:-:|:-:|
-| [pos_pager_number](../../tree/18.0/pos_pager_number) | POS: records the guest pager number on the order and prints it on the receipt | | ✓ | | |
+| [pos_pager_number](../../tree/18.0/pos_pager_number) | POS: records the guest pager number on the order and prints it on the receipt | | ✓ | ✓ | |
 
 The installation steps are in each branch's README.
 
