@@ -1,0 +1,148 @@
+<!--
+  Module description page (static/description/index.html), shown by Odoo on the module's page in Apps.
+  Odoo 17-20 sanitize this file: <head>, <style>, <link>, <script>, <title> and <meta> are removed,
+  inline style="" and class="" are kept, and relative image paths point to static/description/.
+  So: inline styles only, no web fonts, no scripts. Brand = odoo.ia.sa (theme.css colours).
+  Dark mode (Enterprise only) cannot be targeted without <style>, so every text sits on its own light panel:
+  never put text directly on the page background.
+  Fill every "TODO" and remove the screenshot block if there is no screenshot. "odoo-dev check" flags leftovers.
+-->
+<section style="font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;color:#1F2937;line-height:1.7;max-width:1100px;margin:0 auto;padding:20px;border-radius:24px;background:linear-gradient(160deg,#E6D9E3 0%,#E3E1EC 50%,#D6E9EC 100%)">
+
+  <!-- HERO -->
+  <div style="background:linear-gradient(135deg,#714B67 0%,#5A3B52 60%,#01585C 140%);color:#FFFFFF;border-radius:20px;padding:36px 32px;margin-bottom:24px">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:22px">
+      <img src="icon.png" alt="Modern Backend UI" width="88" height="88" style="width:88px;height:88px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;font-weight:600">
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-family:ui-monospace,Consolas,monospace;direction:ltr">web_modern_ui</span>
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">Odoo 18.0</span>
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">Community only</span>
+        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">LGPL-3</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px">
+      <div dir="ltr" style="flex:1 1 320px;text-align:left">
+        <h1 style="font-size:32px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#FFFFFF">Modern Backend UI</h1>
+        <p style="font-size:17px;color:#F3E8F0;margin:0">A full-screen home menu, a branded navbar and a dark mode for Odoo Community.</p>
+      </div>
+      <div dir="rtl" style="flex:1 1 320px;text-align:right">
+        <h1 style="font-size:32px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#FFFFFF">الواجهة الحديثة لـ Odoo</h1>
+        <p style="font-size:17px;color:#F3E8F0;margin:0">شاشة تطبيقات كاملة، وشريط علوي بهويتك، ووضع داكن، للنسخة المجتمعية.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES: one card per feature, English on top, Arabic under it -->
+  <div style="margin-bottom:24px;background:rgba(113,75,103,.10);border-radius:16px;padding:24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:18px">
+      <div dir="ltr" style="text-align:left"><span style="font-size:14px;font-weight:600;color:#01585C">Features</span><h2 style="font-size:26px;font-weight:700;margin:0;color:#1F2937">What it does</h2></div>
+      <div dir="rtl" style="text-align:right"><span style="font-size:14px;font-weight:600;color:#01585C">الخصائص</span><h2 style="font-size:26px;font-weight:700;margin:0;color:#1F2937">ماذا يفعل</h2></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:1 1 300px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-top:4px solid #714B67;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">Full-screen home menu</h3><p style="margin:0;color:#4B5563">Every app as a large icon on a calm background, with its own address so the Back button returns to it. Hold an icon until it lifts, then drag it: the order is saved for your user.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">شاشة تطبيقات كاملة</h3><p style="margin:0;color:#4B5563">كل تطبيق بأيقونة كبيرة على خلفية هادئة، ولها عنوان خاص فيعيدك زر الرجوع إليها. اضغط مطوّلاً على أيقونة حتى ترتفع ثم اسحبها، ويُحفظ الترتيب لمستخدمك.</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-top:4px solid #017E84;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">Search apps and menus</h3><p style="margin:0;color:#4B5563">The search box appears as soon as you type. Find any app or menu and open it with Enter. Arrows and Tab move between icons.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">بحث في التطبيقات والقوائم</h3><p style="margin:0;color:#4B5563">يظهر مربع البحث بمجرد أن تكتب. جد أي تطبيق أو قائمة وافتحها بـ Enter. والأسهم وTab تتنقّل بين الأيقونات.</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#E1F3EC;border:1px solid rgba(15,122,100,.18);border-top:4px solid #21B799;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#0F7A64">Branded navbar, phone-ready</h3><p style="margin:0;color:#4B5563">One button switches between the home menu and your app, on a soft gradient with the app's icon. On phones, hold to move works by touch, and the installed app gets a Share button.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#0F7A64">شريط علوي بهوية واضحة، ويناسب الجوال</h3><p style="margin:0;color:#4B5563">زر واحد يبدّل بين شاشة التطبيقات وتطبيقك، على تدرّج ناعم مع أيقونة التطبيق. وفي الجوال يعمل النقل باللمس، ويحصل التطبيق المثبّت على زر مشاركة.</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#ECE9F0;border:1px solid rgba(31,41,55,.18);border-top:4px solid #3B2838;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#3B2838">Dark mode</h3><p style="margin:0;color:#4B5563">Switch it from the user menu. A full dark palette, readable tags and the same purple buttons. The choice is forgotten on logout.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#3B2838">الوضع الداكن</h3><p style="margin:0;color:#4B5563">يُفعَّل من قائمة المستخدم. ألوان داكنة كاملة، ووسوم مقروءة، ونفس الأزرار البنفسجية. ويُنسى الاختيار عند تسجيل الخروج.</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-top:4px solid #714B67;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">One font, Arabic and Latin</h3><p style="margin:0;color:#4B5563">IBM Plex Sans Arabic for the whole interface and the login page, served from your own server (SIL OFL 1.1).</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">خط واحد للعربية والإنجليزية</h3><p style="margin:0;color:#4B5563">خط IBM Plex Sans Arabic للواجهة كلها وصفحة الدخول، يُحمَّل من سيرفرك أنت (ترخيص SIL OFL 1.1).</p></div>
+      </div>
+      <div style="flex:1 1 300px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-top:4px solid #017E84;border-radius:12px;padding:20px">
+        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">Community only, clean uninstall</h3><p style="margin:0;color:#4B5563">Declared incompatible with Enterprise, so the two are never installed together. Uninstalling leaves the database as it was.</p></div>
+        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">للمجتمعي فقط، وإزالة نظيفة</h3><p style="margin:0;color:#4B5563">مُعلَن أنه لا يتوافق مع المؤسسي، فلا يُثبَّتان معاً أبداً. وإزالته تعيد قاعدة البيانات كما كانت.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <div style="margin-bottom:24px;background:rgba(1,126,132,.12);border-radius:16px;padding:24px">
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:1 1 100%;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_1_home_en.png" alt="The home menu in English" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">The home menu</span><span dir="rtl">شاشة التطبيقات</span>
+        </div>
+      </div>
+      <div style="flex:1 1 100%;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_2_home_ar.png" alt="The home menu in Arabic" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">Right-to-left in Arabic</span><span dir="rtl">من اليمين إلى اليسار بالعربية</span>
+        </div>
+      </div>
+      <div style="flex:1 1 100%;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_3_search_ar.png" alt="Search results with their path" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">Search apps and menus</span><span dir="rtl">البحث في التطبيقات والقوائم</span>
+        </div>
+      </div>
+      <div style="flex:1 1 100%;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_4_dark_ar.png" alt="The home menu in dark mode" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">Dark mode</span><span dir="rtl">الوضع الداكن</span>
+        </div>
+      </div>
+      <div style="flex:1 1 240px;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_5_mobile_en.png" alt="The home menu on a phone" style="display:block;max-width:100%;max-height:560px;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">On a phone</span><span dir="rtl">على الجوال</span>
+        </div>
+      </div>
+      <div style="flex:1 1 240px;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;text-align:center">
+        <img src="screenshot_6_mobile_dark_ar.png" alt="The home menu on a phone in dark mode" style="display:block;max-width:100%;max-height:560px;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(31,41,55,.12);box-shadow:0 6px 18px rgba(0,0,0,.10)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:14px;color:#374151">
+          <span dir="ltr">Phone, dark mode, Arabic</span><span dir="rtl">الجوال بالوضع الداكن والعربية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+    <div dir="ltr" style="flex:1 1 320px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-radius:12px;padding:20px;text-align:left">
+      <span style="font-size:14px;font-weight:600;color:#01585C">How to use</span>
+      <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;color:#1F2937">In three steps</h2>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">1</span>Install the module from <b>Apps</b>.</p>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">2</span>Open Odoo: the home menu appears, or press the apps button at the top.</p>
+      <p style="margin:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">3</span>Type to search, or hold an icon and drag it. Press the button again to go back to your app. Dark mode is in the user menu.</p>
+    </div>
+    <div dir="rtl" style="flex:1 1 320px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-radius:12px;padding:20px;text-align:right">
+      <span style="font-size:14px;font-weight:600;color:#01585C">كيفية الاستخدام</span>
+      <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;color:#1F2937">في ثلاث خطوات</h2>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">١</span>ثبّت الموديل من <b>التطبيقات</b>.</p>
+      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">٢</span>افتح Odoo فتظهر شاشة التطبيقات، أو اضغط زر التطبيقات في الأعلى.</p>
+      <p style="margin:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">٣</span>اكتب للبحث، أو اضغط مطوّلاً على أيقونة واسحبها. واضغط الزر مرة أخرى للعودة إلى تطبيقك. والوضع الداكن في قائمة المستخدم.</p>
+    </div>
+  </div>
+
+  <!-- SUPPORT / FOOTER -->
+  <div style="background:linear-gradient(135deg,#714B67 0%,#5A3B52 60%,#01585C 140%);color:#FFFFFF;border-radius:20px;padding:28px 32px">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+      <div dir="ltr" style="flex:1 1 320px;text-align:left">
+        <div style="font-size:20px;font-weight:700;margin-bottom:4px">Need help?</div>
+        <div style="color:#F3E8F0">Free and open source by Ibrahim Aljuhani. Questions and bug reports are welcome.</div>
+      </div>
+      <div dir="rtl" style="flex:1 1 320px;text-align:right">
+        <div style="font-size:20px;font-weight:700;margin-bottom:4px">تحتاج مساعدة؟</div>
+        <div style="color:#F3E8F0">موديل مجاني ومفتوح المصدر من إبراهيم الجهني. أسئلتك وبلاغاتك مرحّب بها.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center">
+      <a href="mailto:info@ia.sa" style="display:inline-block;padding:9px 18px;border-radius:10px;background:#FFFFFF;color:#714B67;font-weight:600;text-decoration:none">info@ia.sa</a>
+      <a href="https://odoo.ia.sa/modules/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:600;text-decoration:none">odoo.ia.sa/modules</a>
+      <a href="https://github.com/IbrahimAljuhani/odoo-addons/tree/18.0/web_modern_ui" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:600;text-decoration:none">GitHub</a>
+    </div>
+  </div>
+
+</section>

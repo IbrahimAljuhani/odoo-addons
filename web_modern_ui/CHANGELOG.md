@@ -1,0 +1,30 @@
+# Changelog — web_modern_ui (Odoo 18)
+
+## 18.0.1.0.0 — 2026-12-20
+
+### Added
+- First version.
+- **Home menu:**
+  - full-screen, with its own address (`/odoo`) so the Back button returns to it;
+  - live search over apps and menus, hidden until you type;
+  - keyboard: arrows, Tab / Shift+Tab, Enter, Esc, Alt+H;
+  - hold an icon to lift it, then drag it to reorder; the order is saved per user.
+- **Navbar:**
+  - a home toggle;
+  - a soft gradient, with the current app's icon;
+  - see-through on the home menu;
+  - a language switch when two languages or more are active.
+- **Dark mode** in the user menu. It is cleared on logout.
+- **Look:**
+  - Odoo purple buttons, Odoo teal links and checkboxes;
+  - softer forms, lists, cards and dialogs;
+  - brand-coloured notebook tabs;
+  - dark-mode tags;
+  - a matching login page.
+- **Font:** IBM Plex Sans Arabic (SIL OFL 1.1), served locally, for Arabic and Latin.
+- **Phones:**
+  - the home menu layout, and "All Apps" opens it;
+  - hold to move by touch;
+  - a Share button in the installed app.
+- Arabic translation.
+- **Community only:** `excludes` web_enterprise.

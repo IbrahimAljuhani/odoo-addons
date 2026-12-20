@@ -1,0 +1,57 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// The dark palette. Odoo draws its screens from a white/black/gray scale, so
+// turning that scale around (light surfaces become dark, dark text becomes
+// light) darkens every screen that uses it. Only loaded in the dark bundle.
+
+$o-webclient-color-scheme: dark !default;
+
+// Surfaces (sheets, cards, dropdowns) and the "black" used for text and lines.
+$o-white: #1F1C26 !default;
+$o-black: #FFFFFF !default;
+
+// From the page background (100) to the strongest text (900).
+$o-gray-100: #17151C !default;
+$o-gray-200: #2A2631 !default;
+$o-gray-300: #36313E !default;
+$o-gray-400: #48424F !default;
+$o-gray-500: #6E6777 !default;
+$o-gray-600: #9C95A5 !default;
+$o-gray-700: #C9C3CF !default;
+$o-gray-800: #DEDAE3 !default;
+$o-gray-900: #ECE9F0 !default;
+
+$o-view-background-color: #1F1C26 !default;
+
+// Brand: a lighter purple that keeps white text readable (contrast 5.2).
+$o-brand-odoo: #8A5F7F !default;
+$o-brand-primary: #8A5F7F !default;
+$o-action: #02C7B5 !default;
+$o-main-link-color: #02C7B5 !default;
+
+// Selected item in side panels and lists (light blue by default).
+$o-list-group-active-bg: #3D2B3A !default;
+$o-list-group-active-color: #FFFFFF !default;
+
+// Navbar text stays white on the coloured navbar.
+$o-navbar-entry-color: rgba(#FFFFFF, .9) !default;
+$o-navbar-entry-color--hover: #FFFFFF !default;
+$o-navbar-entry-bg--hover: rgba(#000000, .14) !default;
+
+// Shadows and the dialog backdrop stay black.
+$modal-backdrop-bg: #000000 !default;
+$box-shadow: 0 .5rem 1rem rgba(#000000, .45) !default;
+$box-shadow-sm: 0 .125rem .25rem rgba(#000000, .35) !default;
+$box-shadow-lg: 0 1rem 3rem rgba(#000000, .55) !default;
+$box-shadow-inset: inset 0 1px 2px rgba(#000000, .35) !default;
+
+// Module colours.
+$mui-ink: #ECE9F0 !default;
+$mui-ink-2: #B5AEBD !default;
+$mui-surface: #262230 !default;
+$mui-tile-hover: rgba(#FFFFFF, .07) !default;
+$mui-shadow: rgba(#000000, .45) !default;
+$mui-page-bg: linear-gradient(160deg, #2B1F2A 0%, #201D29 50%, #142A2C 100%) !default;
+$mui-navbar-bg: linear-gradient(90deg, #4A3044 0%, #3B2838 60%, #1C3E41 100%) !default;
+$mui-navbar-fade: rgba(#000000, .35) !default;
