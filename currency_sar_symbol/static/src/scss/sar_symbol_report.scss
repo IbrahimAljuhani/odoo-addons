@@ -1,0 +1,6 @@
+// PDF reports use the company's report font alone (Settings > Document
+// Layout), with no fallback. These fonts are web fonts in reports, so the
+// sign is added to each of them the same way.
+@each $family in ('Lato', 'Roboto', 'Open_Sans', 'Montserrat', 'Oswald', 'Raleway', 'Tajawal', 'Noto_Sans_Mono') {
+    @include o-sar-symbol-faces($family);
+}

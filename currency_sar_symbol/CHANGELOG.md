@@ -1,0 +1,7 @@
+# Changelog — currency_sar_symbol (Odoo 20)
+
+## 20.0.1.0.0 — 2026-12-20
+
+### Added
+- The SAR currency symbol becomes the Saudi Riyal sign (U+20C1) on install, and "SR" again on uninstall.
+- A one-glyph font built from SAMA's official design, added with `unicode-range` to Odoo's fallback font family (backend, website, portal, Point of Sale) and to every company report font (PDF reports).
