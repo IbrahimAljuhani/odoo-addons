@@ -2,7 +2,7 @@
 
 **Open-source Odoo modules** by Ibrahim Aljuhani.
 
-[العربية](README.ar.md) · Website: [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · Contact: info@ia.sa
+[العربية](README.ar.md) · Website: [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · Contact: odoo@ia.sa
 
 ## About
 
@@ -47,7 +47,7 @@ The installation steps are in each branch's README.
 
 ## Security
 
-Report a vulnerability privately to **info@ia.sa**, not in a public issue. Security
+Report a vulnerability privately to **odoo@ia.sa**, not in a public issue. Security
 notices are published on [odoo.ia.sa/news](https://odoo.ia.sa/en/news/).
 
 ## License

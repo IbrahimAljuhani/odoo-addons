@@ -4,7 +4,7 @@
 
 **موديلات Odoo مفتوحة المصدر**
 
-المطوّر: إبراهيم الجهني · [English](README.md) · الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: info@ia.sa
+المطوّر: إبراهيم الجهني · [English](README.md) · الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: odoo@ia.sa
 
 ## عن المشروع
 
@@ -46,7 +46,7 @@ Odoo Online (النسخة السحابية) فلا تقبل موديلات خا�
 
 ## الأمان
 
-أبلغ عن الثغرات بشكل خاص على **info@ia.sa**، وليس في Issue عام. التنبيهات الأمنية تُنشر في
+أبلغ عن الثغرات بشكل خاص على **odoo@ia.sa**، وليس في Issue عام. التنبيهات الأمنية تُنشر في
 [odoo.ia.sa/news](https://odoo.ia.sa/news/).
 
 ## الترخيص
