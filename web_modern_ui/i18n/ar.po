@@ -68,3 +68,24 @@ msgstr "مشاركة"
 #: model:ir.model,name:web_modern_ui.model_res_users_settings
 msgid "User Settings"
 msgstr "إعدادات المستخدم"
+
+#. module: web_modern_ui
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users__modern_ui_color_scheme
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users_settings__modern_ui_color_scheme
+msgid "Appearance"
+msgstr "المظهر"
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__dark
+msgid "Dark"
+msgstr "داكن"
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__light
+msgid "Light"
+msgstr "فاتح"
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__device
+msgid "Same as the device"
+msgstr "حسب الجهاز"

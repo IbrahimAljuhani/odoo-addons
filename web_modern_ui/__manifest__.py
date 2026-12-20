@@ -16,7 +16,8 @@ Gives the Odoo Community backend a modern look:
 * a navbar button that switches between the home menu and the open app;
 * a branded gradient navbar with the current app's icon, see-through on the home menu;
 * a language switch in the navbar when two languages or more are active;
-* a dark mode, switched from the user menu and cleared on logout;
+* a dark mode: light, dark or the same as the device, chosen in Preferences
+  (or switched from the user menu) and kept with the user on every device;
 * softer forms, lists and cards, Odoo purple buttons, teal links and checkboxes, brand-coloured notebook
   tabs and a matching login page;
 * one font for Arabic and Latin: IBM Plex Sans Arabic (SIL OFL 1.1), served locally;
@@ -27,7 +28,7 @@ Written from scratch on the Community web client. It does not use or depend on
 any Enterprise code, and Odoo refuses to install it next to web_enterprise.
 Uninstalling it leaves the database as it was before the install.
     """,
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.1.0",
     "category": "Tools",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",
@@ -40,6 +41,7 @@ Uninstalling it leaves the database as it was before the install.
     "excludes": ["web_enterprise"],
     "data": [
         "views/webclient_templates.xml",
+        "views/res_users_views.xml",
     ],
     "assets": {
         # Brand colours and softer corners: before web's own variables, so they win.

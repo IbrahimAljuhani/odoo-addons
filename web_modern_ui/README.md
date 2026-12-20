@@ -2,7 +2,7 @@
 
 **A full-screen home menu, a branded navbar and a dark mode for Odoo Community.**
 
-[العربية](README.ar.md) · Version `18.0.1.0.1` · License LGPL-3
+[العربية](README.ar.md) · Version `18.0.1.1.0` · License LGPL-3
 
 ## Features
 
@@ -21,7 +21,9 @@
 - **Language switch**: with two languages or more, one click changes your language (it is saved in your preferences).
 
 **Look**
-- **Dark mode**, switched from the user menu. The choice is forgotten on logout.
+- **Dark mode.** In **Preferences → Appearance** (called **My Profile** when the Employees app is installed), each user picks *Light*, *Dark* or *Same as the device*
+  (the default: Odoo follows the phone or computer setting). The switch in the user menu changes it too.
+  The choice is kept with the user, so it follows them on every device.
 - Odoo purple buttons and Odoo teal links and checkboxes (as in Enterprise), softer forms, lists, cards and dialogs, and notebook tabs marked in the brand colour.
 - **One font for Arabic and Latin**: IBM Plex Sans Arabic, served from your own server. It works offline.
 - A login page with the home menu's background.
@@ -58,8 +60,8 @@ Uninstalling leaves the database exactly as it was before the install. This is c
 release by comparing a snapshot of the database before the install with one after the uninstall.
 
 One thing lives in the browser, not in the database: the dark mode choice (the `color_scheme`
-cookie). Switch back to light mode before you uninstall. If you forget, logging out and in again
-does not clear it, but clearing the site's cookies in the browser does.
+cookie). Choose *Light* before you uninstall. If you forget, logging out and in again does not clear it
+(the module is gone by then), but clearing the site's cookies in the browser does.
 
 ## Font licence
 

@@ -1,5 +1,12 @@
 # Changelog — web_modern_ui (Odoo 18)
 
+## 18.0.1.1.0 — 2026-12-20
+
+### Added
+- **Appearance** in Preferences (My Profile with the Employees app): *Light*, *Dark* or *Same as the device* (the default, which
+  follows the phone or computer setting). The choice is saved with the user, so it follows them on
+  every device and comes back after logging in again. The user menu switch saves it too.
+
 ## 18.0.1.0.1 — 2026-12-20
 
 ### Changed
