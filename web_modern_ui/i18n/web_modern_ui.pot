@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-19 00:00+0000\n"
 "PO-Revision-Date: 2026-12-19 00:00+0000\n"
@@ -67,4 +67,25 @@ msgstr ""
 #. module: web_modern_ui
 #: model:ir.model,name:web_modern_ui.model_res_users_settings
 msgid "User Settings"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users__modern_ui_color_scheme
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users_settings__modern_ui_color_scheme
+msgid "Appearance"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__dark
+msgid "Dark"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__light
+msgid "Light"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__device
+msgid "Same as the device"
 msgstr ""

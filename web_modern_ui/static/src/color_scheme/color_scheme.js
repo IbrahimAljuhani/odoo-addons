@@ -8,22 +8,76 @@ import { cookie } from "@web/core/browser/cookie";
 import { registry } from "@web/core/registry";
 
 /**
+ * Light or dark interface.
+ *
  * The web client loads its dark style sheets when the "color_scheme" cookie is
- * "dark" (see web.webclient_bootstrap). This module adds the dark palette to
- * those sheets and this switch to the user menu.
+ * "dark" (see web.webclient_bootstrap). The user's choice is kept in their own
+ * settings (Preferences > Appearance): light, dark, or the same as the device.
+ * When the page was drawn with the other scheme, the cookie is set and the page
+ * reloaded once, before anything is shown.
  */
+
+const COOKIE = "color_scheme";
+const RELOAD_KEY = "web_modern_ui.color_scheme_reload";
+
+function deviceScheme() {
+    return browser.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+/** The scheme the user wants on this device: "light" or "dark". */
+export function wantedColorScheme(user) {
+    const setting = user.settings?.modern_ui_color_scheme;
+    return setting === "light" || setting === "dark" ? setting : deviceScheme();
+}
+
+function shownColorScheme() {
+    return cookie.get(COOKIE) === "dark" ? "dark" : "light";
+}
+
+export const modernColorSchemeService = {
+    dependencies: ["ui", "user"],
+    async start(env, { ui, user }) {
+        const wanted = wantedColorScheme(user);
+        // Reload once at most: if the browser refuses the cookie, keep the page as it is.
+        const triedAlready = browser.sessionStorage.getItem(RELOAD_KEY) === wanted;
+        browser.sessionStorage.removeItem(RELOAD_KEY);
+        if (wanted !== shownColorScheme() && !triedAlready) {
+            browser.sessionStorage.setItem(RELOAD_KEY, wanted);
+            cookie.set(COOKIE, wanted);
+            ui.block();
+            browser.location.reload();
+            // Show nothing until the reload: the page is in the wrong colours.
+            await new Promise(() => {});
+        }
+        return {
+            get current() {
+                return shownColorScheme();
+            },
+            /** Save "light", "dark" or "device" as the user's choice and apply it. */
+            async set(scheme) {
+                await user.setUserSettings("modern_ui_color_scheme", scheme);
+                const next = wantedColorScheme(user);
+                if (next !== shownColorScheme()) {
+                    cookie.set(COOKIE, next);
+                    ui.block();
+                    browser.location.reload();
+                }
+            },
+        };
+    },
+};
+
+registry.category("services").add("modern_color_scheme", modernColorSchemeService);
+
+/** Quick switch in the user menu. It saves the choice in Preferences too. */
 function darkModeMenuItem(env) {
-    const isDark = cookie.get("color_scheme") === "dark";
+    const isDark = shownColorScheme() === "dark";
     return {
         type: "switch",
         id: "web_modern_ui.dark_mode",
         description: _t("Dark Mode"),
         isChecked: isDark,
-        callback: () => {
-            cookie.set("color_scheme", isDark ? "light" : "dark");
-            env.services.ui.block();
-            browser.location.reload();
-        },
+        callback: () => env.services.modern_color_scheme.set(isDark ? "light" : "dark"),
         sequence: 30,
     };
 }
