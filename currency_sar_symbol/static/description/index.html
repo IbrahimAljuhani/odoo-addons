@@ -1,94 +1,123 @@
 <!--
-  Module description page (static/description/index.html), shown by Odoo on the module's page in Apps.
-  Odoo 17-20 sanitize this file: <head>, <style>, <link>, <script>, <title> and <meta> are removed,
-  inline style="" and class="" are kept, and relative image paths point to static/description/.
-  So: inline styles only, no web fonts, no scripts. Brand = odoo.ia.sa (theme.css colours).
-  Dark mode (Enterprise only) cannot be targeted without <style>, so every text sits on its own light panel:
-  never put text directly on the page background.
-  Fill every "TODO" and remove the screenshot block if there is no screenshot. "odoo-dev check" flags leftovers.
+  Module description page (static/description/index.html), shown in Odoo's Apps and on apps.odoo.com.
+  Made by _tools/description/store_page.py. Rules:
+  - apps.odoo.com keeps only Bootstrap 4 classes and the inline styles color, font-*, margin-*,
+    padding-* and border-*. No background, no flex, no width/height: use row / col-md-* / img-fluid.
+  - Do not set the body text colour: the theme picks it, so the page reads in light and dark.
+  - English is required by the store; Arabic goes next to it.
+  - Only mailto: links (the store drops other external links).
+  - Keep the file ASCII: write non-ASCII characters as HTML entities (apps.odoo.com reads Latin-1).
 -->
-<section style="font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;color:#1F2937;line-height:1.7;max-width:1100px;margin:0 auto;padding:20px;border-radius:24px;background:linear-gradient(160deg,#E6D9E3 0%,#E3E1EC 50%,#D6E9EC 100%)">
+
+<section class="container" style="font-size:15px">
 
   <!-- HERO -->
-  <div style="background:linear-gradient(135deg,#714B67 0%,#5A3B52 60%,#01585C 140%);color:#FFFFFF;border-radius:20px;padding:36px 32px;margin-bottom:24px">
-    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:22px">
-      <img src="icon.png" alt="Saudi Riyal Symbol" width="88" height="88" style="width:88px;height:88px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;font-weight:600">
-        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-family:ui-monospace,Consolas,monospace;direction:ltr">currency_sar_symbol</span>
-        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">Odoo 17.0</span>
-        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">Community + Enterprise</span>
-        <span style="padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24)">LGPL-3</span>
-      </div>
+  <div class="row" style="padding-bottom:22px;border-bottom:4px solid #714B67">
+    <div class="col-12" style="margin-bottom:16px">
+      <img src="icon.png" alt="Saudi Riyal Symbol" width="88" height="88" style="margin:0 16px 8px 0;border-radius:20px">
+      <span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #714B67;border-radius:999px;font-size:13px;font-weight:600;color:#714B67">currency_sar_symbol</span><span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #714B67;border-radius:999px;font-size:13px;font-weight:600;color:#714B67">Odoo 17.0</span><span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #714B67;border-radius:999px;font-size:13px;font-weight:600;color:#714B67">Community + Enterprise</span><span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #714B67;border-radius:999px;font-size:13px;font-weight:600;color:#714B67">LGPL-3</span>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:28px">
-      <div dir="ltr" style="flex:1 1 320px;text-align:left">
-        <h1 style="font-size:32px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#FFFFFF">Saudi Riyal Symbol</h1>
-        <p style="font-size:17px;color:#F3E8F0;margin:0">Shows the new Saudi Riyal sign for SAR amounts everywhere in Odoo, on every device.</p>
-      </div>
-      <div dir="rtl" style="flex:1 1 320px;text-align:right">
-        <h1 style="font-size:32px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#FFFFFF">&#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;</h1>
-        <p style="font-size:17px;color:#F3E8F0;margin:0">&#1610;&#1593;&#1585;&#1590; &#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583; &#1604;&#1605;&#1576;&#1575;&#1604;&#1594; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1601;&#1610; &#1603;&#1604; Odoo&#1548; &#1608;&#1593;&#1604;&#1609; &#1603;&#1604; &#1580;&#1607;&#1575;&#1586;.</p>
-      </div>
+    <div class="col-md-6" dir="ltr">
+      <h1 style="font-size:32px;font-weight:700;margin:0 0 10px;color:#714B67">Saudi Riyal Symbol</h1>
+      <p style="font-size:17px;margin:0">Shows the new Saudi Riyal sign for SAR amounts everywhere in Odoo, on every device.</p>
+    </div>
+    <div class="col-md-6" dir="rtl">
+      <h1 style="font-size:32px;font-weight:700;margin:0 0 10px;color:#714B67">&#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;</h1>
+      <p style="font-size:17px;margin:0">&#1610;&#1593;&#1585;&#1590; &#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583; &#1604;&#1605;&#1576;&#1575;&#1604;&#1594; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1601;&#1610; &#1603;&#1604; Odoo&#1548; &#1608;&#1593;&#1604;&#1609; &#1603;&#1604; &#1580;&#1607;&#1575;&#1586;.</p>
     </div>
   </div>
 
   <!-- FEATURES: one card per feature, English on top, Arabic under it -->
-  <div style="margin-bottom:24px;background:rgba(113,75,103,.10);border-radius:16px;padding:24px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:18px">
-      <div dir="ltr" style="text-align:left"><span style="font-size:14px;font-weight:600;color:#01585C">Features</span><h2 style="font-size:26px;font-weight:700;margin:0;color:#1F2937">What it does</h2></div>
-      <div dir="rtl" style="text-align:right"><span style="font-size:14px;font-weight:600;color:#01585C">&#1575;&#1604;&#1582;&#1589;&#1575;&#1574;&#1589;</span><h2 style="font-size:26px;font-weight:700;margin:0;color:#1F2937">&#1605;&#1575;&#1584;&#1575; &#1610;&#1601;&#1593;&#1604;</h2></div>
+
+  <div class="row" style="margin-top:40px;margin-bottom:16px">
+    <div class="col-md-6" dir="ltr"><div style="font-size:14px;font-weight:600;color:#017E84">Features</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#714B67">What it does</h2></div>
+    <div class="col-md-6" dir="rtl"><div style="font-size:14px;font-weight:600;color:#017E84">&#1575;&#1604;&#1582;&#1589;&#1575;&#1574;&#1589;</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#714B67">&#1605;&#1575;&#1584;&#1575; &#1610;&#1601;&#1593;&#1604;</h2></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #714B67;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">The official sign</h3><p style="margin:0">The SAR currency shows the Saudi Riyal sign (Unicode U+20C1) instead of "SR", drawn from the design published by the Saudi Central Bank.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">&#1575;&#1604;&#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1587;&#1605;&#1610;</h3><p style="margin:0">&#1578;&#1593;&#1585;&#1590; &#1593;&#1605;&#1604;&#1577; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; (SAR) &#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610; (U+20C1) &#1576;&#1583;&#1604; &#171;SR&#187;&#1548; &#1605;&#1585;&#1587;&#1608;&#1605;&#1575;&#1611; &#1605;&#1606; &#1575;&#1604;&#1578;&#1589;&#1605;&#1610;&#1605; &#1575;&#1604;&#1584;&#1610; &#1606;&#1588;&#1585;&#1607; &#1575;&#1604;&#1576;&#1606;&#1603; &#1575;&#1604;&#1605;&#1585;&#1603;&#1586;&#1610; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;.</p></div>
+      </div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:16px">
-      <div style="flex:1 1 300px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-top:4px solid #714B67;border-radius:12px;padding:20px">
-        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">The official sign</h3><p style="margin:0;color:#4B5563">The SAR currency shows the Saudi Riyal sign (Unicode U+20C1) instead of "SR", drawn from the design published by the Saudi Central Bank.</p></div>
-        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#714B67">&#1575;&#1604;&#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1587;&#1605;&#1610;</h3><p style="margin:0;color:#4B5563">&#1578;&#1593;&#1585;&#1590; &#1593;&#1605;&#1604;&#1577; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; (SAR) &#1585;&#1605;&#1586; &#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610; (U+20C1) &#1576;&#1583;&#1604; &#171;SR&#187;&#1548; &#1605;&#1585;&#1587;&#1608;&#1605;&#1575;&#1611; &#1605;&#1606; &#1575;&#1604;&#1578;&#1589;&#1605;&#1610;&#1605; &#1575;&#1604;&#1584;&#1610; &#1606;&#1588;&#1585;&#1607; &#1575;&#1604;&#1576;&#1606;&#1603; &#1575;&#1604;&#1605;&#1585;&#1603;&#1586;&#1610; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;.</p></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #017E84;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#017E84">Shows on every device</h3><p style="margin:0">Most fonts do not have the new sign yet. A tiny font (about 1 KB) adds it for this one character only, so numbers and text keep their usual font.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#017E84">&#1610;&#1592;&#1607;&#1585; &#1593;&#1604;&#1609; &#1603;&#1604; &#1580;&#1607;&#1575;&#1586;</h3><p style="margin:0">&#1605;&#1593;&#1592;&#1605; &#1575;&#1604;&#1582;&#1591;&#1608;&#1591; &#1604;&#1575; &#1578;&#1581;&#1578;&#1608;&#1610; &#1575;&#1604;&#1585;&#1605;&#1586; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583; &#1576;&#1593;&#1583;. &#1582;&#1591; &#1589;&#1594;&#1610;&#1585; &#1580;&#1583;&#1575;&#1611; (&#1606;&#1581;&#1608; 1 &#1603;&#1610;&#1604;&#1608;&#1576;&#1575;&#1610;&#1578;) &#1610;&#1590;&#1610;&#1601;&#1607; &#1604;&#1607;&#1584;&#1575; &#1575;&#1604;&#1581;&#1585;&#1601; &#1608;&#1581;&#1583;&#1607;&#1548; &#1601;&#1578;&#1576;&#1602;&#1609; &#1575;&#1604;&#1571;&#1585;&#1602;&#1575;&#1605; &#1608;&#1575;&#1604;&#1606;&#1589;&#1608;&#1589; &#1576;&#1582;&#1591;&#1607;&#1575; &#1575;&#1604;&#1605;&#1593;&#1578;&#1575;&#1583;.</p></div>
       </div>
-      <div style="flex:1 1 300px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-top:4px solid #017E84;border-radius:12px;padding:20px">
-        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">Shows on every device</h3><p style="margin:0;color:#4B5563">Most fonts do not have the new sign yet. A tiny font (about 1 KB) adds it for this one character only, so numbers and text keep their usual font.</p></div>
-        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#01585C">&#1610;&#1592;&#1607;&#1585; &#1593;&#1604;&#1609; &#1603;&#1604; &#1580;&#1607;&#1575;&#1586;</h3><p style="margin:0;color:#4B5563">&#1605;&#1593;&#1592;&#1605; &#1575;&#1604;&#1582;&#1591;&#1608;&#1591; &#1604;&#1575; &#1578;&#1581;&#1578;&#1608;&#1610; &#1575;&#1604;&#1585;&#1605;&#1586; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583; &#1576;&#1593;&#1583;. &#1582;&#1591; &#1589;&#1594;&#1610;&#1585; &#1580;&#1583;&#1575;&#1611; (&#1606;&#1581;&#1608; 1 &#1603;&#1610;&#1604;&#1608;&#1576;&#1575;&#1610;&#1578;) &#1610;&#1590;&#1610;&#1601;&#1607; &#1604;&#1607;&#1584;&#1575; &#1575;&#1604;&#1581;&#1585;&#1601; &#1608;&#1581;&#1583;&#1607;&#1548; &#1601;&#1578;&#1576;&#1602;&#1609; &#1575;&#1604;&#1571;&#1585;&#1602;&#1575;&#1605; &#1608;&#1575;&#1604;&#1606;&#1589;&#1608;&#1589; &#1576;&#1582;&#1591;&#1607;&#1575; &#1575;&#1604;&#1605;&#1593;&#1578;&#1575;&#1583;.</p></div>
-      </div>
-      <div style="flex:1 1 300px;background:#E1F3EC;border:1px solid rgba(15,122,100,.18);border-top:4px solid #21B799;border-radius:12px;padding:20px">
-        <div dir="ltr" style="text-align:left"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#0F7A64">Everywhere amounts show</h3><p style="margin:0;color:#4B5563">The backend, Point of Sale and its receipts, PDF invoices and quotations, the website and the customer portal. Uninstalling puts "SR" back.</p></div>
-        <div dir="rtl" style="text-align:right;border-top:1px solid rgba(31,41,55,.12);margin-top:14px;padding-top:12px"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#0F7A64">&#1601;&#1610; &#1603;&#1604; &#1605;&#1603;&#1575;&#1606; &#1578;&#1592;&#1607;&#1585; &#1601;&#1610;&#1607; &#1575;&#1604;&#1605;&#1576;&#1575;&#1604;&#1594;</h3><p style="margin:0;color:#4B5563">&#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577;&#1548; &#1608;&#1606;&#1602;&#1591;&#1577; &#1575;&#1604;&#1576;&#1610;&#1593; &#1608;&#1573;&#1610;&#1589;&#1575;&#1604;&#1575;&#1578;&#1607;&#1575;&#1548; &#1608;&#1601;&#1608;&#1575;&#1578;&#1610;&#1585; &#1608;&#1593;&#1585;&#1608;&#1590; &#1571;&#1587;&#1593;&#1575;&#1585; PDF&#1548; &#1608;&#1575;&#1604;&#1605;&#1608;&#1602;&#1593; &#1608;&#1576;&#1608;&#1575;&#1576;&#1577; &#1575;&#1604;&#1593;&#1605;&#1604;&#1575;&#1569;. &#1608;&#1593;&#1606;&#1583; &#1573;&#1586;&#1575;&#1604;&#1577; &#1575;&#1604;&#1605;&#1608;&#1583;&#1610;&#1604; &#1610;&#1593;&#1608;&#1583; &#171;SR&#187;.</p></div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #21B799;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#21B799">Everywhere amounts show</h3><p style="margin:0">The backend, Point of Sale and its receipts, PDF invoices and quotations, the website and the customer portal. Uninstalling puts "SR" back.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#21B799">&#1601;&#1610; &#1603;&#1604; &#1605;&#1603;&#1575;&#1606; &#1578;&#1592;&#1607;&#1585; &#1601;&#1610;&#1607; &#1575;&#1604;&#1605;&#1576;&#1575;&#1604;&#1594;</h3><p style="margin:0">&#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577;&#1548; &#1608;&#1606;&#1602;&#1591;&#1577; &#1575;&#1604;&#1576;&#1610;&#1593; &#1608;&#1573;&#1610;&#1589;&#1575;&#1604;&#1575;&#1578;&#1607;&#1575;&#1548; &#1608;&#1601;&#1608;&#1575;&#1578;&#1610;&#1585; &#1608;&#1593;&#1585;&#1608;&#1590; &#1571;&#1587;&#1593;&#1575;&#1585; PDF&#1548; &#1608;&#1575;&#1604;&#1605;&#1608;&#1602;&#1593; &#1608;&#1576;&#1608;&#1575;&#1576;&#1577; &#1575;&#1604;&#1593;&#1605;&#1604;&#1575;&#1569;. &#1608;&#1593;&#1606;&#1583; &#1573;&#1586;&#1575;&#1604;&#1577; &#1575;&#1604;&#1605;&#1608;&#1583;&#1610;&#1604; &#1610;&#1593;&#1608;&#1583; &#171;SR&#187;.</p></div>
       </div>
     </div>
   </div>
 
+  <!-- SCREENSHOTS: full width, the caption under each -->
+
+  <div class="row" style="margin-top:40px;margin-bottom:16px">
+    <div class="col-md-6" dir="ltr"><div style="font-size:14px;font-weight:600;color:#017E84">Screenshots</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#714B67">See it in Odoo</h2></div>
+    <div class="col-md-6" dir="rtl"><div style="font-size:14px;font-weight:600;color:#017E84">&#1605;&#1606; &#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577;</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#714B67">&#1588;&#1575;&#1607;&#1583;&#1607; &#1601;&#1610; Odoo</h2></div>
+  </div>
+  <div class="row">
+    <div class="col-12" style="margin-bottom:28px">
+      <img src="screenshot_1_pdf.jpg" alt="A PDF quotation with the Saudi Riyal sign" class="img-fluid d-block mx-auto" style="border:1px solid #D9CCD6;border-radius:10px">
+      <div class="row" style="margin-top:8px;font-size:14px;color:#8A8F98">
+        <div class="col-6" dir="ltr">A PDF quotation</div><div class="col-6" dir="rtl">&#1593;&#1585;&#1590; &#1587;&#1593;&#1585; PDF</div>
+      </div>
+    </div>
+    <div class="col-12" style="margin-bottom:28px">
+      <img src="screenshot_2_portal.jpg" alt="A quotation in the customer portal" class="img-fluid d-block mx-auto" style="border:1px solid #D9CCD6;border-radius:10px">
+      <div class="row" style="margin-top:8px;font-size:14px;color:#8A8F98">
+        <div class="col-6" dir="ltr">A quotation in the customer portal</div><div class="col-6" dir="rtl">&#1593;&#1585;&#1590; &#1587;&#1593;&#1585; &#1601;&#1610; &#1576;&#1608;&#1575;&#1576;&#1577; &#1575;&#1604;&#1593;&#1605;&#1604;&#1575;&#1569;</div>
+      </div>
+    </div>
+    <div class="col-12" style="margin-bottom:28px">
+      <img src="screenshot_3_pos.jpg" alt="Point of Sale totals" class="img-fluid d-block mx-auto" style="border:1px solid #D9CCD6;border-radius:10px">
+      <div class="row" style="margin-top:8px;font-size:14px;color:#8A8F98">
+        <div class="col-6" dir="ltr">Point of Sale</div><div class="col-6" dir="rtl">&#1606;&#1602;&#1591;&#1577; &#1575;&#1604;&#1576;&#1610;&#1593;</div>
+      </div>
+    </div>
+    <div class="col-md-6" style="margin-bottom:28px">
+      <img src="screenshot_4_receipt.jpg" alt="Point of Sale receipt" class="img-fluid d-block mx-auto" style="border:1px solid #D9CCD6;border-radius:10px">
+      <div class="row" style="margin-top:8px;font-size:14px;color:#8A8F98">
+        <div class="col-6" dir="ltr">The Point of Sale receipt</div><div class="col-6" dir="rtl">&#1573;&#1610;&#1589;&#1575;&#1604; &#1606;&#1602;&#1591;&#1577; &#1575;&#1604;&#1576;&#1610;&#1593;</div>
+      </div>
+    </div>
+  </div>
 
   <!-- HOW TO USE -->
-  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
-    <div dir="ltr" style="flex:1 1 320px;background:#F3E9F0;border:1px solid rgba(113,75,103,.18);border-radius:12px;padding:20px;text-align:left">
-      <span style="font-size:14px;font-weight:600;color:#01585C">How to use</span>
-      <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;color:#1F2937">In three steps</h2>
-      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">1</span>Install the module from <b>Apps</b>.</p>
-      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">2</span>Nothing to set up: every SAR amount now shows the new sign.</p>
-      <p style="margin:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-right:8px">3</span>Open your invoices, Point of Sale or a PDF report to see it.</p>
+
+  <div class="row" style="margin-top:40px;margin-bottom:16px">
+    <div class="col-md-6" dir="ltr"><div style="font-size:14px;font-weight:600;color:#017E84">How to use</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#714B67">In three steps</h2></div>
+    <div class="col-md-6" dir="rtl"><div style="font-size:14px;font-weight:600;color:#017E84">&#1603;&#1610;&#1601;&#1610;&#1577; &#1575;&#1604;&#1575;&#1587;&#1578;&#1582;&#1583;&#1575;&#1605;</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#714B67">&#1601;&#1610; &#1579;&#1604;&#1575;&#1579; &#1582;&#1591;&#1608;&#1575;&#1578;</h2></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6" dir="ltr" style="margin-bottom:16px">
+      <p style="margin:0 0 10px;padding-left:12px;border-left:3px solid #017E84"><b style="color:#714B67">1.</b> Install the module from <b>Apps</b>.</p>
+      <p style="margin:0 0 10px;padding-left:12px;border-left:3px solid #017E84"><b style="color:#714B67">2.</b> Nothing to set up: every SAR amount now shows the new sign.</p>
+      <p style="margin:0 0 10px;padding-left:12px;border-left:3px solid #017E84"><b style="color:#714B67">3.</b> Open your invoices, Point of Sale or a PDF report to see it.</p>
     </div>
-    <div dir="rtl" style="flex:1 1 320px;background:#E2F1F2;border:1px solid rgba(1,126,132,.18);border-radius:12px;padding:20px;text-align:right">
-      <span style="font-size:14px;font-weight:600;color:#01585C">&#1603;&#1610;&#1601;&#1610;&#1577; &#1575;&#1604;&#1575;&#1587;&#1578;&#1582;&#1583;&#1575;&#1605;</span>
-      <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;color:#1F2937">&#1601;&#1610; &#1579;&#1604;&#1575;&#1579; &#1582;&#1591;&#1608;&#1575;&#1578;</h2>
-      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">&#1633;</span>&#1579;&#1576;&#1617;&#1578; &#1575;&#1604;&#1605;&#1608;&#1583;&#1610;&#1604; &#1605;&#1606; <b>&#1575;&#1604;&#1578;&#1591;&#1576;&#1610;&#1602;&#1575;&#1578;</b>.</p>
-      <p style="margin:0 0 8px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">&#1634;</span>&#1604;&#1575; &#1610;&#1581;&#1578;&#1575;&#1580; &#1573;&#1593;&#1583;&#1575;&#1583;&#1575;&#1611;: &#1603;&#1604; &#1605;&#1576;&#1604;&#1594; &#1576;&#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1610;&#1592;&#1607;&#1585; &#1576;&#1575;&#1604;&#1585;&#1605;&#1586; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583;.</p>
-      <p style="margin:0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#714B67;color:#FFFFFF;font-weight:700;font-size:13px;margin-left:8px">&#1635;</span>&#1575;&#1601;&#1578;&#1581; &#1575;&#1604;&#1601;&#1608;&#1575;&#1578;&#1610;&#1585; &#1571;&#1608; &#1606;&#1602;&#1591;&#1577; &#1575;&#1604;&#1576;&#1610;&#1593; &#1571;&#1608; &#1578;&#1602;&#1585;&#1610;&#1585; PDF &#1604;&#1578;&#1585;&#1575;&#1607;.</p>
+    <div class="col-md-6" dir="rtl" style="margin-bottom:16px">
+      <p style="margin:0 0 10px;padding-right:12px;border-right:3px solid #017E84"><b style="color:#714B67">&#1633;.</b> &#1579;&#1576;&#1617;&#1578; &#1575;&#1604;&#1605;&#1608;&#1583;&#1610;&#1604; &#1605;&#1606; <b>&#1575;&#1604;&#1578;&#1591;&#1576;&#1610;&#1602;&#1575;&#1578;</b>.</p>
+      <p style="margin:0 0 10px;padding-right:12px;border-right:3px solid #017E84"><b style="color:#714B67">&#1634;.</b> &#1604;&#1575; &#1610;&#1581;&#1578;&#1575;&#1580; &#1573;&#1593;&#1583;&#1575;&#1583;&#1575;&#1611;: &#1603;&#1604; &#1605;&#1576;&#1604;&#1594; &#1576;&#1575;&#1604;&#1585;&#1610;&#1575;&#1604; &#1610;&#1592;&#1607;&#1585; &#1576;&#1575;&#1604;&#1585;&#1605;&#1586; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583;.</p>
+      <p style="margin:0 0 10px;padding-right:12px;border-right:3px solid #017E84"><b style="color:#714B67">&#1635;.</b> &#1575;&#1601;&#1578;&#1581; &#1575;&#1604;&#1601;&#1608;&#1575;&#1578;&#1610;&#1585; &#1571;&#1608; &#1606;&#1602;&#1591;&#1577; &#1575;&#1604;&#1576;&#1610;&#1593; &#1571;&#1608; &#1578;&#1602;&#1585;&#1610;&#1585; PDF &#1604;&#1578;&#1585;&#1575;&#1607;.</p>
     </div>
   </div>
 
-  <!-- SUPPORT / FOOTER -->
-  <div style="background:linear-gradient(135deg,#714B67 0%,#5A3B52 60%,#01585C 140%);color:#FFFFFF;border-radius:20px;padding:28px 32px">
-    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
-      <div dir="ltr" style="flex:1 1 320px;text-align:left">
-        <div style="font-size:20px;font-weight:700;margin-bottom:4px">Need help?</div>
-        <div style="color:#F3E8F0">Free and open source by Ibrahim Aljuhani. Questions and bug reports are welcome.</div>
-      </div>
-      <div dir="rtl" style="flex:1 1 320px;text-align:right">
-        <div style="font-size:20px;font-weight:700;margin-bottom:4px">&#1578;&#1581;&#1578;&#1575;&#1580; &#1605;&#1587;&#1575;&#1593;&#1583;&#1577;&#1567;</div>
-        <div style="color:#F3E8F0">&#1605;&#1608;&#1583;&#1610;&#1604; &#1605;&#1580;&#1575;&#1606;&#1610; &#1608;&#1605;&#1601;&#1578;&#1608;&#1581; &#1575;&#1604;&#1605;&#1589;&#1583;&#1585; &#1605;&#1606; &#1573;&#1576;&#1585;&#1575;&#1607;&#1610;&#1605; &#1575;&#1604;&#1580;&#1607;&#1606;&#1610;. &#1571;&#1587;&#1574;&#1604;&#1578;&#1603; &#1608;&#1576;&#1604;&#1575;&#1594;&#1575;&#1578;&#1603; &#1605;&#1585;&#1581;&#1617;&#1576; &#1576;&#1607;&#1575;.</div>
-      </div>
+  <!-- SUPPORT -->
+  <div class="row" style="margin-top:32px;padding-top:22px;border-top:4px solid #714B67">
+    <div class="col-md-6" dir="ltr" style="margin-bottom:12px">
+      <div style="font-size:20px;font-weight:700;color:#714B67">Need help?</div>
+      <div>Free and open source by Ibrahim Aljuhani. Questions and bug reports are welcome.</div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center">
-      <a href="mailto:odoo@ia.sa" style="display:inline-block;padding:9px 18px;border-radius:10px;background:#FFFFFF;color:#714B67;font-weight:600;text-decoration:none">odoo@ia.sa</a>
-      <a href="https://odoo.ia.sa/modules/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:600;text-decoration:none">odoo.ia.sa/modules</a>
-      <a href="https://github.com/IbrahimAljuhani/odoo-addons/tree/17.0/currency_sar_symbol" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#FFFFFF;font-weight:600;text-decoration:none">GitHub</a>
+    <div class="col-md-6" dir="rtl" style="margin-bottom:12px">
+      <div style="font-size:20px;font-weight:700;color:#714B67">&#1578;&#1581;&#1578;&#1575;&#1580; &#1605;&#1587;&#1575;&#1593;&#1583;&#1577;&#1567;</div>
+      <div>&#1605;&#1608;&#1583;&#1610;&#1604; &#1605;&#1580;&#1575;&#1606;&#1610; &#1608;&#1605;&#1601;&#1578;&#1608;&#1581; &#1575;&#1604;&#1605;&#1589;&#1583;&#1585; &#1605;&#1606; &#1573;&#1576;&#1585;&#1575;&#1607;&#1610;&#1605; &#1575;&#1604;&#1580;&#1607;&#1606;&#1610;. &#1571;&#1587;&#1574;&#1604;&#1578;&#1603; &#1608;&#1576;&#1604;&#1575;&#1594;&#1575;&#1578;&#1603; &#1605;&#1585;&#1581;&#1617;&#1576; &#1576;&#1607;&#1575;.</div>
+    </div>
+    <div class="col-12 text-center" style="margin-top:8px">
+      <a href="mailto:odoo@ia.sa" style="padding:8px 20px;border:2px solid #714B67;border-radius:10px;font-weight:700;color:#714B67">odoo@ia.sa</a>
     </div>
   </div>
 
