@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+
+    <!-- The phone browser's bar takes the navbar colour (light or dark). -->
+    <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute name="t-att-content">'#3B2838' if request.httprequest.cookies.get('color_scheme') == 'dark' else '#765A78'</attribute>
+        </xpath>
+    </template>
+
+</odoo>

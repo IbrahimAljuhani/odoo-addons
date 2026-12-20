@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates xml:space="preserve">
+
+    <!-- Installed phone app: a share button next to the close button. -->
+    <t t-inherit="web.BurgerMenu" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_burger_menu_close')]" position="before">
+            <button t-if="modernCanShare" type="button"
+                class="o_mui_share btn d-flex align-items-center h-100 bg-transparent border-0 fs-5 text-reset"
+                title="Share" aria-label="Share" t-on-click.stop="onModernShare">
+                <i class="fa fa-share-alt" aria-hidden="true"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

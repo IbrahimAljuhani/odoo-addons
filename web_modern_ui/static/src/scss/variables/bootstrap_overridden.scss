@@ -1,0 +1,7 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// Loaded before web's Bootstrap overrides, so these values win.
+// Ticked checkboxes and radio buttons take the action colour (Odoo teal), like links.
+$form-check-input-checked-bg-color: $o-action !default;
+$form-check-input-checked-border-color: $o-action !default;

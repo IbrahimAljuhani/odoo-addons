@@ -1,0 +1,27 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// The login page (web.login_layout) gets the home menu's background.
+
+body.bg-100:has(.o_database_list) {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #E6D9E3 0%, #E3E1EC 50%, #D6E9EC 100%) fixed !important;
+    // The frontend keeps its own font stack: use the interface font here too.
+    font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    .form-control,
+    .btn {
+        font-family: inherit;
+    }
+
+    .o_database_list {
+        border-radius: 16px;
+        background: rgba(#FFFFFF, .82) !important;
+        box-shadow: 0 12px 36px rgba(#1F2937, .14);
+        backdrop-filter: blur(6px);
+    }
+
+    .o_database_list > .card-body {
+        padding: 28px 24px;
+    }
+}

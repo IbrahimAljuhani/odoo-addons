@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates xml:space="preserve">
+
+    <!-- The apps dropdown becomes a button that shows or hides the home menu. -->
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//Dropdown" position="replace">
+            <div class="o_navbar_apps_menu">
+                <button type="button" class="o_mui_home_toggle" data-hotkey="h"
+                    t-att-class="{ o_mui_active: modernHome.isOpen }"
+                    t-att-title="modernHomeToggleTitle" t-att-aria-label="modernHomeToggleTitle"
+                    t-on-click="onModernHomeToggle">
+                    <i class="oi oi-apps" aria-hidden="true"/>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- The current app's icon before its name. -->
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[@t-esc='currentApp.name']" position="before">
+            <img t-if="!ui.isSmall and modernBrandIcon" class="o_mui_brand_icon"
+                t-att-src="modernBrandIcon" alt="" draggable="false"/>
+        </xpath>
+    </t>
+
+</templates>
