@@ -75,4 +75,4 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Author
 
-Ibrahim Aljuhani · [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · info@ia.sa
+Ibrahim Aljuhani · [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · odoo@ia.sa
