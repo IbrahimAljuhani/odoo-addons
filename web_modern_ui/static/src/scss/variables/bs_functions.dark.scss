@@ -1,0 +1,15 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// Bootstrap makes soft backgrounds (alerts, badges, table rows) by mixing a
+// colour with white, and strong text by mixing it with black. On a dark page
+// the two must swap: soft means closer to the dark surface, strong means
+// closer to white. Loaded right after Bootstrap's own functions, dark bundle only.
+
+@function tint-color($color, $weight) {
+    @return mix(#1F1C26, $color, $weight);
+}
+
+@function shade-color($color, $weight) {
+    @return mix(#FFFFFF, $color, $weight);
+}

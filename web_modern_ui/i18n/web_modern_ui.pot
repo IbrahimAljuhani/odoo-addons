@@ -1,0 +1,91 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * web_modern_ui
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 00:00+0000\n"
+"PO-Revision-Date: 2026-12-19 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/color_scheme/color_scheme.js:0
+msgid "Dark Mode"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users_settings__modern_ui_app_order
+msgid "Home Menu App Order"
+msgstr ""
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/home_menu/home_menu_service.js:0
+#: code:addons/web_modern_ui/static/src/navbar/navbar.js:0
+msgid "Home Menu"
+msgstr ""
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/lang_switcher/lang_switcher.js:0
+msgid "Language"
+msgstr ""
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/home_menu/home_menu.xml:0
+msgid "No result found"
+msgstr ""
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/home_menu/home_menu.js:0
+#: code:addons/web_modern_ui/static/src/navbar/navbar.js:0
+msgid "Previous view"
+msgstr ""
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/home_menu/home_menu.js:0
+msgid "Search..."
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model,name:web_modern_ui.model_res_users_settings
+msgid "User Settings"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users__modern_ui_color_scheme
+#: model:ir.model.fields,field_description:web_modern_ui.field_res_users_settings__modern_ui_color_scheme
+msgid "Appearance"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__dark
+msgid "Dark"
+msgstr ""
+
+#. module: web_modern_ui
+#. odoo-javascript
+#: code:addons/web_modern_ui/static/src/home_menu/home_menu.js:0
+msgid "Drop files here"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__light
+msgid "Light"
+msgstr ""
+
+#. module: web_modern_ui
+#: model:ir.model.fields.selection,name:web_modern_ui.selection__res_users_settings__modern_ui_color_scheme__device
+msgid "Same as the device"
+msgstr ""

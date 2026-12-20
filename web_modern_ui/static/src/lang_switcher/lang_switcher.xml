@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates xml:space="preserve">
+
+    <t t-name="web_modern_ui.LangSwitcher">
+        <div t-if="this.state.langs.length > 1" class="o_mui_lang_switcher d-flex align-items-center">
+            <!-- Two languages: one button for the other one. -->
+            <button t-if="this.others.length === 1" type="button" class="o_mui_lang_btn o_nav_entry"
+                t-att-title="this.title" t-att-aria-label="this.title"
+                t-att-lang="this.others[0].code.replace('_', '-')"
+                t-on-click="() => this.switchTo(this.others[0])">
+                <i class="oi" data-icon="translate" aria-hidden="true"/>
+                <span class="o_mui_lang_label" t-out="this.ui.isSmall ? this.others[0].short : this.others[0].name"/>
+            </button>
+            <!-- More: a list of them. -->
+            <Dropdown t-else="">
+                <button type="button" class="o_mui_lang_btn o_nav_entry" t-att-title="this.title" t-att-aria-label="this.title">
+                    <i class="oi" data-icon="translate" aria-hidden="true"/>
+                    <span class="o_mui_lang_label" t-out="this.current ? (this.ui.isSmall ? this.current.short : this.current.name) : ''"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem t-foreach="this.state.langs" t-as="lang" t-key="lang.code"
+                        class="{ 'o_mui_lang_item': true, active: this.isCurrent(lang) }"
+                        attrs="{ lang: lang.code.replace('_', '-') }"
+                        onSelected="() => this.switchTo(lang)">
+                        <t t-out="lang.name"/>
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+</templates>
