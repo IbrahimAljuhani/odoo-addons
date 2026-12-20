@@ -1,4 +1,4 @@
-# Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+# Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     "name": "Modern Backend UI",
@@ -32,7 +32,7 @@ Uninstalling it leaves the database as it was before the install.
     "category": "Tools",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",
-    "support": "info@ia.sa",
+    "support": "odoo@ia.sa",
     "website": "https://odoo.ia.sa/modules/",
     "license": "LGPL-3",
     "depends": ["web"],

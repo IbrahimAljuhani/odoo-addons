@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+# Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     'name': 'POS Pager Number',
@@ -18,7 +18,7 @@ English), at the top of the receipt.
     'author': 'Ibrahim Aljuhani',
     'maintainer': 'Ibrahim Aljuhani',
     'website': 'https://odoo.ia.sa/modules/',
-    'support': 'info@ia.sa',
+    'support': 'odoo@ia.sa',
     'license': 'LGPL-3',
     'depends': [
         'point_of_sale',
