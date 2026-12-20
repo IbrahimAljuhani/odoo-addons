@@ -9,6 +9,7 @@ the other versions: [main branch](../../tree/main).
 
 | Module | What it does | Version |
 |---|---|---|
+| [currency_sar_symbol](currency_sar_symbol) | Shows the new Saudi Riyal sign (U+20C1) for SAR amounts everywhere: backend, Point of Sale, PDF reports, website and portal | `17.0.1.0.0` |
 | [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `17.0.1.2.0` |
 | [web_modern_ui](web_modern_ui) | Community only: full-screen home menu with live search and drag-to-reorder apps, a branded navbar, dark mode, a language switch and one Arabic/Latin font | `17.0.1.1.0` |
 

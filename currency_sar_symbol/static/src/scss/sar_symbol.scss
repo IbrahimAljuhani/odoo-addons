@@ -1,0 +1,26 @@
+// The Saudi Riyal sign (U+20C1) is still missing from most fonts. Odoo puts the
+// family 'Odoo Unicode Support Noto' in its font stacks as a fallback for
+// characters the main font lacks; this adds the sign to that family.
+// unicode-range keeps every other character on its usual font.
+@function o-sar-symbol-src($file) {
+    @return url('/currency_sar_symbol/static/src/fonts/#{$file}.woff') format('woff'),
+            url('/currency_sar_symbol/static/src/fonts/#{$file}.ttf') format('truetype');
+}
+
+// A face per weight and style: a family only lends a face to text of the
+// weight and style it was declared for.
+@mixin o-sar-symbol-faces($family) {
+    @each $style in (normal, italic) {
+        @each $weight in (100, 200, 300, 400, 500, 600, 700, 800, 900) {
+            @font-face {
+                font-family: $family;
+                src: o-sar-symbol-src('sar_symbol');
+                font-weight: $weight;
+                font-style: $style;
+                unicode-range: U+20C1;
+            }
+        }
+    }
+}
+
+@include o-sar-symbol-faces('Odoo Unicode Support Noto');
