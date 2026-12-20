@@ -132,10 +132,6 @@ export class ModernHomeMenu extends Component {
         return _t("Search...");
     }
 
-    get closeTitle() {
-        return _t("Previous view");
-    }
-
     iconSrc(item) {
         return iconSource(item?.webIconData);
     }

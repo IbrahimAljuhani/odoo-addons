@@ -84,13 +84,14 @@ body.o_mui_home_open {
     }
 }
 
-// While the home menu is shown, the navbar keeps only the toggle and the systray.
-// (On phones the side menu toggle is hidden too: the home menu's close button goes back.)
+// While the home menu is shown, the navbar keeps only the systray: the apps button
+// shows only inside an app. Back to the open app: Escape or the browser's Back button.
 body.o_mui_home_open .o_main_navbar {
     .o_menu_brand,
     .o_mui_brand_icon,
     .o_menu_sections,
-    .o_menu_toggle {
+    .o_menu_toggle,
+    .o_navbar_apps_menu {
         visibility: hidden;
     }
 }

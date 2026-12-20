@@ -6,12 +6,6 @@
     <t t-name="web_modern_ui.HomeMenu">
         <div class="o_mui_home">
             <div class="o_mui_home_inner">
-                <!-- Phones only: on a computer the navbar button goes back. -->
-                <button t-if="home.hasBackground and ui.isSmall" type="button" class="o_mui_close btn"
-                    t-att-title="closeTitle" t-att-aria-label="closeTitle"
-                    t-on-click="() => this.homeMenu.close()">
-                    <i class="oi oi-close" aria-hidden="true"/>
-                </button>
                 <div class="o_mui_search" t-att-class="{ o_mui_search_shown: showSearch }">
                     <i class="oi oi-search o_mui_search_icon" aria-hidden="true"/>
                     <input t-ref="search" type="search" class="o_mui_search_input"

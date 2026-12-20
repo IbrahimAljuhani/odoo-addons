@@ -2,7 +2,7 @@
 
 **A full-screen home menu, a branded navbar and a dark mode for Odoo Community.**
 
-[العربية](README.ar.md) · Version `18.0.1.0.0` · License LGPL-3
+[العربية](README.ar.md) · Version `18.0.1.0.1` · License LGPL-3
 
 ## Features
 

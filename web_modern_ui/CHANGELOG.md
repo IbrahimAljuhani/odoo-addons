@@ -1,5 +1,11 @@
 # Changelog — web_modern_ui (Odoo 18)
 
+## 18.0.1.0.1 — 2026-12-20
+
+### Changed
+- The navbar apps button shows only inside an app, not on the home menu itself. Escape or the browser's Back button returns to the open app.
+- The close button (✕) on the phone home menu is removed: the phone's Back button returns to the open app.
+
 ## 18.0.1.0.0 — 2026-12-20
 
 ### Added

@@ -23,25 +23,6 @@
     padding: 48px 24px 64px;
 }
 
-// Back to the open app (phones only).
-.o_mui_close {
-    display: block;
-    width: 40px;
-    height: 40px;
-    margin: 0 0 12px auto;
-    padding: 0;
-    border-radius: 50%;
-    background: $mui-tile-hover;
-    color: $mui-ink;
-    font-size: 1.1rem;
-
-    &:hover,
-    &:focus-visible {
-        background: $mui-surface;
-        color: $mui-ink;
-    }
-}
-
 // = Search: hidden until the user types (always shown on phones)
 .o_mui_search {
     position: relative;
