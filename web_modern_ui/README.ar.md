@@ -79,6 +79,6 @@ sudo odoo-manage addons --instance prod --install web_modern_ui --db mycompany
 
 ## المطوّر
 
-إبراهيم الجهني · [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · info@ia.sa
+إبراهيم الجهني · [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · odoo@ia.sa
 
 </div>

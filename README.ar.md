@@ -4,7 +4,7 @@
 
 **موديلات Odoo 20 مفتوحة المصدر**
 
-المطوّر: إبراهيم الجهني · [English](README.md) · الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: info@ia.sa
+المطوّر: إبراهيم الجهني · [English](README.md) · الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: odoo@ia.sa
 
 التعريف بالمشروع وبقية الإصدارات في [الفرع الرئيسي](../../tree/main/README.ar.md).
 
@@ -65,7 +65,7 @@ rm -rf /tmp/odoo-addons
 
 ## الأمان والترخيص
 
-- **الثغرات:** أبلغ عنها بشكل خاص على info@ia.sa، وليس في Issue عام.
+- **الثغرات:** أبلغ عنها بشكل خاص على odoo@ia.sa، وليس في Issue عام.
 - **الترخيص:** [LGPL-3.0](LICENSE).
 - **الاستقلالية:** مشروع مستقل، غير تابع لشركة Odoo S.A.
 

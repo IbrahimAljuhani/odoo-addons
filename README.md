@@ -3,7 +3,7 @@
 Open-source modules for **Odoo 20**, by Ibrahim Aljuhani. About the project and
 the other versions: [main branch](../../tree/main).
 
-[العربية](README.ar.md) · Website: [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · Contact: info@ia.sa
+[العربية](README.ar.md) · Website: [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · Contact: odoo@ia.sa
 
 ## Modules
 
@@ -59,6 +59,6 @@ backup first and rolls back if the update fails.
 
 ## Security and license
 
-- **Vulnerabilities:** report them privately to info@ia.sa, not in a public issue.
+- **Vulnerabilities:** report them privately to odoo@ia.sa, not in a public issue.
 - **License:** [LGPL-3.0](LICENSE).
 - **Independence:** an independent project, not affiliated with Odoo S.A.
