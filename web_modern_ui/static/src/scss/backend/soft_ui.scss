@@ -1,0 +1,61 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// A calmer look for forms, lists and cards. Written with Odoo's own gray scale,
+// so it follows the light and the dark palette.
+
+// Form sheets: rounded and gently lifted off the page.
+.o_form_view .o_form_sheet_bg > .o_form_sheet {
+    border-color: transparent;
+    border-radius: $mui-radius;
+    box-shadow: 0 1px 2px rgba(#000000, .04), 0 8px 24px rgba(#000000, .06);
+}
+
+// Lists: a quiet header and a soft hover on rows.
+.o_list_renderer .o_list_table {
+    thead th {
+        background-color: $o-gray-100;
+        color: $o-gray-700;
+        font-weight: 600;
+    }
+
+    tbody > tr.o_data_row:hover > td {
+        background-color: rgba($o-brand-primary, .05);
+    }
+}
+
+// Kanban cards: rounded corners, and a lift under the pointer.
+.o_kanban_renderer .o_kanban_record:not(.o_kanban_ghost) {
+    border-radius: $mui-radius;
+    transition: box-shadow .15s;
+
+    &:hover {
+        box-shadow: 0 6px 18px rgba(#000000, .08);
+    }
+}
+
+// Fields: the focused field gets the brand colour.
+.o_field_widget .o_input:focus,
+.o_field_widget input:focus,
+.o_field_widget textarea:focus {
+    border-color: $o-brand-primary;
+}
+
+// Dialogs and dropdowns: rounder corners.
+.modal-content {
+    border-radius: $mui-radius;
+}
+
+.o-dropdown--menu.dropdown-menu {
+    border-radius: $o-border-radius-lg;
+}
+
+// Notebook tabs: the open tab is marked with the brand colour.
+.o_notebook {
+    --notebook-link-border-color-active-accent: #{$o-brand-primary};
+}
+
+// The table picker of the text editor has the Community colour written in.
+.o-we-tablepicker .o-we-cell.active {
+    background-color: $o-brand-odoo;
+}

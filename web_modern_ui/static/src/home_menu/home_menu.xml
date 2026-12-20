@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates xml:space="preserve">
+
+    <t t-name="web_modern_ui.HomeMenu">
+        <div class="o_mui_home">
+            <div class="o_mui_home_inner">
+                <div class="o_mui_search" t-att-class="{ o_mui_search_shown: showSearch }">
+                    <i class="oi oi-search o_mui_search_icon" aria-hidden="true"/>
+                    <input t-ref="search" type="search" class="o_mui_search_input"
+                        t-att-placeholder="placeholder" t-att-aria-label="placeholder"
+                        autocomplete="off" spellcheck="false"
+                        t-model="state.query" t-on-input="onInput"/>
+                </div>
+
+                <!-- All apps (drag to reorder) -->
+                <div t-if="!state.query.trim()" class="o_mui_apps" t-ref="grid" role="menu">
+                    <a t-foreach="apps" t-as="app" t-key="app.id"
+                        class="o_mui_app" role="menuitem"
+                        t-att-class="{ o_mui_focused: app_index === state.focusedIndex }"
+                        t-att-href="app.href" t-att-data-menu-xmlid="app.xmlid"
+                        t-on-click="(ev) => this.onItemClick(ev, app)"
+                        t-on-pointerdown="onAppPointerDown"
+                        t-on-contextmenu="onAppContextMenu">
+                        <t t-call="web_modern_ui.AppIcon">
+                            <t t-set="iconApp" t-value="app"/>
+                        </t>
+                        <span class="o_mui_app_name" t-esc="app.label"/>
+                    </a>
+                </div>
+
+                <!-- Search results: apps and menus -->
+                <div t-else="" class="o_mui_results" role="menu">
+                    <t t-set="searchResults" t-value="results"/>
+                    <a t-foreach="searchResults" t-as="item" t-key="item.id"
+                        class="o_mui_result" role="menuitem"
+                        t-att-class="{ o_mui_focused: item_index === state.focusedIndex }"
+                        t-att-href="item.href" t-att-data-menu-xmlid="item.xmlid"
+                        t-on-click="(ev) => this.onItemClick(ev, item)">
+                        <t t-call="web_modern_ui.AppIcon">
+                            <t t-set="iconApp" t-value="item.icon"/>
+                        </t>
+                        <span class="o_mui_result_text">
+                            <span t-if="item.parents" class="o_mui_result_path" t-esc="item.parents"/>
+                            <span class="o_mui_result_label" t-esc="item.label"/>
+                        </span>
+                    </a>
+                    <div t-if="!searchResults.length" class="o_mui_empty">No result found</div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web_modern_ui.AppIcon">
+        <img t-if="iconApp and iconApp.webIconData" class="o_mui_app_icon" t-att-src="iconSrc(iconApp)" alt="" draggable="false"/>
+        <span t-elif="iconApp and iconApp.webIcon" class="o_mui_app_icon o_mui_app_icon_font"
+            t-attf-style="background-color: {{ iconApp.webIcon.backgroundColor }}; color: {{ iconApp.webIcon.color }};">
+            <i t-att-class="iconApp.webIcon.iconClass" aria-hidden="true"/>
+        </span>
+        <span t-else="" class="o_mui_app_icon o_mui_app_icon_font"><i class="oi oi-apps" aria-hidden="true"/></span>
+    </t>
+
+</templates>

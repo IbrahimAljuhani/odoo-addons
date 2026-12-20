@@ -10,6 +10,7 @@ the other versions: [main branch](../../tree/main).
 | Module | What it does | Version |
 |---|---|---|
 | [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `19.0.1.2.0` |
+| [web_modern_ui](web_modern_ui) | Community only: full-screen home menu with live search and drag-to-reorder apps, a branded navbar, dark mode, a language switch and one Arabic/Latin font | `19.0.1.1.0` |
 
 Module versions start with the Odoo version: `19.0.1.2.0` is module version 1.2.0
 for Odoo 19.

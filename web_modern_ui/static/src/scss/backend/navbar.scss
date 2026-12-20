@@ -1,0 +1,109 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+
+.o_main_navbar {
+    position: relative;
+    z-index: 2; // so the fade below shows over the page
+    background: $mui-navbar-bg;
+    border-bottom-color: transparent;
+
+    // A soft fade under the navbar instead of a hard edge.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 100% 0 auto 0;
+        height: 10px;
+        background: linear-gradient(180deg, $mui-navbar-fade, transparent);
+        pointer-events: none;
+    }
+    // Menu entries are painted with the plain navbar colour by default; let the gradient show.
+    --NavBar-entry-backgroundColor: transparent;
+
+    .o_mui_home_toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 0 $o-horizontal-padding;
+        border: 0;
+        background: transparent;
+        color: rgba(#FFFFFF, .9);
+        font-size: 1.2em;
+        transition: background-color .15s;
+
+        &:hover,
+        &:focus-visible,
+        &.o_mui_active {
+            color: #FFFFFF;
+            background: rgba(#000000, .14);
+        }
+    }
+
+    // The current app's icon, before its name.
+    .o_mui_brand_icon {
+        align-self: center;
+        width: 24px;
+        height: 24px;
+        margin-inline-start: 4px;
+        margin-inline-end: 8px;
+        border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(#000000, .25);
+    }
+}
+
+// On the home menu the navbar is see-through: the page background runs to the top,
+// and its icons take the page's text colour.
+body.o_mui_home_open {
+    background: $mui-page-bg fixed;
+
+    .o_action_manager,
+    .o_mui_home {
+        background: transparent;
+    }
+
+    .o_main_navbar {
+        background: transparent;
+        --NavBar-entry-color: #{$mui-ink};
+        --NavBar-entry-color--hover: #{$mui-ink};
+        --NavBar-entry-backgroundColor--hover: #{$mui-tile-hover};
+
+        &::after {
+            display: none;
+        }
+
+        .o_mui_home_toggle {
+            color: $mui-ink;
+
+            &:hover,
+            &:focus-visible,
+            &.o_mui_active {
+                color: $mui-ink;
+                background: $mui-tile-hover;
+            }
+        }
+    }
+}
+
+// While the home menu is shown, the navbar keeps only the systray: the apps button
+// shows only inside an app. Back to the open app: Escape or the browser's Back button.
+body.o_mui_home_open .o_main_navbar {
+    .o_menu_brand,
+    .o_mui_brand_icon,
+    .o_menu_sections,
+    .o_menu_toggle,
+    .o_navbar_apps_menu {
+        visibility: hidden;
+    }
+}
+
+// Language switcher in the systray: an Odoo navbar entry (o_nav_entry), with its label.
+.o_mui_lang_btn {
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    white-space: nowrap;
+
+    .fa-language {
+        font-size: 1.15em;
+    }
+}

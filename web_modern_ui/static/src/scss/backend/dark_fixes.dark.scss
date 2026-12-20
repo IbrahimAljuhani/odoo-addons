@@ -1,0 +1,38 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// Dark mode only: places that keep a fixed light colour whatever the palette.
+
+// Pictures and logos drawn for a white page get a light frame.
+.o_field_image img[src*="/web/image"],
+.o_form_view .oe_avatar > img {
+    background-color: #FFFFFF;
+}
+
+// Form sheets lift off the page with a darker shadow.
+.o_form_view .o_form_sheet_bg > .o_form_sheet {
+    box-shadow: 0 1px 2px rgba(#000000, .3), 0 8px 24px rgba(#000000, .35);
+}
+
+// Coloured tags and the colour picker: Odoo makes them a pale tint with dark
+// text. On a dark page they become a deep tint with light text.
+@for $i from 1 through length($o-colors) {
+    $-base: nth($o-colors, $i);
+    $-bg: mix($-base, #1F1C26, 30%);
+    $-color: adjust-color($-base, $lightness: 22%);
+
+    .o_tag.o_tag_color_#{$i - 1} {
+        &,
+        &::after {
+            background-color: $-bg;
+            color: $-color;
+        }
+    }
+
+    @if $i > 1 {
+        .o_colorlist_item_color_#{$i - 1} {
+            background-color: $-bg;
+            color: $-color;
+        }
+    }
+}

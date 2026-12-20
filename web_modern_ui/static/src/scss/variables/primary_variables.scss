@@ -1,0 +1,42 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// Loaded before web's primary variables, so these values win over its defaults.
+// The dark palette (primary_variables.dark.scss) is loaded before this file.
+
+// = Brand: buttons use Odoo purple. Community keeps a second brand
+//   colour ($o-brand-odoo, from $o-community-color) for the loading badge, the
+//   colour picker, the export dialog, the phone search header and the editors:
+//   they all take the same purple.
+$o-community-color: #714B67 !default;
+$o-brand-odoo: #714B67 !default;
+$o-brand-primary: #714B67 !default;
+
+// = Links, checkboxes and active items use Odoo teal, as in Odoo Enterprise.
+$o-action: #017E84 !default;
+$o-main-link-color: #017E84 !default;
+
+// = One font for the whole interface, Arabic and Latin alike (static/fonts).
+//   The system fonts stay behind it as a fallback.
+$mui-font-stack: ("IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+$o-font-family-sans-serif: o-add-unicode-support-font($mui-font-stack) !default;
+$o-headings-font-family: o-add-unicode-support-font($mui-font-stack) !default;
+
+// = Softer corners for buttons, fields and cards.
+$o-border-radius: .375rem !default;
+$o-border-radius-sm: .25rem !default;
+$o-border-radius-lg: .5rem !default;
+
+// = Module colours (home menu, navbar, login page).
+$mui-purple: #714B67 !default;
+$mui-teal: #017E84 !default;
+$mui-ink: #1F2937 !default;
+$mui-ink-2: #4B5563 !default;
+$mui-surface: #FFFFFF !default;
+$mui-tile-hover: rgba(#FFFFFF, .55) !default;
+$mui-shadow: rgba(#000000, .12) !default;
+$mui-page-bg: linear-gradient(160deg, #E6D9E3 0%, #E3E1EC 50%, #D6E9EC 100%) !default;
+$mui-navbar-bg: linear-gradient(90deg, #86607D 0%, #765A78 60%, #4C7C82 100%) !default;
+// Under the navbar: a soft fade instead of a hard line.
+$mui-navbar-fade: rgba(#765A78, .28) !default;
+$mui-radius: 12px !default;

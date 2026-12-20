@@ -1,0 +1,15 @@
+// Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+//
+// IBM Plex Sans Arabic (SIL Open Font License 1.1, see static/fonts/OFL.txt),
+// served from the Odoo server itself. Arabic and Latin in one family.
+
+@each $-weight, $-name in (400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold") {
+    @font-face {
+        font-family: "IBM Plex Sans Arabic";
+        font-style: normal;
+        font-weight: $-weight;
+        font-display: swap;
+        src: url("/web_modern_ui/static/fonts/IBMPlexSansArabic-#{$-name}.woff2") format("woff2");
+    }
+}
