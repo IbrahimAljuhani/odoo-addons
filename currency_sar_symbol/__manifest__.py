@@ -1,4 +1,4 @@
-# Copyright 2026 Ibrahim Aljuhani <info@ia.sa>
+# Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     "name": "Saudi Riyal Symbol",
@@ -19,7 +19,7 @@ Uninstalling puts "SR" back.
     "category": "Accounting/Localizations",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",
-    "support": "info@ia.sa",
+    "support": "odoo@ia.sa",
     "website": "https://odoo.ia.sa/modules/",
     "license": "LGPL-3",
     "depends": ["web"],
