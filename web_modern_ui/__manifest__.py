@@ -87,7 +87,7 @@ Uninstalling it leaves the database as it was before the install.
             "web_modern_ui/static/src/scss/backend/*.dark.scss",
         ],
     },
-    "images": ["static/description/screenshot_1_home_en.png"],
+    "images": ["static/description/banner.png", "static/description/screenshot_1_home_en.png"],
     "installable": True,
     "auto_install": False,
     "application": False,
