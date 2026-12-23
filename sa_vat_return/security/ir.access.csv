@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_sa_vat_return_manager,sa.vat.return manager,sa.vat.return,account.group_account_manager,crud,
+access_sa_vat_return_readonly,sa.vat.return readonly,sa.vat.return,account.group_account_readonly,r,
+access_sa_vat_return_line_manager,sa.vat.return.line manager,sa.vat.return.line,account.group_account_manager,crud,
+access_sa_vat_return_line_readonly,sa.vat.return.line readonly,sa.vat.return.line,account.group_account_readonly,r,
+access_sa_vat_return_correction_manager,sa.vat.return.correction manager,sa.vat.return.correction,account.group_account_manager,crud,
+access_sa_vat_return_correction_readonly,sa.vat.return.correction readonly,sa.vat.return.correction,account.group_account_readonly,r,
+sa_vat_return_rule_company,Saudi VAT Return: multi-company,sa.vat.return,,crud,"[('company_id', 'in', company_ids)]"
+access_sa_vat_return_check_level_manager,sa.vat.return.check.level manager,sa.vat.return.check.level,account.group_account_manager,r,
+access_sa_vat_return_check_level_settings,sa.vat.return.check.level settings,sa.vat.return.check.level,group_sa_vat_settings,ru,
+access_sa_vat_return_check_level_readonly,sa.vat.return.check.level readonly,sa.vat.return.check.level,account.group_account_readonly,r,
+access_sa_vat_return_settings_log_manager,sa.vat.return.settings.log manager,sa.vat.return.settings.log,account.group_account_manager,r,
+access_sa_vat_return_settings_log_readonly,sa.vat.return.settings.log readonly,sa.vat.return.settings.log,account.group_account_readonly,r,
+access_sa_vat_return_settings_log_settings,sa.vat.return.settings.log settings,sa.vat.return.settings.log,group_sa_vat_settings,r,
+access_sa_vat_return_ai_export_manager,sa.vat.return.ai.export manager,sa.vat.return.ai.export,account.group_account_manager,cru,
+access_sa_vat_return_ai_export_settings,sa.vat.return.ai.export settings,sa.vat.return.ai.export,group_sa_vat_settings,cru,
+sa_vat_return_check_level_rule_company,Saudi VAT Return check levels: multi-company,sa.vat.return.check.level,,crud,"[('company_id', 'in', company_ids)]"
+sa_vat_return_settings_log_rule_company,Saudi VAT Return settings log: multi-company,sa.vat.return.settings.log,,crud,"[('company_id', 'in', company_ids)]"

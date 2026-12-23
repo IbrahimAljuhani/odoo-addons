@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="action_report_sa_vat_return" model="ir.actions.report">
+        <field name="name">VAT Return</field>
+        <field name="model">sa.vat.return</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sa_vat_return.report_sa_vat_return</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_sa_vat_return"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Styles are inline: wkhtmltopdf with an RTL page gives Bootstrap's table-sm almost no
+         padding, and numbers ended up against the borders. Amounts are plain numbers (the
+         currency is in the column titles; negatives as the company setting says) written left-to-right and right-aligned, so the decimal points line up.
+         Odoo 20: a t-call only sees the arguments written on it (and the root values), not t-set in its body. -->
+    <template id="report_sa_vat_return_rows">
+        <tr t-foreach="lines" t-as="line">
+            <td t-att-style="cell"><span t-field="line.box"/></td>
+            <td t-att-style="num"><span t-out="line.return_id._fmt_amount(line.amount)"/></td>
+            <td t-att-style="num"><span t-out="line.return_id._fmt_amount(line.adjustment)"/></td>
+            <td t-att-style="num"><span t-if="line.has_vat" t-out="line.return_id._fmt_amount(line.vat)"/></td>
+        </tr>
+    </template>
+
+    <template id="report_sa_vat_return">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="cell" t-value="'padding: 7px 10px; border: 1px solid #9a9a9a; vertical-align: middle;'"/>
+                    <t t-set="num" t-value="cell + ' width: 16%; text-align: right; direction: ltr; white-space: nowrap;'"/>
+                    <!-- Explicit colour: some document layouts (Wave, Bubble...) paint table headers white. -->
+                    <t t-set="head" t-value="cell + ' background-color: #ececec; color: #222222; font-weight: bold;'"/>
+                    <t t-set="head_num" t-value="head + ' width: 16%; text-align: center;'"/>
+                    <t t-set="total" t-value="'font-weight: bold; background-color: #f6f6f6; color: #222222;'"/>
+                    <t t-set="label" t-value="'padding: 2px 6px; border: none; color: #555555; white-space: nowrap;'"/>
+                    <t t-set="fmt" t-value="{'widget': 'float', 'precision': 2}"/>
+                    <div class="page">
+                        <h2 style="margin-bottom: 4px;"><span t-field="doc.name"/></h2>
+                        <!-- A label alone in its cell is its own translation term (inside a <p> with
+                             fields, Odoo would make the whole paragraph one term). -->
+                        <table style="margin-bottom: 14px; font-size: 13px; border: none; border-radius: 0;">
+                            <tr>
+                                <td t-att-style="label">Period:</td>
+                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.date_from"/> - <span t-field="doc.date_to"/></td>
+                            </tr>
+                            <tr t-if="doc.company_id.vat">
+                                <td t-att-style="label">VAT Number:</td>
+                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.company_id.vat"/></td>
+                            </tr>
+                            <tr t-if="doc.zatca_reference">
+                                <td t-att-style="label">ZATCA Reference:</td>
+                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.zatca_reference"/></td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <thead>
+                                <tr>
+                                    <th t-att-style="head">VAT on sales</th>
+                                    <th t-att-style="head_num">Amount (SAR)</th>
+                                    <th t-att-style="head_num">Adjustment (SAR)</th>
+                                    <th t-att-style="head_num">VAT (SAR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-call="sa_vat_return.report_sa_vat_return_rows" lines="doc.sale_line_ids" cell="cell" num="num"/>
+                                <tr t-att-style="total">
+                                    <td t-att-style="cell">6. Total sales</td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box6_amount)"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box6_adjustment)"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box6_vat)"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" t-att-style="head">VAT on purchases</td>
+                                </tr>
+                                <t t-call="sa_vat_return.report_sa_vat_return_rows" lines="doc.purchase_line_ids" cell="cell" num="num"/>
+                                <tr t-att-style="total">
+                                    <td t-att-style="cell">12. Total purchases</td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box12_amount)"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box12_adjustment)"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box12_vat)"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" t-att-style="head">Net VAT</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" t-att-style="cell">13. Total VAT due for current period</td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box13_vat)"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" t-att-style="cell" t-out="doc._box14_label()"/>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box14_vat)"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" t-att-style="cell">15. VAT credit carried forward from previous period(s)</td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box15_vat)"/></td>
+                                </tr>
+                                <tr t-att-style="total">
+                                    <td colspan="3" t-att-style="cell">16. Net VAT due (or claimed)</td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.box16_vat)"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-if="doc.correction_ids">
+                            <h4 style="margin-top: 18px;">Corrections (box 14)</h4>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr>
+                                        <th t-att-style="head">Period of the error</th>
+                                        <th t-att-style="head">Direction</th>
+                                        <th t-att-style="head">Reason</th>
+                                        <th t-att-style="head_num">In box 14 (SAR)</th>
+                                    </tr>
+                                </thead>
+                                <tr t-foreach="doc.correction_ids" t-as="corr">
+                                    <td t-att-style="cell"><span t-field="corr.period_date"/></td>
+                                    <td t-att-style="cell"><span t-field="corr.direction"/></td>
+                                    <td t-att-style="cell"><span t-field="corr.name"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(corr.signed_amount)"/></td>
+                                </tr>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
