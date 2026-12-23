@@ -33,7 +33,7 @@ English), at the top of the receipt.
             'pos_pager_number/static/src/overrides/components/**/*.xml',
         ],
     },
-    'images': ['static/description/screenshot_4_receipt.png'],
+    'images': ['static/description/banner.png', 'static/description/screenshot_4_receipt.png'],
     'installable': True,
     'auto_install': False,
     'application': False,
