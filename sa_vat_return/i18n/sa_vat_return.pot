@@ -1,0 +1,1643 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * sa_vat_return
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "%(count)s invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 (below SAR 15,000) or an amendment of the original return."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "%s draft journal entries are dated in this period and are not in the return."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "%s journal items are tagged 14(T) or 15(T). They are not added to the return: enter corrections in the Corrections tab."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "(changed from the default)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__1
+msgid "1. Standard rated sales"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__10
+msgid "10. Zero rated purchases"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__11
+msgid "11. Exempt purchases"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box12_amount
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "12. Total purchases"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box13_vat
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "13. Total VAT due for current period"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box14_vat
+msgid "14. Corrections from previous period"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "14. Corrections from previous period (between SAR ±%s)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box15_vat
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "15. VAT credit carried forward from previous period(s)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box16_vat
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "16. Net VAT due (or claimed)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__2
+msgid "2. Sales to citizens (private healthcare / private education / first house)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__3
+msgid "3. Zero rated domestic sales"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__4
+msgid "4. Exports"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__5
+msgid "5. Exempt sales"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box6_amount
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "6. Total sales"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__7
+msgid "7. Standard rated domestic purchases"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__8
+msgid "8. Imports subject to VAT paid at customs"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__9
+msgid "9. Imports subject to VAT accounted for through reverse charge mechanism"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "A correction concerns an earlier period than the return."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "A filed VAT return cannot be deleted."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "A filed VAT return cannot be reset to draft."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "A new return can start with the net VAT claimed of the previous one."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Account"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__adjustment
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Adjustment"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "Adjustment (SAR)"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__adjustment_note
+msgid "Adjustment Reason"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Adjustments can only be changed on a draft VAT return."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__new_display
+msgid "After"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Always blocking, cannot be changed: journal items with VAT tags the module does not know."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "Amount (SAR)"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Another VAT return of this company already covers part of this period."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_correction__period_date
+msgid "Any date in the tax period where the error was made."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "April"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_correction_limit
+#: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_correction_limit
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__sa_vat_correction_limit
+msgid "Article 63: corrections of a filed return below this amount go in box 14 of the next return; from it, the original return is amended. SAR 15,000 by default."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "August"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__old_display
+msgid "Before"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__block
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__default_level__block
+msgid "Blocking"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Blocking:"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__stale
+msgid "Books changed after the figures were read"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__box
+msgid "Box"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Box %(box)s: the books hold %(ledger)s of VAT, the form computes %(form)s."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Box %s"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Box 14"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__carried_forward
+msgid "Box 15: VAT credit carried forward from previous periods. It reduces the VAT due."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__line_ids
+msgid "Boxes"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__b2b_vat
+msgid "Business customers without a VAT number in box 1"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Business customers without a VAT number in box 1: %s. A registered customer's VAT number must be on the tax invoice."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_can_manage
+msgid "Can manage VAT return settings"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Change log"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:res.groups,comment:sa_vat_return.group_sa_vat_settings
+msgid "Change the checks before filing, the correction limit and the other settings of the VAT return."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__user_id
+msgid "Changed by"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Changes and defaults"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_config_settings.py:0
+msgid "Changes to the VAT return settings"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__code
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Check"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_check_level_ids
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Check levels"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__check_html
+msgid "Checks"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Checks before filing"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Choose for each check: off, a warning, or blocking the review of the return."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.actions.act_window,help:sa_vat_return.sa_vat_return_action
+msgid "Choose the period: the boxes of the ZATCA form are read from your posted entries."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_ai_export_view_form
+msgid "Close"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Column"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__company_id
+msgid "Company"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Context"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_ai_export_view_form
+msgid "Copy"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Copy for an AI assistant"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_ai_export_view_form
+msgid "Copy this text and paste it into your AI assistant (ChatGPT, Claude...) with your question. It holds only the settings: no amounts, no customer names, no VAT numbers."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Correction %(name)s: overpaid VAT of %(year)s can no longer be corrected (5 years after the end of that year)."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_correction_limit
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_correction_limit
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__sa_vat_correction_limit
+msgid "Correction limit"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__correction_ids
+msgid "Corrections"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Corrections (box 14)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__correction_limit
+msgid "Corrections at or above the correction limit (box 14)"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Corrections can only be changed on a draft VAT return."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Corrections from this amount are not entered in box 14: the original return is amended."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Corrections of overpaid VAT total %(total)s: from %(limit)s they go in the adjustment column of the boxes concerned, not in box 14."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Corrections of underpaid VAT total %(total)s: from %(limit)s ZATCA must be notified within 20 days and the original return amended."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Country"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.actions.act_window,help:sa_vat_return.sa_vat_return_action
+msgid "Create your first VAT return"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__credit_note_origin
+msgid "Credit notes without their original invoice"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Credit notes without their original invoice: %s. A credit note must refer to the invoice it corrects."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__currency_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__currency_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Customer"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__date
+msgid "Date"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "December"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__default_level
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Default"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Defaults restored"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Description"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__direction
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "Direction"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__state__draft
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__drafts
+msgid "Draft journal entries dated in the period"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__date_due
+msgid "Due Date"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "E-invoicing module (l10n_sa_edi) installed: %s"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__date_to
+msgid "End Date"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_carry_forward__manual
+msgid "Entered by hand"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Errors of earlier returns below the correction limit. From the limit: notify ZATCA within 20 days and amend the original return (underpaid VAT), or use the adjustment column of the boxes concerned (overpaid VAT). Enter underpaid and overpaid errors on separate lines."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Every change of these settings is logged: who, when, before, after and why."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Export to Excel"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Exports (box 4) to a customer in Saudi Arabia or without a country: %s. Zero rate for exports needs proof the goods left the GCC."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__export_sa
+msgid "Exports to a customer in Saudi Arabia or without a country"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "February"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "File %(name)s with ZATCA by %(date)s"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__state__filed
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_search
+msgid "Filed"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__filed_date
+msgid "Filing Date"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_carry_forward__auto
+msgid "From the previous return"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_carry_forward
+#: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_carry_forward
+msgid "From the previous return: a new return starts with the previous one's net VAT claimed (negative box 16). By hand: box 15 starts at zero, e.g. when credits are refunded rather than carried forward."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__gap
+msgid "Gap between the previous return and this one"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Give the reason for making these checks weaker: %s."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Give the reason of the adjustment in box(es): %s."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:res.partner.category,name:sa_vat_return.partner_category_government
+msgid "Government entity (procurement law)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__has_blocking_check
+msgid "Has Blocking Check"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__has_vat
+msgid "Has VAT Column"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_negative_style
+#: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_negative_style
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "How negative amounts are written in the PDF and the Excel file of the return."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "I use the Saudi VAT Return module in Odoo. Below are my company's settings for it. Help me understand them and whether they suit my business. You assist; my accountant decides. The settings guide explains each setting and its default:"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__id
+msgid "ID"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Imports with a customs base but no customs VAT (or the reverse): %s."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__import_pair
+msgid "Imports with only one of the two customs taxes"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__signed_amount
+msgid "In box 14"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "In box 14 (SAR)"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Invoice Date"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__einvoice
+msgid "Invoices not yet cleared or reported to ZATCA"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Invoices not yet cleared or reported to ZATCA (e-invoicing): %s."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__late_invoices
+msgid "Invoices of a filed period booked in this one"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "January"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Journal Entry"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Journal Items"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Journal items"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Journal items carry VAT tags this module does not know: %s. Update the module before filing."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "July"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "June"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Label"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__level
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Level"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_correction_basis
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_correction_basis
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__sa_vat_correction_basis
+msgid "Limit applies to"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Lock taxes of this period"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:res.groups,name:sa_vat_return.group_sa_vat_settings
+msgid "Manage settings"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__manual_14_15
+msgid "Manual journal items tagged for boxes 14 or 15"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "March"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Mark as filed"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Mark as reviewed"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "May"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Message"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__periodicity__monthly
+msgid "Monthly"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__periodicity
+msgid "Monthly when the annual taxable supplies exceed SAR 40 million, otherwise quarterly."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__name
+msgid "Name"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_negative_style
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_negative_style
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Negative amounts"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_correction_basis__net
+msgid "Net"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Net VAT"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "New VAT Return"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__new_value
+msgid "New value key"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "No check to report."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "No journal entry with taxes can be posted in this period anymore. Continue?"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "November"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Number"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "October"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__off
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__default_level__off
+msgid "Off"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__old_value
+msgid "Old value key"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Only a draft VAT return can be updated from the books."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Only members of the group “Saudi VAT Return: manage settings” can change the settings of the VAT return."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Only the period of a filed VAT return can be locked."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__overpaid_age
+msgid "Overpaid VAT older than 5 years in the corrections"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Partner"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_correction_basis__direction
+msgid "Per direction"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_correction_basis
+#: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_correction_basis
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__sa_vat_correction_basis
+msgid "Per direction: underpaid and overpaid corrections are each compared with the limit. Net: their difference is."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Period"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__period_date
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "Period of the error"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "Period:"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__periodicity
+msgid "Periodicity"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__purchase_line_ids
+msgid "Purchase Boxes"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Purchase Register"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__section__purchase
+msgid "Purchases"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__periodicity__quarterly
+msgid "Quarterly"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Read-only: only the group “Saudi VAT Return: manage settings” changes these settings."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__name
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__reason
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__reason
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Reason"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__user_id
+msgid "Receives the reminder to file the return before its due date."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Recent changes, oldest first"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "%(when)s: %(setting)s, from %(old)s to %(new)s"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "(reason: %s)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_check_level_view_list
+msgid "Required when a check is made weaker"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_check_level__reason
+msgid "Required when a check is made weaker (blocking to warning, or to off)."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Reset to draft"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Restore defaults"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Restore the default settings and check levels of the VAT return for this company? The change is logged."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Return"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Reverse charge (box 9) on bills of a vendor in Saudi Arabia: %s. The reverse charge is for services from abroad."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__rcm_saudi
+msgid "Reverse charge on bills of a vendor in Saudi Arabia"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Review the VAT return before marking it as filed."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__state__reviewed
+msgid "Reviewed"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__section__sale
+msgid "Sales"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__sale_line_ids
+msgid "Sales Boxes"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Sales Register"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Sales to citizens need the customer's national ID on the invoice. Missing for: %s."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__citizen_id
+msgid "Sales to citizens without the customer's national ID"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model:ir.module.category,name:sa_vat_return.module_category_sa_vat_return
+msgid "Saudi VAT Return"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_line
+msgid "Saudi VAT Return Box"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_check_level
+msgid "Saudi VAT Return Check Level"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_correction
+msgid "Saudi VAT Return Correction (box 14)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_settings_log
+msgid "Saudi VAT Return Settings Log"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_ai_export
+msgid "Saudi VAT Return settings for an AI assistant"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.actions.server,name:sa_vat_return.ir_cron_sa_vat_return_reminders_ir_actions_server
+msgid "Saudi VAT Return: next return and reminders"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__section
+msgid "Section"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "September"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__sequence
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__setting_name
+msgid "Setting"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__setting
+msgid "Setting key"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Settings"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "Settings guide"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__government
+msgid "Standard rated invoices to government entities in box 1"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Standard rated invoices to government entities in box 1: %s. Under a government procurement contract they have their own field in the ZATCA form, and their VAT is due on the payment order or the payment, whichever comes first."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__date_from
+msgid "Start Date"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__state
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__state
+msgid "Status"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__activity_state
+msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__untagged_tax
+msgid "Tax lines in no box of the return"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Tax lines in no box of the return (total %(amount)s), taxes: %(taxes)s. Citizens' healthcare and education must be invoiced without VAT."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Tax lock date set to %s."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Taxes are already locked up to %s."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__content
+msgid "Text to copy"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "The books changed after the figures were read, in box(es) %s. Update from the books (reset to draft first if the return is reviewed)."
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__date_due
+msgid "The last day of the month following the period."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "There is a gap between the previous return (%s) and this one."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "This text holds no amounts, no customer names and no VAT numbers."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_list
+msgid "Total"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box12_vat
+msgid "Total purchases VAT"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box12_adjustment
+msgid "Total purchases adjustment"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box6_vat
+msgid "Total sales VAT"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box6_adjustment
+msgid "Total sales adjustment"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "Update from the books"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__computed_at
+msgid "Updated from the books on"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "VAT"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "VAT %(first)s %(first_year)s - %(last)s %(last_year)s"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "VAT %(first)s - %(last)s %(year)s"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "VAT %(month)s %(year)s"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "VAT (SAR)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__vat
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "VAT Amount"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "VAT Number"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "VAT Number:"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.actions.report,name:sa_vat_return.action_report_sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__return_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__return_id
+msgid "VAT Return"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.actions.act_window,name:sa_vat_return.sa_vat_return_action
+#: model:ir.ui.menu,name:sa_vat_return.menu_sa_vat_return
+msgid "VAT Returns (Saudi Arabia)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__vat_form_unadjusted
+msgid "VAT before adjustment"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__carried_forward
+msgid "VAT credit carried forward"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_carry_forward
+#: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_carry_forward
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+msgid "VAT credit carried forward (box 15)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__amount
+msgid "VAT difference"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "VAT difference (SAR)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__ledger_vat
+msgid "VAT in the books"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__ledger_vat
+msgid "VAT in the books differs from the form's 15%"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "VAT on purchases"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
+msgid "VAT on sales"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_correction__direction__over
+msgid "VAT overpaid (reduces the VAT due)"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_correction__direction__under
+msgid "VAT underpaid (adds to the VAT due)"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Vendor"
+msgstr ""
+
+#. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__warning
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__default_level__warning
+msgid "Warning"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Warning:"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__zatca_reference
+msgid "ZATCA Reference"
+msgstr ""
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "ZATCA Reference:"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "no"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "yes"
+msgstr ""
