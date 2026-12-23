@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sa_vat_return</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']/block[@name='default_taxes_setting_container']" position="after">
+                <field name="country_code" invisible="1"/>
+                <field name="sa_vat_can_manage" invisible="1"/>
+                <block title="Saudi VAT Return" name="sa_vat_return_setting_container" invisible="country_code != 'SA'">
+                    <setting id="sa_vat_return_checks" string="Checks before filing" company_dependent="1"
+                             documentation="https://odoo.ia.sa/docs/sa-vat-return-settings/#checks"
+                             help="Choose for each check: off, a warning, or blocking the review of the return.">
+                        <div class="text-muted" invisible="sa_vat_can_manage">Read-only: only the group “Saudi VAT Return: manage settings” changes these settings.</div>
+                        <button name="action_sa_vat_check_levels" type="object" string="Check levels"
+                                icon="oi-arrow-right" class="btn-link"/>
+                    </setting>
+                    <setting id="sa_vat_return_corrections" string="Corrections (box 14)" company_dependent="1"
+                             documentation="https://odoo.ia.sa/docs/sa-vat-return-settings/#corrections"
+                             help="Corrections from this amount are not entered in box 14: the original return is amended.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="sa_vat_correction_limit" class="col-lg-4 o_light_label"/>
+                                <field name="sa_vat_correction_limit" readonly="not sa_vat_can_manage"/>
+                            </div>
+                            <div class="row">
+                                <label for="sa_vat_correction_basis" class="col-lg-4 o_light_label"/>
+                                <field name="sa_vat_correction_basis" readonly="not sa_vat_can_manage"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sa_vat_return_carry_forward" string="VAT credit carried forward (box 15)" company_dependent="1"
+                             documentation="https://odoo.ia.sa/docs/sa-vat-return-settings/#carry-forward"
+                             help="A new return can start with the net VAT claimed of the previous one.">
+                        <field name="sa_vat_carry_forward" widget="radio" readonly="not sa_vat_can_manage"/>
+                    </setting>
+                    <setting id="sa_vat_return_negative" string="Negative amounts" company_dependent="1"
+                             documentation="https://odoo.ia.sa/docs/sa-vat-return-settings/#negative"
+                             help="How negative amounts are written in the PDF and the Excel file of the return.">
+                        <field name="sa_vat_negative_style" widget="radio" options="{'horizontal': true}" readonly="not sa_vat_can_manage"/>
+                    </setting>
+                    <setting id="sa_vat_return_audit" string="Changes and defaults" company_dependent="1"
+                             documentation="https://odoo.ia.sa/docs/sa-vat-return-settings/#log"
+                             help="Every change of these settings is logged: who, when, before, after and why.">
+                        <div class="d-flex flex-column align-items-start">
+                            <button name="action_sa_vat_settings_log" type="object" string="Change log"
+                                    icon="oi-arrow-right" class="btn-link"/>
+                            <button name="action_sa_vat_restore_defaults" type="object" string="Restore defaults"
+                                    icon="fa-undo" class="btn-link" invisible="not sa_vat_can_manage"
+                                    confirm="Restore the default settings and check levels of the VAT return for this company? The change is logged."/>
+                            <button name="action_sa_vat_settings_guide" type="object" string="Settings guide"
+                                    icon="fa-book" class="btn-link"/>
+                            <button name="action_sa_vat_ai_export" type="object" string="Copy for an AI assistant"
+                                    icon="fa-clipboard" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_check_level_view_list" model="ir.ui.view">
+        <field name="name">sa.vat.return.check.level.list</field>
+        <field name="model">sa.vat.return.check.level</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" create="false" delete="false">
+                <field name="code" readonly="1"/>
+                <field name="level" decoration-danger="level == 'block'"
+                       decoration-warning="level == 'warning'" decoration-muted="level == 'off'"/>
+                <field name="default_level" optional="show"/>
+                <field name="reason" placeholder="Required when a check is made weaker"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_settings_log_view_list" model="ir.ui.view">
+        <field name="name">sa.vat.return.settings.log.list</field>
+        <field name="model">sa.vat.return.settings.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" delete="false" edit="false">
+                <field name="date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="setting_name"/>
+                <field name="old_display"/>
+                <field name="new_display"/>
+                <field name="reason"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_ai_export_view_form" model="ir.ui.view">
+        <field name="name">sa.vat.return.ai.export.form</field>
+        <field name="model">sa.vat.return.ai.export</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    Copy this text and paste it into your AI assistant (ChatGPT, Claude...) with your question. It holds only the settings: no amounts, no customer names, no VAT numbers.
+                </div>
+                <field name="content" widget="CopyClipboardButton" string="Copy"/>
+                <field name="content" readonly="1" class="mt-2"/>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
