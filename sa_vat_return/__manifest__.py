@@ -20,7 +20,7 @@
         "views/res_config_settings_views.xml",
         "report/sa_vat_return_report.xml",
     ],
-    "images": ["static/description/banner.png"],
+    "images": ["static/description/vat_return.gif", "static/description/banner.png"],
     "uninstall_hook": "uninstall_hook",
     "installable": True,
     "application": False,
