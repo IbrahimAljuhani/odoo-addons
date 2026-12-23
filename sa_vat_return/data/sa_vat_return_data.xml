@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <data noupdate="1">
+        <!-- Tag a customer with it when it is a government entity contracting under the Government
+             Tenders and Procurement Law: the return then warns about its sales in box 1. -->
+        <record id="partner_category_government" model="res.partner.category">
+            <field name="name">Government entity (procurement law)</field>
+        </record>
+
+        <!-- Daily: create the next return after a period ends, remind before the due date.
+             Archive it to stop both. Days before the due date: system parameter
+             sa_vat_return.reminder_days (default 10). -->
+        <record id="ir_cron_sa_vat_return_reminders" model="ir.cron">
+            <field name="name">Saudi VAT Return: next return and reminders</field>
+            <field name="model_id" ref="model_sa_vat_return"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_reminders()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

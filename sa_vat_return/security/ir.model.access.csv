@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sa_vat_return_manager,sa.vat.return manager,model_sa_vat_return,account.group_account_manager,1,1,1,1
+access_sa_vat_return_readonly,sa.vat.return readonly,model_sa_vat_return,account.group_account_readonly,1,0,0,0
+access_sa_vat_return_line_manager,sa.vat.return.line manager,model_sa_vat_return_line,account.group_account_manager,1,1,1,1
+access_sa_vat_return_line_readonly,sa.vat.return.line readonly,model_sa_vat_return_line,account.group_account_readonly,1,0,0,0
+access_sa_vat_return_correction_manager,sa.vat.return.correction manager,model_sa_vat_return_correction,account.group_account_manager,1,1,1,1
+access_sa_vat_return_correction_readonly,sa.vat.return.correction readonly,model_sa_vat_return_correction,account.group_account_readonly,1,0,0,0
+access_sa_vat_return_check_level_manager,sa.vat.return.check.level manager,model_sa_vat_return_check_level,account.group_account_manager,1,0,0,0
+access_sa_vat_return_check_level_settings,sa.vat.return.check.level settings,model_sa_vat_return_check_level,group_sa_vat_settings,1,1,0,0
+access_sa_vat_return_check_level_readonly,sa.vat.return.check.level readonly,model_sa_vat_return_check_level,account.group_account_readonly,1,0,0,0
+access_sa_vat_return_settings_log_manager,sa.vat.return.settings.log manager,model_sa_vat_return_settings_log,account.group_account_manager,1,0,0,0
+access_sa_vat_return_settings_log_readonly,sa.vat.return.settings.log readonly,model_sa_vat_return_settings_log,account.group_account_readonly,1,0,0,0
+access_sa_vat_return_settings_log_settings,sa.vat.return.settings.log settings,model_sa_vat_return_settings_log,group_sa_vat_settings,1,0,0,0
+access_sa_vat_return_ai_export_manager,sa.vat.return.ai.export manager,model_sa_vat_return_ai_export,account.group_account_manager,1,1,1,0
+access_sa_vat_return_ai_export_settings,sa.vat.return.ai.export settings,model_sa_vat_return_ai_export,group_sa_vat_settings,1,1,1,0

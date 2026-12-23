@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="sa_vat_return_view_list" model="ir.ui.view">
+        <field name="name">sa.vat.return.list</field>
+        <field name="model">sa.vat.return</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="date_due"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="box16_vat" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'reviewed'" decoration-success="state == 'filed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_view_form" model="ir.ui.view">
+        <field name="name">sa.vat.return.form</field>
+        <field name="model">sa.vat.return</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_refresh" type="object" string="Update from the books"
+                            invisible="state != 'draft' or not id"/>
+                    <button name="action_review" type="object" string="Mark as reviewed" class="btn-primary"
+                            invisible="state != 'draft' or not id"/>
+                    <button name="action_file" type="object" string="Mark as filed" class="btn-primary"
+                            invisible="state != 'reviewed'"/>
+                    <button name="action_draft" type="object" string="Reset to draft" invisible="state != 'reviewed'"/>
+                    <button name="action_export_xlsx" type="object" string="Export to Excel" invisible="not id"/>
+                    <button name="action_lock_period" type="object" string="Lock taxes of this period"
+                            invisible="state != 'filed'"
+                            confirm="No journal entry with taxes can be posted in this period anymore. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <div class="alert alert-light border" role="alert" invisible="not check_html">
+                        <field name="check_html" nolabel="1"/>
+                    </div>
+                    <field name="has_blocking_check" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="periodicity" readonly="state != 'draft' or id"/>
+                            <field name="date_from" readonly="state != 'draft' or id"/>
+                            <field name="date_to" readonly="state != 'draft' or id"/>
+                            <field name="date_due"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="computed_at"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="filed_date" invisible="state != 'filed'"/>
+                            <field name="zatca_reference" invisible="state != 'filed'"/>
+                        </group>
+                    </group>
+                    <notebook invisible="not id">
+                        <page string="Return" name="return">
+                            <separator string="VAT on sales"/>
+                            <field name="sale_line_ids" nolabel="1" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="has_vat" column_invisible="1"/>
+                                    <field name="box"/>
+                                    <field name="amount"/>
+                                    <field name="adjustment"/>
+                                    <field name="adjustment_note" optional="show"/>
+                                    <field name="vat" string="VAT" invisible="not has_vat"/>
+                                    <field name="ledger_vat" optional="hide" invisible="not has_vat"/>
+                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"/>
+                                </list>
+                            </field>
+                            <group class="text-end">
+                                <group>
+                                    <field name="box6_amount"/>
+                                    <field name="box6_adjustment" string="Adjustment"/>
+                                    <field name="box6_vat" string="VAT Amount"/>
+                                </group>
+                            </group>
+                            <separator string="VAT on purchases"/>
+                            <field name="purchase_line_ids" nolabel="1" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="has_vat" column_invisible="1"/>
+                                    <field name="box"/>
+                                    <field name="amount"/>
+                                    <field name="adjustment"/>
+                                    <field name="adjustment_note" optional="show"/>
+                                    <field name="vat" string="VAT" invisible="not has_vat"/>
+                                    <field name="ledger_vat" optional="hide" invisible="not has_vat"/>
+                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="box12_amount"/>
+                                    <field name="box12_adjustment" string="Adjustment"/>
+                                    <field name="box12_vat" string="VAT Amount"/>
+                                </group>
+                            </group>
+                            <separator string="Net VAT"/>
+                            <group>
+                                <group>
+                                    <field name="box13_vat"/>
+                                    <field name="box14_vat"/>
+                                    <field name="carried_forward" string="15. VAT credit carried forward from previous period(s)"
+                                           readonly="state != 'draft'"/>
+                                    <field name="box16_vat" class="fw-bold"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Corrections (box 14)" name="corrections">
+                            <p class="text-muted mb-1">Errors of earlier returns below the correction limit. From the limit: notify ZATCA within 20 days and amend the original return (underpaid VAT), or use the adjustment column of the boxes concerned (overpaid VAT). Enter underpaid and overpaid errors on separate lines.</p>
+                            <div class="text-muted mb-2">
+                                <label for="sa_vat_correction_limit" class="me-2"/>
+                                <field name="sa_vat_correction_limit" class="oe_inline fw-bold" readonly="1"/>
+                                <span class="mx-2">·</span>
+                                <label for="sa_vat_correction_basis" class="me-2"/>
+                                <field name="sa_vat_correction_basis" class="oe_inline fw-bold" readonly="1"/>
+                            </div>
+                            <field name="correction_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="period_date"/>
+                                    <field name="direction"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="name"/>
+                                    <field name="signed_amount" sum="Box 14"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_view_search" model="ir.ui.view">
+        <field name="name">sa.vat.return.search</field>
+        <field name="model">sa.vat.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filed" string="Filed" domain="[('state', '=', 'filed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_action" model="ir.actions.act_window">
+        <field name="name">VAT Returns (Saudi Arabia)</field>
+        <field name="res_model">sa.vat.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first VAT return</p>
+            <p>Choose the period: the boxes of the ZATCA form are read from your posted entries.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sa_vat_return" action="sa_vat_return_action"
+              parent="account.account_reports_taxes_and_fiscal_menu" sequence="10"
+              groups="account.group_account_manager,account.group_account_readonly"/>
+</odoo>

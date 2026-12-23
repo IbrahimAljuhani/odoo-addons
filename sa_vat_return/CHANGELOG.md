@@ -1,0 +1,51 @@
+# Changelog — sa_vat_return (Odoo 19)
+
+## 19.0.1.2.0 — 2026-12-23
+
+### Added
+- **Settings → Invoicing/Accounting → Saudi VAT Return**, per company:
+  - **Check levels:** each of the 17 checks before filing can be *Off*, a *Warning* or *Blocking*. The defaults are the levels of 1.1. The check on VAT tags the module does not know always blocks: the figures would be incomplete.
+  - **Correction limit** of box 14 (SAR 15,000 by default) and whether it applies to each direction (default) or to the net of underpaid and overpaid corrections.
+  - **VAT credit carried forward (box 15):** from the previous return (default, as in 1.1) or entered by hand.
+  - **Negative amounts** in the PDF and the Excel file: `-1,200.00` (default) or `(1,200.00)`.
+- **Group *Saudi VAT Return / Manage settings*:** only its members change these settings; others see them read-only. The administrator is a member after install.
+- **Change log:** every change of a setting or a check level is logged with who, when, the value before and after, and the reason.
+- **Reason required** to make a check weaker (blocking to warning, or to off).
+- **Restore defaults:** one button sets the settings and the check levels back to their defaults (logged).
+- **Copy for an AI assistant:** the company's settings, check levels, reasons and recent changes as text to paste into ChatGPT, Claude or another assistant, with links to the guide and its plain-text version. No amounts, customer names, user names or VAT numbers.
+- **Settings guide:** a link to the guide on odoo.ia.sa (Arabic or English, after the user's language), and a help icon on each setting.
+- **Feedback** section in the README and the app description: how to send a note by email (module name, module version, Odoo version and edition).
+- Arabic name of the scheduled action, and the translation template `i18n/sa_vat_return.pot`.
+
+### Changed
+- The correction messages, and the note above the corrections of a return, show the company's limit and how it applies instead of SAR 15,000.
+- English labels of the limit option shortened to *Per direction* / *Net*, so they fit the field.
+- The label of box 14 in the PDF shows the company's correction limit (SAR ±15,000 by default) instead of a fixed SAR ±15,000.
+
+No data migration: existing companies get the defaults, which keep the behaviour of 1.1.
+
+## 19.0.1.1.0 — 2026-12-22
+
+### Added
+- **Export to Excel:** a working paper with the return, the journal items of every box, a sales register and a purchase register (one row per document), the corrections of box 14 and the checks. Right-to-left in Arabic.
+- **Reminders:** a *Responsible* person on each return, reminded by an activity 10 days before the due date (system parameter `sa_vat_return.reminder_days`). Once a period has ended, the next draft return is created after the company's last one, while it can still be filed on time (no back-dated returns). Filing closes the reminder. Existing returns get their creator as responsible. Archive the scheduled action *Saudi VAT Return: next return and reminders* to turn both off.
+- **New checks (warnings):**
+  - the books changed after the figures were read;
+  - business customers without a VAT number in box 1;
+  - credit notes without their original invoice;
+  - exports to a customer in Saudi Arabia or without a country;
+  - reverse charge on a Saudi vendor;
+  - invoices not yet cleared or reported to ZATCA, when `l10n_sa_edi` is installed.
+- **Government entities:** a customer tag *Government entity (procurement law)*. The return warns when such a customer's standard rated sales are in box 1. Since 1 November 2021 they have their own field on the ZATCA form, and their VAT is due on the payment order or the payment.
+
+### Requires
+- The Python package `xlsxwriter`. It is part of Odoo's standard requirements.
+
+## 19.0.1.0.0 — 2026-12-22
+
+### Added
+- The ZATCA VAT return (boxes 1-16): amount, adjustment and VAT columns, filled from posted journal items through the `l10n_sa` tax tags; boxes 13 and 16 computed by the module.
+- Adjustments with a required reason, and corrections of earlier periods (box 14) with ZATCA's SAR 15,000 and five-year rules.
+- Checks before filing: draft entries, unknown tags, imports, citizen sales, tax lines in no box, gaps between returns, and invoices of a filed period booked later.
+- Workflow Draft → Reviewed → Filed: the PDF is attached on filing, filed returns are locked, and a button sets the tax lock date.
+- PDF report, Arabic translation, multi-company rule, and no overlapping periods per company.
