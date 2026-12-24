@@ -1,5 +1,10 @@
 # Changelog — web_modern_ui (Odoo 17)
 
+## 17.0.1.1.1 — 2026-12-24
+
+### Changed
+- README: a Feedback section (where to send notes, and what to include).
+
 ## 17.0.1.1.0 — 2026-12-20
 
 ### Added
