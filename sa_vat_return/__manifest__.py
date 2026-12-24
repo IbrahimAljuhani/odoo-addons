@@ -3,7 +3,7 @@
 {
     "name": "Saudi VAT Return",
     "summary": "ZATCA VAT return for Saudi companies: the official form, corrections, checks, PDF and Excel",
-    "version": "20.0.1.2.0",
+    "version": "20.0.1.2.1",
     "category": "Accounting/Localizations",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",

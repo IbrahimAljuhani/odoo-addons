@@ -1,5 +1,13 @@
 # Changelog — sa_vat_return (Odoo 20)
 
+## 20.0.1.2.1 — 2026-12-23
+
+### Fixed
+- **Multi-company isolation.** A user who works only in another company could read the lines of a return
+  (its box amounts) and add a correction to it, through the API, and could get another company's settings
+  through *Copy for an AI assistant*. Lines, corrections and the AI export now follow the user's allowed
+  companies, like the return itself. Found by a security review with Odoo's own `odoo-security` skill.
+
 ## 20.0.1.2.0 — 2026-12-23
 
 ### Added

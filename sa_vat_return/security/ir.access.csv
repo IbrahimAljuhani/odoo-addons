@@ -16,3 +16,6 @@ access_sa_vat_return_ai_export_manager,sa.vat.return.ai.export manager,sa.vat.re
 access_sa_vat_return_ai_export_settings,sa.vat.return.ai.export settings,sa.vat.return.ai.export,group_sa_vat_settings,cru,
 sa_vat_return_check_level_rule_company,Saudi VAT Return check levels: multi-company,sa.vat.return.check.level,,crud,"[('company_id', 'in', company_ids)]"
 sa_vat_return_settings_log_rule_company,Saudi VAT Return settings log: multi-company,sa.vat.return.settings.log,,crud,"[('company_id', 'in', company_ids)]"
+sa_vat_return_line_rule_company,Saudi VAT Return lines: multi-company,sa.vat.return.line,,crud,"[('return_id.company_id', 'in', company_ids)]"
+sa_vat_return_correction_rule_company,Saudi VAT Return corrections: multi-company,sa.vat.return.correction,,crud,"[('return_id.company_id', 'in', company_ids)]"
+sa_vat_return_ai_export_rule_company,Saudi VAT Return AI export: multi-company,sa.vat.return.ai.export,,crud,"[('company_id', 'in', company_ids)]"

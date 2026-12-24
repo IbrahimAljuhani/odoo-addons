@@ -496,3 +496,18 @@ class TestSaVatReturn(AccountTestInvoicingCommon):
         self.assertIn("Gap between the previous return and this one | Off | Warning", text)
         for secret in (company.name, self.partner_a.name, "1,150"):
             self.assertNotIn(secret, text)
+
+    def test_multi_company_isolation(self):
+        """1.2.1: a user of another company reads no line of this company's return, adds no
+        correction to it, and gets no copy of its settings for an AI assistant."""
+        ret = self._return("2026-07-01")
+        self.assertTrue(ret.line_ids)
+        other = self.env["res.company"].sudo().create({"name": "Other company"})
+        stranger = new_test_user(self.env, login="sa_vat_stranger", company_id=other.id, company_ids=other.ids,
+                                 groups="account.group_account_manager,sa_vat_return.group_sa_vat_settings")
+        self.assertFalse(self.env["sa.vat.return.line"].with_user(stranger).search([("return_id", "=", ret.id)]))
+        with self.assertRaises(AccessError):
+            self.env["sa.vat.return.correction"].with_user(stranger).create({
+                "return_id": ret.id, "name": "x", "period_date": "2026-04-15", "direction": "under", "amount": 1.0})
+        with self.assertRaises(AccessError):
+            self.env["sa.vat.return.ai.export"].with_user(stranger).create({"company_id": self.env.company.id}).content
