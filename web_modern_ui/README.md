@@ -2,7 +2,7 @@
 
 **A full-screen home menu, a branded navbar and a dark mode for Odoo Community.**
 
-[العربية](README.ar.md) · Version `20.0.1.1.0` · License LGPL-3
+[العربية](README.ar.md) · Version `20.0.1.1.1` · License LGPL-3
 
 ## Features
 
@@ -69,6 +69,16 @@ cookie). Choose *Light* before you uninstall. If you forget, logging out and in 
 
 The module ships **IBM Plex Sans Arabic** (Copyright © 2017 IBM Corp.), licensed under the
 [SIL Open Font License 1.1](static/fonts/OFL.txt). The font files are unchanged.
+
+## Feedback
+
+Send any note on this module to odoo@ia.sa. Please include:
+
+- the module name: `web_modern_ui`
+- the module version: `20.0.1.1.1`
+- your Odoo version and edition (Community or Enterprise)
+
+Example subject: `web_modern_ui 20.0.1.1.1 - Odoo 20 Community`
 
 ## Changelog
 

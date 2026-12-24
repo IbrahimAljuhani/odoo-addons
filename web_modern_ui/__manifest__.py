@@ -30,7 +30,7 @@ Written from scratch on the Community web client. It does not use or depend on
 any Enterprise code, and Odoo refuses to install it next to web_enterprise.
 Uninstalling it leaves the database as it was before the install.
     """,
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Tools",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",

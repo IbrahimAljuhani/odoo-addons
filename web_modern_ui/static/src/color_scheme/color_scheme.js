@@ -2,7 +2,7 @@
 // License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 
 import { _t } from "@web/core/l10n/translation";
-import { browser } from "@web/core/browser/browser";
+import { location } from "@web/core/browser/browser";
 import { cookie } from "@web/core/browser/cookie";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
@@ -21,7 +21,7 @@ const COOKIE = "color_scheme";
 const RELOAD_KEY = "web_modern_ui.color_scheme_reload";
 
 function deviceScheme() {
-    return browser.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 /** The scheme the user wants on this device: "light" or "dark". */
@@ -40,15 +40,15 @@ export const modernColorSchemeService = {
     async start(env, { ui }) {
         const wanted = wantedColorScheme();
         // Reload once at most: if the browser refuses the cookie, keep the page as it is.
-        const triedAlready = browser.sessionStorage.getItem(RELOAD_KEY) === wanted;
-        browser.sessionStorage.removeItem(RELOAD_KEY);
+        const triedAlready = sessionStorage.getItem(RELOAD_KEY) === wanted;
+        sessionStorage.removeItem(RELOAD_KEY);
         if (cookie.get(COOKIE) !== wanted) {
             cookie.set(COOKIE, wanted);
         }
         if (wanted !== shownColorScheme() && !triedAlready) {
-            browser.sessionStorage.setItem(RELOAD_KEY, wanted);
+            sessionStorage.setItem(RELOAD_KEY, wanted);
             ui.block();
-            browser.location.reload();
+            location.reload();
             // Show nothing until the reload: the page is in the wrong colours.
             await new Promise(() => {});
         }
@@ -63,7 +63,7 @@ export const modernColorSchemeService = {
                 if (next !== shownColorScheme()) {
                     cookie.set(COOKIE, next);
                     ui.block();
-                    browser.location.reload();
+                    location.reload();
                 }
             },
         };

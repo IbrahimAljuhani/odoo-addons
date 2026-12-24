@@ -1,5 +1,12 @@
 # Changelog — web_modern_ui (Odoo 20)
 
+## 20.0.1.1.1 — 2026-12-24
+
+### Changed
+- README: a Feedback section (where to send notes, and what to include).
+- Odoo 20: icons carry `role="img"` (screen readers no longer read the icon name), and the dark mode
+  code uses `window` directly instead of the deprecated `browser` object.
+
 ## 20.0.1.1.0 — 2026-12-20
 
 Ported from 19.0.1.1.0, with two additions that use what is new in Odoo 20 Community:

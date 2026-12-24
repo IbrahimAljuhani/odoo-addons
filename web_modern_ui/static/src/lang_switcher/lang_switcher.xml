@@ -10,13 +10,13 @@
                 t-att-title="this.title" t-att-aria-label="this.title"
                 t-att-lang="this.others[0].code.replace('_', '-')"
                 t-on-click="() => this.switchTo(this.others[0])">
-                <i class="oi" data-icon="translate" aria-hidden="true"/>
+                <i class="oi" data-icon="translate" role="img" aria-hidden="true"/>
                 <span class="o_mui_lang_label" t-out="this.ui.isSmall ? this.others[0].short : this.others[0].name"/>
             </button>
             <!-- More: a list of them. -->
             <Dropdown t-else="">
                 <button type="button" class="o_mui_lang_btn o_nav_entry" t-att-title="this.title" t-att-aria-label="this.title">
-                    <i class="oi" data-icon="translate" aria-hidden="true"/>
+                    <i class="oi" data-icon="translate" role="img" aria-hidden="true"/>
                     <span class="o_mui_lang_label" t-out="this.current ? (this.ui.isSmall ? this.current.short : this.current.name) : ''"/>
                 </button>
                 <t t-set-slot="content">

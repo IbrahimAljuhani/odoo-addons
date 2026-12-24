@@ -9,12 +9,12 @@
             t-on-dragleave="(ev) => this.onDragLeave(ev)" t-on-drop="(ev) => this.onDrop(ev)">
             <!-- Files dragged from the computer: Odoo asks which app gets them. -->
             <div t-if="this.state.dropping" class="o_mui_dropzone">
-                <i class="oi" data-icon="upload" aria-hidden="true"/>
+                <i class="oi" data-icon="upload" role="img" aria-hidden="true"/>
                 <span t-out="this.dropLabel"/>
             </div>
             <div class="o_mui_home_inner">
                 <div class="o_mui_search" t-att-class="{ o_mui_search_shown: this.showSearch }">
-                    <i class="oi o_mui_search_icon" data-icon="search" aria-hidden="true"/>
+                    <i class="oi o_mui_search_icon" data-icon="search" role="img" aria-hidden="true"/>
                     <input t-ref="this.search" type="search" class="o_mui_search_input"
                         t-att-placeholder="this.placeholder" t-att-aria-label="this.placeholder"
                         autocomplete="off" spellcheck="false"
@@ -59,9 +59,9 @@
         <img t-if="iconApp and iconApp.webIconData" class="o_mui_app_icon" t-att-src="this.iconSrc(iconApp)" alt="" draggable="false"/>
         <span t-elif="iconApp and iconApp.webIcon" class="o_mui_app_icon o_mui_app_icon_font"
             t-attf-style="background-color: {{ iconApp.webIcon.backgroundColor }}; color: {{ iconApp.webIcon.color }};">
-            <i class="oi" t-att-data-icon="iconApp.webIcon.icon" aria-hidden="true"/>
+            <i class="oi" t-att-data-icon="iconApp.webIcon.icon" role="img" aria-hidden="true"/>
         </span>
-        <span t-else="" class="o_mui_app_icon o_mui_app_icon_font"><i class="oi" data-icon="apps" aria-hidden="true"/></span>
+        <span t-else="" class="o_mui_app_icon o_mui_app_icon_font"><i class="oi" data-icon="apps" role="img" aria-hidden="true"/></span>
     </t>
 
 </templates>
