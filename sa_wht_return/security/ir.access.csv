@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_sa_wht_return_manager,sa.wht.return manager,sa.wht.return,account.group_account_manager,crud,
+access_sa_wht_return_readonly,sa.wht.return readonly,sa.wht.return,account.group_account_readonly,r,
+access_sa_wht_return_line_manager,sa.wht.return.line manager,sa.wht.return.line,account.group_account_manager,crud,
+access_sa_wht_return_line_readonly,sa.wht.return.line readonly,sa.wht.return.line,account.group_account_readonly,r,
+access_sa_wht_return_item_manager,sa.wht.return.item manager,sa.wht.return.item,account.group_account_manager,crud,
+access_sa_wht_return_item_readonly,sa.wht.return.item readonly,sa.wht.return.item,account.group_account_readonly,r,
+sa_wht_return_rule_company,Saudi Withholding Tax Return: multi-company,sa.wht.return,,crud,"[('company_id', 'in', company_ids)]"
+sa_wht_return_line_rule_company,Saudi Withholding Tax Return lines: multi-company,sa.wht.return.line,,crud,"[('return_id.company_id', 'in', company_ids)]"
+sa_wht_return_item_rule_company,Saudi Withholding Tax Return payments: multi-company,sa.wht.return.item,,crud,"[('return_id.company_id', 'in', company_ids)]"

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="action_report_sa_wht_return" model="ir.actions.report">
+        <field name="name">Withholding Tax Return</field>
+        <field name="model">sa.wht.return</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sa_wht_return.report_sa_wht_return</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_sa_wht_return"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Styles are inline, as in the VAT return: wkhtmltopdf with an RTL page gives Bootstrap's
+         small tables almost no padding. Amounts are written left-to-right and right-aligned. -->
+    <template id="report_sa_wht_return">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="cell" t-value="'padding: 7px 10px; border: 1px solid #9a9a9a; vertical-align: middle;'"/>
+                    <t t-set="num" t-value="cell + ' width: 15%; text-align: right; direction: ltr; white-space: nowrap;'"/>
+                    <t t-set="head" t-value="cell + ' background-color: #ececec; color: #222222; font-weight: bold;'"/>
+                    <t t-set="head_num" t-value="head + ' width: 15%; text-align: center;'"/>
+                    <t t-set="total" t-value="'font-weight: bold; background-color: #f6f6f6; color: #222222;'"/>
+                    <t t-set="label" t-value="'padding: 2px 6px; border: none; color: #555555; white-space: nowrap;'"/>
+                    <div class="page">
+                        <h2 style="margin-bottom: 4px;"><span t-field="doc.name"/></h2>
+                        <table style="margin-bottom: 14px; font-size: 13px; border: none; border-radius: 0;">
+                            <tr>
+                                <td t-att-style="label">Period:</td>
+                                <!-- dir=ltr keeps "from - to" in order on an Arabic page; each date is embedded
+                                     in the page's own direction so a format with month names stays readable
+                                     (wkhtmltopdf knows unicode-bidi: embed, not bdi) -->
+                                <t t-set="date_dir" t-value="'rtl' if (doc.env.lang or '').startswith('ar') else 'ltr'"/>
+                                <td style="padding: 2px 6px; border: none;"><span dir="ltr"><span t-att-dir="date_dir" style="unicode-bidi: embed;" t-field="doc.date_from"/> - <span t-att-dir="date_dir" style="unicode-bidi: embed;" t-field="doc.date_to"/></span></td>
+                            </tr>
+                            <tr>
+                                <td t-att-style="label">Due Date:</td>
+                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.date_due"/></td>
+                            </tr>
+                            <tr t-if="doc.zatca_reference">
+                                <td t-att-style="label">ZATCA Reference:</td>
+                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.zatca_reference"/></td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <thead>
+                                <tr>
+                                    <th t-att-style="head">Type of payment</th>
+                                    <th t-att-style="head_num">Rate (%)</th>
+                                    <th t-att-style="head_num">Amount paid (SAR)</th>
+                                    <th t-att-style="head_num">Tax withheld (SAR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td t-att-style="cell"><span t-field="line.code"/></td>
+                                    <td t-att-style="num"><span t-out="'%g' % line.rate"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(line.base)"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(line.tax)"/></td>
+                                </tr>
+                                <tr>
+                                    <td t-att-style="cell + total" colspan="2">9. Total</td>
+                                    <td t-att-style="num + total"><span t-out="doc._fmt_amount(doc.total_base)"/></td>
+                                    <td t-att-style="num + total"><span t-out="doc._fmt_amount(doc.total_tax)"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-if="doc.item_ids">
+                            <h4 style="margin-top: 22px;">Payments</h4>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                                <thead>
+                                    <tr>
+                                        <th t-att-style="head">Payment Date</th>
+                                        <th t-att-style="head">Supplier</th>
+                                        <th t-att-style="head">Country</th>
+                                        <th t-att-style="head">Type of payment</th>
+                                        <th t-att-style="head_num">Amount paid (SAR)</th>
+                                        <th t-att-style="head_num">Tax withheld (SAR)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.item_ids" t-as="item">
+                                        <td t-att-style="cell"><span t-field="item.date"/></td>
+                                        <td t-att-style="cell"><span t-field="item.partner_id"/></td>
+                                        <td t-att-style="cell"><span t-field="item.country_id"/></td>
+                                        <td t-att-style="cell"><span t-field="item.code"/></td>
+                                        <td t-att-style="num"><span t-out="doc._fmt_amount(item.base)"/></td>
+                                        <td t-att-style="num"><span t-out="doc._fmt_amount(item.tax)"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
