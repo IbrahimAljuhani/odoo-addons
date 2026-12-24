@@ -4,7 +4,7 @@
 
 **شاشة تطبيقات كاملة، وشريط علوي بهويتك، ووضع داكن، للنسخة المجتمعية من Odoo.**
 
-[English](README.md) · الإصدار `18.0.1.1.0` · الترخيص LGPL-3
+[English](README.md) · الإصدار `18.0.1.1.1` · الترخيص LGPL-3
 
 ## المزايا
 
@@ -70,6 +70,16 @@ sudo odoo-manage addons --instance prod --install web_modern_ui --db mycompany
 
 يحتوي الموديل خط **IBM Plex Sans Arabic** (حقوق النشر © 2017 IBM Corp.) بترخيص
 [SIL Open Font License 1.1](static/fonts/OFL.txt)، وملفاته كما هي دون تعديل.
+
+## الملاحظات
+
+أرسل أي ملاحظة على هذا الموديل إلى odoo@ia.sa، واذكر فيها:
+
+- اسم الموديل: `web_modern_ui`
+- إصدار الموديل: `18.0.1.1.1`
+- إصدار أودو ونسخته (المجتمعي أو المؤسسي)
+
+مثال لعنوان الرسالة: `web_modern_ui 18.0.1.1.1 - Odoo 18 Community`
 
 ## سجل التغييرات
 
