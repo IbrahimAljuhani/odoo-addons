@@ -3,7 +3,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     'name': 'POS Pager Number',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
     'category': 'Point of Sale',
     'summary': 'Record the guest pager number on POS orders and print it on the receipt',
     'description': """

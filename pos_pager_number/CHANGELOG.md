@@ -1,5 +1,12 @@
 # Changelog — pos_pager_number (Odoo 19)
 
+## 19.0.1.2.1 — 2026-12-24
+
+### Changed
+- The pager button has a tooltip and a screen-reader label ("Pager Number"), and its icon is hidden
+  from screen readers.
+- README: a Feedback section (where to send notes, and what to include).
+
 ## 19.0.1.2.0 — 2026-12-18
 
 First release for Odoo 19, ported from 18.0.1.2.0 with the same features: the bell
