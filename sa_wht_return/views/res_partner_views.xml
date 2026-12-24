@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- Sales & Purchase tab, Purchase group: the type of payment withheld for this supplier. -->
+    <record id="view_partner_property_form" model="ir.ui.view">
+        <field name="name">res.partner.form.sa_wht_return</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <group name="purchase" position="inside">
+                <field name="sa_wht_type" groups="account.group_account_invoice,account.group_account_readonly"/>
+            </group>
+        </field>
+    </record>
+</odoo>

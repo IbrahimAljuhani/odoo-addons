@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="sa_wht_return_rule_company" model="ir.rule">
+        <field name="name">Saudi Withholding Tax Return: multi-company</field>
+        <field name="model_id" ref="model_sa_wht_return"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sa_wht_return_line_rule_company" model="ir.rule">
+        <field name="name">Saudi Withholding Tax Return lines: multi-company</field>
+        <field name="model_id" ref="model_sa_wht_return_line"/>
+        <field name="domain_force">[('return_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sa_wht_return_item_rule_company" model="ir.rule">
+        <field name="name">Saudi Withholding Tax Return payments: multi-company</field>
+        <field name="model_id" ref="model_sa_wht_return_item"/>
+        <field name="domain_force">[('return_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
