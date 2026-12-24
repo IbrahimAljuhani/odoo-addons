@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sa_wht_return_manager,sa.wht.return manager,model_sa_wht_return,account.group_account_manager,1,1,1,1
+access_sa_wht_return_readonly,sa.wht.return readonly,model_sa_wht_return,account.group_account_readonly,1,0,0,0
+access_sa_wht_return_line_manager,sa.wht.return.line manager,model_sa_wht_return_line,account.group_account_manager,1,1,1,1
+access_sa_wht_return_line_readonly,sa.wht.return.line readonly,model_sa_wht_return_line,account.group_account_readonly,1,0,0,0
+access_sa_wht_return_item_manager,sa.wht.return.item manager,model_sa_wht_return_item,account.group_account_manager,1,1,1,1
+access_sa_wht_return_item_readonly,sa.wht.return.item readonly,model_sa_wht_return_item,account.group_account_readonly,1,0,0,0

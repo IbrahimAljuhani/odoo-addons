@@ -1,0 +1,821 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * sa_wht_return
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__1
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__1
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__1
+msgid "1. Rent"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__2
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__2
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__2
+msgid "2. Air tickets, air freight and maritime freight"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__3
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__3
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__3
+msgid "3. Technical and consulting services and international telecommunication services"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__4
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__4
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__4
+msgid "4. Dividends"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__5
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__5
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__5
+msgid "5. Interest on loan, insurance and reinsurance premium"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__6
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__6
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__6
+msgid "6. Royalty"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__7
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__7
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__7
+msgid "7. Any other payments"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__8
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__8
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__8
+msgid "8. Management fees"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "9. Total"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__total_base
+msgid "9. Total amounts paid"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__total_tax
+msgid "9. Total tax withheld"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "A filed withholding tax return cannot be deleted."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "A filed withholding tax return cannot be reset to draft."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Account"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Amount"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__base
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__base
+msgid "Amount paid"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Amount paid (SAR)"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "April"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "August"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__documents
+msgid "Bills"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Bills with withholding not fully paid: %s. Their tax counts in the month they are paid."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__check_html
+msgid "Checks"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.actions.act_window,help:sa_wht_return.sa_wht_return_action
+msgid "Choose the month: the lines of the ZATCA return are read from the payments of that month."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__company_id
+msgid "Company"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__country_id
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Country"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.actions.act_window,help:sa_wht_return.sa_wht_return_action
+msgid "Create your first withholding tax return"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__currency_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__currency_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Date"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "December"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__kind__deducted
+msgid "Deducted from the supplier"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__deducted_base
+msgid "Deducted: amount paid"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__deducted_tax
+msgid "Deducted: tax"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return__state__draft
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Draft entries with withholding dated in this month: %s. Post or delete them."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__date_due
+msgid "Due Date"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Due Date:"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__date_to
+msgid "End Date"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Every payment to a supplier with withholding in this month, as ZATCA asks for it: supplier, country, type of payment, amount paid and tax."
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Export to Excel"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "February"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "File and pay %(name)s with ZATCA by %(date)s"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return__state__filed
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_search
+msgid "Filed"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__filed_date
+msgid "Filing Date"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__kind__gross
+msgid "Gross (borne by the company)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__gross_base
+msgid "Gross: amount paid"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__gross_tax
+msgid "Gross: tax"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__id
+msgid "ID"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "January"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__move_id
+msgid "Journal Entry"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Journal entry"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Journal items"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "July"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "June"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Line %s"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__line_ids
+msgid "Lines"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "March"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Mark as filed"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Mark as reviewed"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "May"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__date_from
+msgid "Month"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__name
+msgid "Name"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "New Withholding Tax Return"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "No check to read."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "No return between %(previous)s and this one."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "November"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "October"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Only a draft withholding tax return can be updated from the books."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Part"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Partner"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__date
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Payment Date"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__item_ids
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Payments"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Payments to suppliers marked for withholding, with no withholding this month: %s."
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Period:"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__rate
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__rate
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Rate (%)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__user_id
+msgid "Receives the reminder to file the return before its due date."
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Reset to draft"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Return"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Review the withholding tax return before marking it as filed."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return__state__reviewed
+msgid "Reviewed"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model,name:sa_wht_return.model_sa_wht_return
+msgid "Saudi Withholding Tax Return"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model,name:sa_wht_return.model_sa_wht_return_line
+msgid "Saudi Withholding Tax Return Line"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model,name:sa_wht_return.model_sa_wht_return_item
+msgid "Saudi Withholding Tax Return Payment"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "September"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__state
+msgid "Status"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__activity_state
+msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__partner_id
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Supplier"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Suppliers without a country: %s. Set it to show they are non-residents."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Tax"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__gross_tax
+msgid "Tax borne by the company"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__deducted_tax
+msgid "Tax deducted from suppliers"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__tax
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__tax
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_list
+msgid "Tax withheld"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Tax withheld (SAR)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__date_due
+msgid "The 10th of the month following the month of the return: filing and payment."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "The due date has passed. ZATCA charges 1%% of the unpaid tax for every 30 days of delay: about %s so far."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "The due date has passed: file the return with ZATCA."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "This company already has a withholding tax return for this month."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_list
+msgid "Total"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__code
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__code
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Type of payment"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_res_partner__sa_wht_type
+msgid "Type of payment to this non-resident supplier on the Saudi withholding tax return. The return warns about payments to the supplier without withholding."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Update from the books"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__computed_at
+msgid "Updated from the books on"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "WHT %(month)s %(year)s"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__kind
+msgid "Withholding"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Withholding at a rate other than the line's rate on %s."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Withholding on suppliers in Saudi Arabia: %s. Withholding tax is for payments to non-residents."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.actions.report,name:sa_wht_return.action_report_sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__return_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__return_id
+msgid "Withholding Tax Return"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.actions.act_window,name:sa_wht_return.sa_wht_return_action
+#: model:ir.ui.menu,name:sa_wht_return.menu_sa_wht_return
+msgid "Withholding Tax Returns (Saudi Arabia)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_res_partner__sa_wht_type
+msgid "Withholding tax type"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Withholding without a supplier on %s. ZATCA asks for the supplier of every payment."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__zatca_reference
+msgid "ZATCA Reference"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "ZATCA Reference:"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.actions.server,name:sa_wht_return.ir_cron_sa_wht_return_reminders_ir_actions_server
+msgid "Saudi Withholding Tax Return: next return and reminders"
+msgstr ""

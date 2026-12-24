@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="sa_wht_return_view_list" model="ir.ui.view">
+        <field name="name">sa.wht.return.list</field>
+        <field name="model">sa.wht.return</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_due"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="total_tax" string="Tax withheld" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'reviewed'" decoration-success="state == 'filed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sa_wht_return_view_form" model="ir.ui.view">
+        <field name="name">sa.wht.return.form</field>
+        <field name="model">sa.wht.return</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_refresh" type="object" string="Update from the books"
+                            invisible="state != 'draft' or not id"/>
+                    <button name="action_review" type="object" string="Mark as reviewed" class="btn-primary"
+                            invisible="state != 'draft' or not id"/>
+                    <button name="action_file" type="object" string="Mark as filed" class="btn-primary"
+                            invisible="state != 'reviewed'"/>
+                    <button name="action_draft" type="object" string="Reset to draft" invisible="state != 'reviewed'"/>
+                    <button name="action_export_xlsx" type="object" string="Export to Excel" invisible="not id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <div class="alert alert-light border" role="alert" invisible="not check_html">
+                        <field name="check_html" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft' or id"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="date_due"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="computed_at"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="filed_date" invisible="state != 'filed'"/>
+                            <field name="zatca_reference" invisible="state != 'filed'"/>
+                        </group>
+                    </group>
+                    <notebook invisible="not id">
+                        <page string="Return" name="return">
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="code"/>
+                                    <field name="rate" optional="show"/>
+                                    <field name="gross_base" optional="hide"/>
+                                    <field name="gross_tax" optional="hide"/>
+                                    <field name="deducted_base" optional="hide"/>
+                                    <field name="deducted_tax" optional="hide"/>
+                                    <field name="base" sum="Total"/>
+                                    <field name="tax" string="Tax" sum="Total"/>
+                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="total_base"/>
+                                    <field name="total_tax" class="fw-bold"/>
+                                    <field name="gross_tax"/>
+                                    <field name="deducted_tax"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Payments" name="payments">
+                            <p class="text-muted mb-2">Every payment to a supplier with withholding in this month, as ZATCA asks for it: supplier, country, type of payment, amount paid and tax.</p>
+                            <field name="item_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="date"/>
+                                    <field name="partner_id"/>
+                                    <field name="country_id"/>
+                                    <field name="code"/>
+                                    <field name="kind" optional="show"/>
+                                    <field name="rate" optional="hide"/>
+                                    <field name="documents" optional="show"/>
+                                    <field name="move_id" optional="hide"/>
+                                    <field name="base" sum="Total"/>
+                                    <field name="tax" string="Tax" sum="Total"/>
+                                    <button name="action_open_move" type="object" icon="fa-search" title="Journal entry"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sa_wht_return_view_search" model="ir.ui.view">
+        <field name="name">sa.wht.return.search</field>
+        <field name="model">sa.wht.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filed" string="Filed" domain="[('state', '=', 'filed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sa_wht_return_action" model="ir.actions.act_window">
+        <field name="name">Withholding Tax Returns (Saudi Arabia)</field>
+        <field name="res_model">sa.wht.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first withholding tax return</p>
+            <p>Choose the month: the lines of the ZATCA return are read from the payments of that month.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sa_wht_return" action="sa_wht_return_action"
+              parent="account.account_reports_taxes_and_fiscal_menu" sequence="11"
+              groups="account.group_account_manager,account.group_account_readonly"/>
+</odoo>
