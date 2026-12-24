@@ -15,7 +15,7 @@ sign (Unicode U+20C1), and ships a tiny font so the sign shows on every device:
 
 Uninstalling puts "SR" back.
 """,
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Accounting/Localizations",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",

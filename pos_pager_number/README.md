@@ -3,7 +3,7 @@
 **Guest pager number for the Odoo 17 Point of Sale.** For restaurants and cafés that
 hand customers a pager (coaster pager / buzzer).
 
-[العربية](README.ar.md) · Version `17.0.1.2.0` · License LGPL-3
+[العربية](README.ar.md) · Version `17.0.1.2.1` · License LGPL-3
 
 The cashier taps a bell icon, types the pager number, and the number is printed large
 at the top of the receipt. No configuration.
@@ -50,6 +50,16 @@ Then open a POS session: the bell icon is in the control buttons.
 
 - Odoo 17 (Community or Enterprise), with **Point of Sale**.
 - No other module is needed.
+
+## Feedback
+
+Send any note on this module to odoo@ia.sa. Please include:
+
+- the module name: `pos_pager_number`
+- the module version: `17.0.1.2.1`
+- your Odoo version and edition (Community or Enterprise)
+
+Example subject: `pos_pager_number 17.0.1.2.1 - Odoo 17 Community`
 
 ## Changelog
 

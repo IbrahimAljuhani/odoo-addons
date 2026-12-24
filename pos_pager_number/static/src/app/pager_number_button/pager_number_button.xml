@@ -4,8 +4,9 @@
 <templates id="template" xml:space="preserve">
     <t t-name="pos_pager_number.PagerNumberButton">
         <button class="control-button btn btn-light rounded-0 fw-bolder pager-number-button"
+                title="Pager Number" aria-label="Pager Number"
                 t-on-click="() => this.onClick()">
-            <i class="fa fa-bell me-1"/>
+            <i class="fa fa-bell me-1" aria-hidden="true"/>
             <span t-if="currentOrder?.get_pager_number()" t-esc="currentOrder.get_pager_number()"/>
         </button>
     </t>
