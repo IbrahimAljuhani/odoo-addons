@@ -1,5 +1,10 @@
 # Changelog — currency_sar_symbol (Odoo 20)
 
+## 20.0.1.0.1 — 2026-12-24
+
+### Changed
+- README: a Feedback section (where to send notes, and what to include).
+
 ## 20.0.1.0.0 — 2026-12-20
 
 ### Added

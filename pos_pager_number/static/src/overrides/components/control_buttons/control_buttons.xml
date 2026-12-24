@@ -9,8 +9,9 @@
     <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
         <xpath expr="//InternalNoteButton" position="after">
             <button class="btn btn-secondary btn-lg lh-lg pager-number-button"
+                    title="Pager Number" aria-label="Pager Number"
                     t-on-click="() => this.clickPagerNumber()">
-                <i class="oi" data-icon="notifications" aria-hidden="true"/>
+                <i class="oi" data-icon="notifications" role="img" aria-hidden="true"/>
                 <span t-if="this.currentOrder?.pager_number" class="ms-1" t-out="this.currentOrder.pager_number"/>
             </button>
         </xpath>
