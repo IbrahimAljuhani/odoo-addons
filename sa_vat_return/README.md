@@ -2,7 +2,7 @@
 
 **ZATCA VAT return for Saudi companies: the official form, corrections, checks, PDF and Excel.**
 
-[العربية](README.ar.md) · Version `19.0.1.2.0` · License LGPL-3
+[العربية](README.ar.md) · Version `19.0.1.2.1` · License LGPL-3
 
 ## Features
 
@@ -88,10 +88,10 @@ It backs up the database first and rolls back if the install fails.
 Accountants and users: send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `sa_vat_return`
-- the module version: `19.0.1.2.0`
+- the module version: `19.0.1.2.1`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `sa_vat_return 19.0.1.2.0 - Odoo 19 Community`
+Example subject: `sa_vat_return 19.0.1.2.1 - Odoo 19 Community`
 
 ## Changelog
 
