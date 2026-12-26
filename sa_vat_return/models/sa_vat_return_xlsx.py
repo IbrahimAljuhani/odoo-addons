@@ -23,7 +23,11 @@ class SaVatReturn(models.Model):
         lang = self.env.lang or "en_US"
         rtl = lang.startswith("ar")
         out = io.BytesIO()
-        book = xlsxwriter.Workbook(out, {"in_memory": True})
+        book = xlsxwriter.Workbook(out, {
+            "in_memory": True,
+            # names and reasons come from users (a partner called "=HYPERLINK(...)"): write text, never a formula
+            "strings_to_formulas": False,
+        })
         money_fmt = ("#,##0.00;(#,##0.00)" if self.company_id.sa_vat_negative_style == "parentheses"
                      else "#,##0.00;-#,##0.00")
         f = {
@@ -192,7 +196,8 @@ class SaVatReturn(models.Model):
         checks = self._get_checks() if self.state != "filed" else []
         if not checks:
             ws.write(1, 0, "", f["text"])
-            ws.write(1, 1, _("No check to report."), f["wrap"])
+            ws.write(1, 1, _("Checks are not run on a filed return.") if self.state == "filed"
+                     else _("No check to report."), f["wrap"])
         for row, (level, msg) in enumerate(checks, start=1):
             style = f["red"] if level == "block" else f["amber"]
             ws.write(row, 0, _("Blocking:") if level == "block" else _("Warning:"), style)
