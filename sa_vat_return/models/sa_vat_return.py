@@ -100,12 +100,19 @@ class SaVatReturn(models.Model):
                 _("August"), _("September"), _("October"), _("November"), _("December"))[month - 1]
 
     def _search_name(self, operator, value):
-        """The name is not stored: searching "2026" finds the returns starting in 2026."""
-        text = value.strip() if isinstance(value, str) else ""
-        if operator in ("ilike", "=ilike", "like", "=like", "=") and text.isdigit() and len(text) == 4:
-            year = int(text)
-            return [("date_from", ">=", date(year, 1, 1)), ("date_from", "<=", date(year, 12, 31))]
-        return [("id", "!=", 0)] if operator not in ("not ilike", "not like", "!=") else [("id", "=", 0)]
+        """The name is not stored and follows the reader's language: match the names as this user
+        reads them ("2026", "April" or the Arabic month). A company has 4 or 12 returns a year,
+        so reading them all is cheap."""
+        negative = operator.startswith("not ") or operator == "!="
+        exact = operator in ("=", "!=", "in", "not in")
+        # 19.0+ pass the values of "in" as a set
+        values = [value] if isinstance(value, str) or not hasattr(value, "__iter__") else list(value)
+        texts = [str(v).replace("%", "").strip().lower() for v in values if v not in (False, None)]
+        texts = [t for t in texts if t]
+        ids = [rec.id for rec in self.search([])
+               if (rec.name or "").lower() in texts
+               or (not exact and any(t in (rec.name or "").lower() for t in texts))]
+        return [("id", "not in" if negative else "in", ids)]
 
     @api.depends("date_from", "date_to")
     @api.depends_context("lang")
@@ -403,21 +410,33 @@ class SaVatReturn(models.Model):
         if previous and previous.date_to + relativedelta(days=1) != self.date_from:
             checks.append(("gap", _("There is a gap between the previous return (%s) and this one.", previous.name)))
 
-        # 10. Invoices of a period already filed, booked in this one (the tax lock moves their
-        #     accounting date forward). For ZATCA they are an error of the filed return.
+        # 10. Customer invoices of a period already filed, booked in this one (the tax lock moves
+        #     their accounting date forward). For ZATCA they are an error of the filed return.
+        #     Vendor bills are left out: input VAT may be deducted in a later period, up to 5 years
+        #     after the year of the supply (ZATCA input tax deduction guide, 9.2).
         filed = self.search([("company_id", "=", self.company_id.id), ("state", "=", "filed"),
                              ("date_to", "<", self.date_from)])
         for old in filed:
             late = self.env["account.move"].search([
                 ("company_id", "=", self.company_id.id), ("state", "=", "posted"),
+                ("move_type", "in", ("out_invoice", "out_refund")),
                 ("date", ">=", self.date_from), ("date", "<=", self.date_to),
                 ("invoice_date", ">=", old.date_from), ("invoice_date", "<=", old.date_to)])
-            if late:
-                checks.append(("late_invoices", _(
-                    "%(count)s invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. "
-                    "For ZATCA they are an error of that return: a correction in box 14 (below SAR 15,000) "
-                    "or an amendment of the original return.",
-                    count=len(late), name=old.name, moves=", ".join(late[:5].mapped("name")))))
+            if not late:
+                continue
+            limit = self.company_id.sa_vat_correction_limit
+            if limit > 0:
+                msg = _("%(count)s customer invoice(s) dated in the filed return %(name)s are booked in this "
+                        "period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 "
+                        "(below %(limit)s) or an amendment of the original return.",
+                        count=len(late), name=old.name, moves=", ".join(late[:5].mapped("name")),
+                        limit=self.currency_id.format(limit))
+            else:
+                msg = _("%(count)s customer invoice(s) dated in the filed return %(name)s are booked in this "
+                        "period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 "
+                        "or an amendment of the original return.",
+                        count=len(late), name=old.name, moves=", ".join(late[:5].mapped("name")))
+            checks.append(("late_invoices", msg))
 
         # 11. The books changed after the figures were read (a reviewed return would be filed stale).
         if self.line_ids:
@@ -588,10 +607,10 @@ class SaVatReturn(models.Model):
         self.ensure_one()
         return {"type": "ir.actions.act_url", "url": f"/sa_vat_return/xlsx/{self.id}", "target": "self"}
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_filed(self):
         if any(rec.state == "filed" for rec in self):
             raise UserError(_("A filed VAT return cannot be deleted."))
-        return super().unlink()
 
     # ------------------------------------------------------------------ reminders
     @api.model
@@ -734,7 +753,7 @@ class SaVatReturnCorrection(models.Model):
             raise UserError(_("Corrections can only be changed on a draft VAT return."))
         return super().write(vals)
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_not_draft(self):
         if any(rec.return_id.state != "draft" for rec in self):
             raise UserError(_("Corrections can only be changed on a draft VAT return."))
-        return super().unlink()

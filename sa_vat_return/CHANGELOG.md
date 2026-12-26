@@ -1,5 +1,28 @@
 # Changelog — sa_vat_return (Odoo 18)
 
+## 18.0.1.2.2 — 2026-12-26
+
+### Fixed
+- **Late invoices check:** it named vendor bills of a filed period booked later as an error of that return.
+  Input VAT may be deducted in a later period, up to 5 years after the year of the supply (ZATCA input tax
+  deduction guide, 9.2), so only customer invoices and credit notes are named now. Its message shows the
+  company's correction limit instead of a fixed SAR 15,000.
+- **PDF:** the period dates read in the wrong order in Arabic.
+- **Search by name:** any text other than a year listed every return; the name is now compared as you read it
+  ("April", the Arabic month name, "2026").
+- **Excel working paper:** the *Checks* sheet of a filed return said there was nothing to report; it now says
+  that checks are not run on a filed return.
+
+### Security
+- **Excel working paper:** a name or reason starting with `=` (a partner called `=HYPERLINK(...)`) was written
+  as a formula that runs when the file is opened. All text is now written as text.
+
+### Changed
+- Deleting a filed return or the corrections of a reviewed return is refused through `@api.ondelete`, Odoo's
+  recommended way (same messages).
+- Arabic texts without tanween.
+- README: a new *Uninstall* section says what an uninstall deletes and to export filed returns first.
+
 ## 18.0.1.2.1 — 2026-12-23
 
 ### Fixed

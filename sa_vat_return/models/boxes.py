@@ -81,7 +81,7 @@ CHECKS = [
     ("overpaid_age", "Overpaid VAT older than 5 years in the corrections", "block"),
     ("manual_14_15", "Manual journal items tagged for boxes 14 or 15", "warning"),
     ("gap", "Gap between the previous return and this one", "warning"),
-    ("late_invoices", "Invoices of a filed period booked in this one", "warning"),
+    ("late_invoices", "Customer invoices of a filed period booked in this one", "warning"),
     ("stale", "Books changed after the figures were read", "warning"),
     ("b2b_vat", "Business customers without a VAT number in box 1", "warning"),
     ("credit_note_origin", "Credit notes without their original invoice", "warning"),

@@ -2,7 +2,7 @@
 
 **ZATCA VAT return for Saudi companies: the official form, corrections, checks, PDF and Excel.**
 
-[العربية](README.ar.md) · Version `18.0.1.2.1` · License LGPL-3
+[العربية](README.ar.md) · Version `18.0.1.2.2` · License LGPL-3
 
 ## Features
 
@@ -20,7 +20,7 @@
   - sales to citizens without a national ID;
   - tax lines that fall in no box;
   - a gap between returns;
-  - invoices of an already filed period booked in this one;
+  - customer invoices of an already filed period booked in this one (vendor bills may be deducted later);
   - the books changed after the figures were read;
   - business customers without a VAT number;
   - credit notes without their original invoice;
@@ -67,6 +67,12 @@ Only members of the group *Saudi VAT Return / Manage settings* (on the user form
 - **Excel is a working paper.** ZATCA takes the return by manual entry on its portal and publishes no upload file.
 - The module follows ZATCA's published VAT return guide. Have your accountant review your first returns.
 
+## Uninstall
+
+Uninstalling the module deletes everything it stored: the returns in every state, filed ones included, their lines, the box 14 corrections, the check levels, the settings change log, the return settings of the company, and the scheduled action with its reminders. Journal entries and tax lock dates are not touched: they belong to Accounting.
+
+Before uninstalling, export every filed return to PDF and Excel and keep the files: they are your record of what was filed with ZATCA.
+
 ## Install
 
 **With InstallOdooScript 3.3.0 or later:**
@@ -89,10 +95,10 @@ It backs up the database first and rolls back if the install fails.
 Accountants and users: send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `sa_vat_return`
-- the module version: `18.0.1.2.1`
+- the module version: `18.0.1.2.2`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `sa_vat_return 18.0.1.2.1 - Odoo 18 Community`
+Example subject: `sa_vat_return 18.0.1.2.2 - Odoo 18 Community`
 
 ## Changelog
 
