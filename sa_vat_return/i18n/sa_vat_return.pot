@@ -16,7 +16,13 @@ msgstr ""
 #. module: sa_vat_return
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
-msgid "%(count)s invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 (below SAR 15,000) or an amendment of the original return."
+msgid "%(count)s customer invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 (below %(limit)s) or an amendment of the original return."
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "%(count)s customer invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 or an amendment of the original return."
 msgstr ""
 
 #. module: sa_vat_return
@@ -814,7 +820,7 @@ msgstr ""
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__late_invoices
-msgid "Invoices of a filed period booked in this one"
+msgid "Customer invoices of a filed period booked in this one"
 msgstr ""
 
 #. module: sa_vat_return
@@ -999,6 +1005,12 @@ msgstr ""
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_type_id
 msgid "Next Activity Type"
+msgstr ""
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Checks are not run on a filed return."
 msgstr ""
 
 #. module: sa_vat_return

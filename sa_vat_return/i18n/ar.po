@@ -17,8 +17,14 @@ msgstr ""
 #. module: sa_vat_return
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
-msgid "%(count)s invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 (below SAR 15,000) or an amendment of the original return."
-msgstr "يوجد %(count)s من الفواتير بتاريخ داخل الإقرار المقدّم %(name)s ومسجلة في هذه الفترة: %(moves)s. تعدها الهيئة خطأ في ذلك الإقرار: تصحيح في البند 14 (أقل من 15,000 ريال) أو تعديل الإقرار الأصلي."
+msgid "%(count)s customer invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 (below %(limit)s) or an amendment of the original return."
+msgstr "يوجد %(count)s من فواتير العملاء بتاريخ داخل الإقرار المقدّم %(name)s ومسجلة في هذه الفترة: %(moves)s. تعدها الهيئة خطأ في ذلك الإقرار: تصحيح في البند 14 (أقل من %(limit)s) أو تعديل الإقرار الأصلي."
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "%(count)s customer invoice(s) dated in the filed return %(name)s are booked in this period: %(moves)s. For ZATCA they are an error of that return: a correction in box 14 or an amendment of the original return."
+msgstr "يوجد %(count)s من فواتير العملاء بتاريخ داخل الإقرار المقدّم %(name)s ومسجلة في هذه الفترة: %(moves)s. تعدها الهيئة خطأ في ذلك الإقرار: تصحيح في البند 14 أو تعديل الإقرار الأصلي."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -221,7 +227,7 @@ msgstr "بعد"
 #. odoo-python
 #: code:addons/sa_vat_return/models/res_company.py:0
 msgid "Always blocking, cannot be changed: journal items with VAT tags the module does not know."
-msgstr "مانع دائماً ولا يمكن تغييره: بنود قيود بوسوم ضريبية لا يعرفها الموديل."
+msgstr "مانع دائما ولا يمكن تغييره: بنود قيود بوسوم ضريبية لا يعرفها الموديل."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -241,7 +247,7 @@ msgstr "المبلغ (ريال)"
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "Another VAT return of this company already covers part of this period."
-msgstr "يوجد إقرار آخر لهذه الشركة يغطي جزءاً من هذه الفترة."
+msgstr "يوجد إقرار آخر لهذه الشركة يغطي جزءا من هذه الفترة."
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_correction__period_date
@@ -507,7 +513,7 @@ msgstr "مجموع تصحيحات الضريبة المدفوعة بالزياد
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "Corrections of underpaid VAT total %(total)s: from %(limit)s ZATCA must be notified within 20 days and the original return amended."
-msgstr "مجموع تصحيحات الضريبة المدفوعة بالنقص يبلغ %(total)s: من %(limit)s فأكثر يجب إشعار الهيئة خلال 20 يوماً وتعديل الإقرار الأصلي."
+msgstr "مجموع تصحيحات الضريبة المدفوعة بالنقص يبلغ %(total)s: من %(limit)s فأكثر يجب إشعار الهيئة خلال 20 يوما وتعديل الإقرار الأصلي."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -621,12 +627,12 @@ msgstr "تاريخ الانتهاء"
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_carry_forward__manual
 msgid "Entered by hand"
-msgstr "يدوياً"
+msgstr "يدويا"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
 msgid "Errors of earlier returns below the correction limit. From the limit: notify ZATCA within 20 days and amend the original return (underpaid VAT), or use the adjustment column of the boxes concerned (overpaid VAT). Enter underpaid and overpaid errors on separate lines."
-msgstr "أخطاء الإقرارات السابقة الأقل من حد التصحيح. من الحد فأكثر: أشعر الهيئة خلال 20 يوماً وعدّل الإقرار الأصلي (الضريبة المدفوعة بالنقص)، أو استخدم عمود التعديل في البنود المعنية (الضريبة المدفوعة بالزيادة). أدخل الأخطاء بالنقص والأخطاء بالزيادة في سطور منفصلة."
+msgstr "أخطاء الإقرارات السابقة الأقل من حد التصحيح. من الحد فأكثر: أشعر الهيئة خلال 20 يوما وعدّل الإقرار الأصلي (الضريبة المدفوعة بالنقص)، أو استخدم عمود التعديل في البنود المعنية (الضريبة المدفوعة بالزيادة). أدخل الأخطاء بالنقص والأخطاء بالزيادة في سطور منفصلة."
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
@@ -696,7 +702,7 @@ msgstr "من الإقرار السابق"
 #: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_carry_forward
 #: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_carry_forward
 msgid "From the previous return: a new return starts with the previous one's net VAT claimed (negative box 16). By hand: box 15 starts at zero, e.g. when credits are refunded rather than carried forward."
-msgstr "من الإقرار السابق: يبدأ الإقرار الجديد بصافي الضريبة المطالب بها في الإقرار السابق (البند 16 السالب). يدوياً: يبدأ البند 15 بصفر، مثلاً عند استرداد الرصيد بدلاً من ترحيله."
+msgstr "من الإقرار السابق: يبدأ الإقرار الجديد بصافي الضريبة المطالب بها في الإقرار السابق (البند 16 السالب). يدويا: يبدأ البند 15 بصفر، مثلا عند استرداد الرصيد بدلا من ترحيله."
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__gap
@@ -766,12 +772,12 @@ msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
+msgstr "إذا كان محددا، فهناك رسائل جديدة عليك رؤيتها."
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+msgstr "إذا كان محددا، فقد حدث خطأ في تسليم بعض الرسائل."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -815,8 +821,8 @@ msgstr "فواتير لم تعتمدها الهيئة أو لم يبلغ عنه�
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__late_invoices
-msgid "Invoices of a filed period booked in this one"
-msgstr "فواتير فترة مقدمة مسجلة في هذه الفترة"
+msgid "Customer invoices of a filed period booked in this one"
+msgstr "فواتير عملاء من فترة مقدمة مسجلة في هذه الفترة"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_is_follower
@@ -941,12 +947,12 @@ msgstr "الرسائل"
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__periodicity__monthly
 msgid "Monthly"
-msgstr "شهرياً"
+msgstr "شهريا"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__periodicity
 msgid "Monthly when the annual taxable supplies exceed SAR 40 million, otherwise quarterly."
-msgstr "شهرياً إذا تجاوزت التوريدات الخاضعة للضريبة السنوية 40 مليون ريال، وإلا فربع سنوي."
+msgstr "شهريا إذا تجاوزت التوريدات الخاضعة للضريبة السنوية 40 مليون ريال، وإلا فربع سنوي."
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__my_activity_date_deadline
@@ -1001,6 +1007,12 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Checks are not run on a filed return."
+msgstr "لا تجرى الفحوص على إقرار مقدّم."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1173,7 +1185,7 @@ msgstr "يتلقى التذكير بتقديم الإقرار قبل تاريخ 
 #. odoo-python
 #: code:addons/sa_vat_return/models/res_company.py:0
 msgid "Recent changes, oldest first"
-msgstr "آخر التغييرات، الأقدم أولاً"
+msgstr "آخر التغييرات، الأقدم أولا"
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1244,7 +1256,7 @@ msgstr "احتساب عكسي على فواتير مورد في السعودية
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "Review the VAT return before marking it as filed."
-msgstr "راجع الإقرار قبل تعليمه مقدّماً."
+msgstr "راجع الإقرار قبل تعليمه مقدّما."
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__state__reviewed
@@ -1403,7 +1415,7 @@ msgstr "ضبط تاريخ قفل الضريبة على %s."
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "Taxes are already locked up to %s."
-msgstr "الضرائب مقفلة أصلاً حتى %s."
+msgstr "الضرائب مقفلة أصلا حتى %s."
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__content
@@ -1414,7 +1426,7 @@ msgstr "النص للنسخ"
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "The books changed after the figures were read, in box(es) %s. Update from the books (reset to draft first if the return is reviewed)."
-msgstr "تغيرت الدفاتر بعد قراءة الأرقام في البند (البنود) %s. حدّث الإقرار من الدفاتر (أعده إلى مسودة أولاً إن تمت مراجعته)."
+msgstr "تغيرت الدفاتر بعد قراءة الأرقام في البند (البنود) %s. حدّث الإقرار من الدفاتر (أعده إلى مسودة أولا إن تمت مراجعته)."
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__date_due
@@ -1431,7 +1443,7 @@ msgstr "توجد فجوة بين الإقرار السابق (%s) وهذا ال�
 #. odoo-python
 #: code:addons/sa_vat_return/models/res_company.py:0
 msgid "This text holds no amounts, no customer names and no VAT numbers."
-msgstr "هذا النص لا يحتوي مبالغ ولا أسماء عملاء ولا أرقاماً ضريبية."
+msgstr "هذا النص لا يحتوي مبالغ ولا أسماء عملاء ولا أرقاما ضريبية."
 
 #. module: sa_vat_return
 #. odoo-python

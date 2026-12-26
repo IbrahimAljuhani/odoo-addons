@@ -7,6 +7,7 @@
   return" (2023), p.23, to the riyal, with proportional deduction and a correction.
 - 1.1: Excel working paper, reminders, document checks.
 - 1.2: settings (check levels, correction limit, box 15, negative amounts).
+- 1.2.2: late documents check, Excel formula injection, search by name, delete rules.
 """
 import io
 import zipfile
@@ -242,7 +243,7 @@ class TestSaVatReturn(AccountTestInvoicingCommon):
         ar = self.env(context=dict(self.env.context, lang="ar_001"))
         fields_ar = ar["sa.vat.return"].fields_get(["periodicity", "state"], ["string", "selection"])
         self.assertEqual(fields_ar["periodicity"]["string"], "الوتيرة")
-        self.assertIn(("monthly", "شهرياً"), fields_ar["periodicity"]["selection"])
+        self.assertIn(("monthly", "شهريا"), fields_ar["periodicity"]["selection"])
         self.assertIn(("filed", "مقدّم"), fields_ar["state"]["selection"])
         box_ar = dict(ar["sa.vat.return.line"].fields_get(["box"], ["selection"])["box"]["selection"])
         self.assertEqual(box_ar["4"], "4. الصادرات")
@@ -504,3 +505,68 @@ class TestSaVatReturn(AccountTestInvoicingCommon):
                 "return_id": ret.id, "name": "x", "period_date": "2026-04-15", "direction": "under", "amount": 1.0})
         with self.assertRaises(AccessError):
             self.env["sa.vat.return.ai.export"].with_user(stranger).create({"company_id": self.env.company.id}).content
+
+    # ------------------------------------------------------------------ 1.2.2
+    def test_late_documents_of_a_filed_period(self):
+        """Check 10 names customer invoices of a filed period booked later, never vendor bills: input
+        VAT may be deducted in a later period (ZATCA input tax deduction guide, 9.2). Its message gives
+        the company's correction limit, not a fixed SAR 15,000."""
+        self._move("out_invoice", [(1000, ["sa_sales_tax_15"])], "2026-08-10")
+        august = self._return("2026-08-01", periodicity="monthly")
+        august.action_review()
+        august.action_file()
+        late_sale = self._create_invoice(
+            move_type="out_invoice", invoice_date="2026-08-20", date="2026-09-05", partner_id=self.partner_a,
+            invoice_line_ids=[self._prepare_invoice_line(price_unit=100, tax_ids=self.tax["sa_sales_tax_15"])])
+        late_sale.action_post()
+        late_bill = self._create_invoice(
+            move_type="in_invoice", invoice_date="2026-08-21", date="2026-09-06", partner_id=self.partner_a,
+            invoice_line_ids=[self._prepare_invoice_line(price_unit=400, tax_ids=self.tax["sa_purchase_tax_15"])])
+        late_bill.action_post()
+        self.env.company.sa_vat_correction_limit = 1_000
+        september = self._return("2026-09-01", periodicity="monthly")
+        messages = " ".join(msg for _level, msg in september._get_checks())
+        self.assertIn(late_sale.name, messages)
+        self.assertNotIn(late_bill.name, messages)
+        self.assertIn("1,000.00", messages)
+        self.assertNotIn("15,000", messages)
+
+    def test_excel_writes_names_as_text(self):
+        """A partner name that looks like a formula stays text in the working paper (formula injection)."""
+        self.partner_a.name = '=HYPERLINK("http://example.com","x")'
+        self._move("out_invoice", [(1000, ["sa_sales_tax_15"])], "2026-06-10")
+        ret = self._return("2026-06-01", periodicity="monthly")
+        with zipfile.ZipFile(io.BytesIO(ret._xlsx_content())) as book:
+            sheets = [book.read(n).decode() for n in book.namelist() if n.startswith("xl/worksheets/sheet")]
+            strings = book.read("xl/sharedStrings.xml").decode()
+        self.assertFalse(any("<f>HYPERLINK" in sheet for sheet in sheets), "no cell holds the name as a formula")
+        self.assertIn("HYPERLINK", strings, "the name is written as text")
+        # A filed return: the Checks sheet says checks are not run, not that there is nothing to report.
+        ret.action_review()
+        ret.action_file()
+        with zipfile.ZipFile(io.BytesIO(ret._xlsx_content())) as book:
+            self.assertIn("Checks are not run on a filed return.", book.read("xl/sharedStrings.xml").decode())
+
+    def test_search_by_name(self):
+        """The name is computed: a search compares it as the user reads it."""
+        january = self._return("2026-01-01")
+        april = self._return("2026-04-01", periodicity="monthly")
+        Return = self.env["sa.vat.return"]
+        self.assertEqual(Return.search([("name", "ilike", "april")]) & (january | april), april)
+        self.assertEqual(Return.search([("name", "ilike", "2026")]) & (january | april), january | april)
+        self.assertFalse(Return.search([("name", "ilike", "no such return")]) & (january | april))
+        self.assertEqual(Return.search([("name", "not ilike", "april")]) & (january | april), january)
+        self.assertEqual(Return.search([("name", "=", april.name)]) & (january | april), april)
+
+    def test_delete_rules(self):
+        """A filed return and the corrections of a reviewed return cannot be deleted."""
+        self._move("out_invoice", [(1000, ["sa_sales_tax_15"])], "2026-08-10")
+        ret = self._return("2026-08-01", periodicity="monthly")
+        ret.correction_ids = [Command.create({
+            "name": "missed invoice", "period_date": "2026-05-15", "direction": "under", "amount": 10})]
+        ret.action_review()
+        with self.assertRaises(UserError):
+            ret.correction_ids.unlink()
+        ret.action_file()
+        with self.assertRaises(UserError):
+            ret.unlink()
