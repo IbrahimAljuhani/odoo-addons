@@ -9,7 +9,7 @@ the other versions: [main branch](../../tree/main).
 
 | Module | What it does | Version |
 |---|---|---|
-| [currency_sar_symbol](currency_sar_symbol) | Shows the new Saudi Riyal sign (U+20C1) for SAR amounts everywhere: backend, Point of Sale, PDF reports, website and portal | `18.0.1.0.1` |
+| [currency_sar_symbol](currency_sar_symbol) | Shows the new Saudi Riyal sign (U+20C1) for SAR amounts everywhere: backend, Point of Sale, PDF reports, website and portal | `18.0.1.0.2` |
 | [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `18.0.1.2.2` |
 | [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `18.0.1.2.2` |
 | [sa_wht_return](sa_wht_return) | Saudi Arabia: the ZATCA monthly withholding tax return, counted in the month of payment: the ZATCA form with its 13 types and their schedules, Odoo's 8 lines, a payments annex, pre-filing checks, PDF and Excel | `18.0.1.1.0` |
