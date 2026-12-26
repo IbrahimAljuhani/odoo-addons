@@ -2,7 +2,7 @@
 
 **Shows the new Saudi Riyal sign (⃁, Unicode U+20C1) for SAR amounts everywhere in Odoo, on every device.**
 
-[العربية](README.ar.md) · Version `19.0.1.0.1` · License LGPL-3
+[العربية](README.ar.md) · Version `19.0.1.0.2` · License LGPL-3
 
 ## Features
 
@@ -15,6 +15,10 @@
 
 - **Emails and exported files** (Excel, CSV) carry the character, but they are shown by the reader's own app and fonts. A device whose fonts do not have the sign yet shows an empty box there.
 - The sign follows the currency's **Symbol Position** (after the amount, as Odoo ships SAR). Change it in *Accounting → Configuration → Currencies* if you want it before the amount.
+
+## Uninstall
+
+Uninstalling puts "SR" back as the symbol of the SAR currency, unless you changed the symbol by hand (then it is left as you set it). Nothing else is stored, so nothing is deleted and nothing needs exporting first; amounts, invoices and reports are not touched. PDFs already printed keep the sign.
 
 ## Install
 
@@ -37,10 +41,10 @@ It backs up the database first and rolls back if the install fails.
 Send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `currency_sar_symbol`
-- the module version: `19.0.1.0.1`
+- the module version: `19.0.1.0.2`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `currency_sar_symbol 19.0.1.0.1 - Odoo 19 Community`
+Example subject: `currency_sar_symbol 19.0.1.0.2 - Odoo 19 Community`
 
 ## Changelog
 
