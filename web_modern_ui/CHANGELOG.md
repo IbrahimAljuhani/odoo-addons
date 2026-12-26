@@ -1,5 +1,11 @@
 # Changelog — web_modern_ui (Odoo 17)
 
+## 17.0.1.1.2 — 2026-12-26
+
+### Changed
+- Arabic texts (README, translation, description page) without harakat or tanween, and "Odoo" in Latin letters.
+- Comments in the code say which Odoo methods the module replaces on purpose.
+
 ## 17.0.1.1.1 — 2026-12-24
 
 ### Changed

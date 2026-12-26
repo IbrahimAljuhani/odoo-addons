@@ -2,7 +2,7 @@
 
 **A full-screen home menu, a branded navbar and a dark mode for Odoo Community.**
 
-[العربية](README.ar.md) · Version `17.0.1.1.1` · License LGPL-3
+[العربية](README.ar.md) · Version `17.0.1.1.2` · License LGPL-3
 
 ## Features
 
@@ -74,10 +74,10 @@ The module ships **IBM Plex Sans Arabic** (Copyright © 2017 IBM Corp.), license
 Send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `web_modern_ui`
-- the module version: `17.0.1.1.1`
+- the module version: `17.0.1.1.2`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `web_modern_ui 17.0.1.1.1 - Odoo 17 Community`
+Example subject: `web_modern_ui 17.0.1.1.2 - Odoo 17 Community`
 
 ## Changelog
 
