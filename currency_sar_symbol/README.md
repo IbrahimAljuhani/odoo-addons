@@ -2,7 +2,7 @@
 
 **Shows the new Saudi Riyal sign (⃁, Unicode U+20C1) for SAR amounts everywhere in Odoo, on every device.**
 
-[العربية](README.ar.md) · Version `19.0.1.0.2` · License LGPL-3
+[العربية](README.ar.md) · Version `20.0.1.0.2` · License LGPL-3
 
 ## Features
 
@@ -30,21 +30,21 @@ sudo odoo-manage addons --instance prod --install currency_sar_symbol --db mycom
 
 It backs up the database first and rolls back if the install fails.
 
-**By hand:** see the [19.0 branch README](../README.md#install).
+**By hand:** see the [20.0 branch README](../README.md#install).
 
 ## Requirements
 
-- Odoo 19 (Community or Enterprise), with `web`.
+- Odoo 20 (Community or Enterprise), with `web`.
 
 ## Feedback
 
 Send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `currency_sar_symbol`
-- the module version: `19.0.1.0.2`
+- the module version: `20.0.1.0.2`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `currency_sar_symbol 19.0.1.0.2 - Odoo 19 Community`
+Example subject: `currency_sar_symbol 20.0.1.0.2 - Odoo 20 Community`
 
 ## Changelog
 

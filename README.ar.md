@@ -1,8 +1,8 @@
 <div dir="rtl">
 
-# odoo-addons — Odoo 19 (`19.0`)
+# odoo-addons — Odoo 20 (`20.0`)
 
-**موديلات Odoo 19 مفتوحة المصدر**
+**موديلات Odoo 20 مفتوحة المصدر**
 
 المطوّر: إبراهيم الجهني · [English](README.md) · الموقع: [odoo.ia.sa/modules](https://odoo.ia.sa/modules/) · التواصل: odoo@ia.sa
 
@@ -12,13 +12,13 @@
 
 | الموديل | ماذا يفعل | الإصدار |
 |---|---|---|
-| [currency_sar_symbol](currency_sar_symbol/README.ar.md) | يعرض رمز الريال السعودي الجديد (U+20C1) لمبالغ الريال في كل مكان: الواجهة ونقطة البيع وتقارير PDF والموقع والبوابة | `19.0.1.0.2` |
-| [pos_pager_number](pos_pager_number/README.ar.md) | نقطة البيع: يسجّل رقم جهاز نداء العميل في الطلب ويطبعه بخط كبير على الفاتورة | `19.0.1.2.2` |
-| [sa_vat_return](sa_vat_return/README.ar.md) | السعودية: إقرار ضريبة القيمة المضافة من القيود المرحلة كما تطلبه الهيئة: النموذج الرسمي، وتصحيحات البند 14، وفحوص قبل التقديم، وملفا PDF وExcel | `19.0.1.2.2` |
-| [sa_wht_return](sa_wht_return/README.ar.md) | السعودية: إقرار ضريبة الاستقطاع الشهري كما تطلبه الهيئة، محسوبا في شهر الدفع: نموذج الهيئة بأنواعه الثلاثة عشر وجداولها، وبنود Odoo الثمانية، وملحق الدفعات، وفحوص قبل التقديم، وملفا PDF وExcel | `19.0.1.1.0` |
-| [web_modern_ui](web_modern_ui/README.ar.md) | للنسخة المجتمعية فقط: شاشة تطبيقات كاملة ببحث فوري وترتيب بالسحب، وشريط علوي بهوية واضحة، ووضع داكن، وزر لتبديل اللغة، وخط موحّد للعربية والإنجليزية | `19.0.1.1.1` |
+| [currency_sar_symbol](currency_sar_symbol/README.ar.md) | يعرض رمز الريال السعودي الجديد (U+20C1) لمبالغ الريال في كل مكان: الواجهة ونقطة البيع وتقارير PDF والموقع والبوابة | `20.0.1.0.2` |
+| [pos_pager_number](pos_pager_number/README.ar.md) | نقطة البيع: يسجّل رقم جهاز نداء العميل في الطلب ويطبعه بخط كبير على الفاتورة | `20.0.1.2.2` |
+| [sa_vat_return](sa_vat_return/README.ar.md) | السعودية: إقرار ضريبة القيمة المضافة من القيود المرحلة كما تطلبه الهيئة: النموذج الرسمي، وتصحيحات البند 14، وفحوص قبل التقديم، وملفا PDF وExcel | `20.0.1.2.2` |
+| [sa_wht_return](sa_wht_return/README.ar.md) | السعودية: إقرار ضريبة الاستقطاع الشهري كما تطلبه الهيئة، محسوبا في شهر الدفع: نموذج الهيئة بأنواعه الثلاثة عشر وجداولها، وبنود Odoo الثمانية، وملحق الدفعات، وفحوص قبل التقديم، وملفا PDF وExcel | `20.0.1.1.0` |
+| [web_modern_ui](web_modern_ui/README.ar.md) | للنسخة المجتمعية فقط: شاشة تطبيقات كاملة ببحث فوري وترتيب بالسحب، وشريط علوي بهوية واضحة، ووضع داكن، وزر لتبديل اللغة، وخط موحّد للعربية والإنجليزية | `20.0.1.1.1` |
 
-رقم إصدار الموديل يبدأ بإصدار Odoo. مثلاً `19.0.1.2.0` يعني الإصدار 1.2.0 من الموديل لـ Odoo 19.
+رقم إصدار الموديل يبدأ بإصدار Odoo. مثلاً `20.0.1.2.0` يعني الإصدار 1.2.0 من الموديل لـ Odoo 20.
 
 ## التثبيت
 
@@ -52,7 +52,7 @@ sudo odoo-manage addons --instance prod --update                                
 </div>
 
 ```bash
-git clone --depth 1 -b 19.0 https://github.com/IbrahimAljuhani/odoo-addons.git /tmp/odoo-addons
+git clone --depth 1 -b 20.0 https://github.com/IbrahimAljuhani/odoo-addons.git /tmp/odoo-addons
 sudo cp -r /tmp/odoo-addons/MODULE_NAME /prod/custom/addons/
 sudo chown -R prod:prod /prod/custom/addons/MODULE_NAME
 sudo systemctl restart prod-server
