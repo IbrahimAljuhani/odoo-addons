@@ -5,3 +5,5 @@ access_sa_wht_return_line_manager,sa.wht.return.line manager,model_sa_wht_return
 access_sa_wht_return_line_readonly,sa.wht.return.line readonly,model_sa_wht_return_line,account.group_account_readonly,1,0,0,0
 access_sa_wht_return_item_manager,sa.wht.return.item manager,model_sa_wht_return_item,account.group_account_manager,1,1,1,1
 access_sa_wht_return_item_readonly,sa.wht.return.item readonly,model_sa_wht_return_item,account.group_account_readonly,1,0,0,0
+access_sa_wht_return_portal_manager,sa.wht.return.portal manager,model_sa_wht_return_portal,account.group_account_manager,1,1,1,1
+access_sa_wht_return_portal_readonly,sa.wht.return.portal readonly,model_sa_wht_return_portal,account.group_account_readonly,1,0,0,0

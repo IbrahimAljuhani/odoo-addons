@@ -1,28 +1,30 @@
 # Saudi Withholding Tax Return
 
-**ZATCA monthly withholding tax return for Saudi companies: the eight lines of the form, a payments annex, checks, PDF and Excel.**
+**ZATCA monthly withholding tax return for Saudi companies: the ZATCA portal form with its 13 payment types and their schedules, Odoo's 8 lines to reconcile, checks, PDF and Excel.**
 
-[العربية](README.ar.md) · Version `18.0.1.0.0` · License LGPL-3
+[العربية](README.ar.md) · Version `18.0.1.1.0` · License LGPL-3
 
 ## Features
 
-- **The ZATCA form, line by line:** lines 1 to 8 with their rates (rent 5%, air tickets and freight 5%, technical and consulting services 5%, dividends 5%, loan returns and insurance 5%, royalty 15%, other payments 15%, management fees 20%) and line 9, the total.
+- **The ZATCA form, row by row:** the 13 types of payment of the ZATCA e-service, in its order, with *Applies / Does not apply*, the total payment and the withholding amount: rent 5%, royalty 15%, management fees 20%, air tickets or air freight 5%, tickets or maritime freight 5%, international telephone services 5%, services paid to the head office 15%, services paid to a related company 15%, dividends 5%, technical or consulting services 5%, loan returns 5%, insurance or reinsurance premium 5%, any other payments 15%. Then the monthly total, the late payment fine (an estimate) and the total due.
+- **A schedule for every type:** the magnifier on a row lists its payments (supplier, country, payment date, amount paid, tax): the schedule the portal asks you to attach.
 - **Counted in the month of payment, as ZATCA asks:** Odoo 18 books the withholding tax on the bill; the return counts each bill in the month it is paid, through the withholding tags of Odoo's Saudi localization. A partly paid bill counts in each month for the part paid in it, and a refunded credit note lowers the return.
-- **The 14 withholding taxes of Odoo 18** (rent, air and sea freight, consulting, telecommunication, dividends, loans, insurance, royalties, services from a branch, others, management) fall into the 8 lines of the form.
-- **Payments annex:** every payment with withholding in the month, with its supplier, the supplier's country, the type of payment, the bills paid, the amount paid and the tax.
+- **The 13 withholding taxes of Odoo 18 are the 13 types of the form**, one tax per type. Odoo's *Paid Services from another branch* is the form's *services paid to a related company*.
+- **Odoo's 8 lines, to reconcile:** the lines of Odoo's own withholding report, in their own tab, with the same monthly total (up to rounding).
+- **Payments annex:** every payment with withholding in the month, with its supplier, the supplier's country, the type of payment, Odoo's line, the bills paid, the amount paid and the tax.
 - **Checks before filing:** suppliers in Saudi Arabia (withholding is for non-residents), suppliers without a country, withholding without a supplier, a rate other than the line's, draft entries, bills with withholding not fully paid, suppliers marked for withholding paid without it, a missing month, and an estimate of ZATCA's late fine (1% of the unpaid tax for every 30 days).
-- **Withholding type on the supplier:** set the type of payment on a non-resident supplier (Sales & Purchase tab); the return warns about payments to them without withholding.
-- **Review and file:** Draft, Reviewed, Filed. Filing attaches the PDF to the return. A filed return cannot be changed or deleted.
+- **Withholding type on the supplier:** set the type of payment on a non-resident supplier (Sales & Purchase tab); the return warns about payments to them without withholding. The row of the form comes from the tax of the bill.
+- **Review and file:** Draft, Reviewed, Filed. Filing attaches the PDF to the return, with the ZATCA reference and the SADAD bill number. A filed return cannot be changed or deleted.
 - **Reminders:** once a month ends, its draft return is created, and the responsible person gets a to-do 5 days before the 10th. To change the number of days, activate the developer mode, open Settings > Technical > System Parameters, and create the key `sa_wht_return.reminder_days` with the number (for example `7`).
-- **PDF and Excel:** the PDF follows the form and lists the payments; the Excel working paper has the return, the payments, the journal items of every line and the checks.
+- **PDF and Excel:** the PDF has the ZATCA form, the schedule of every type that applies, then Odoo's lines; the Excel working paper has the ZATCA form, the schedules, Odoo's lines, the payments, the journal items of every line and the checks.
 - **Arabic and English**, and multi-company: each company has its own returns.
 
 ## How to use
 
 1. Go to *Accounting > Reporting > Withholding Tax Returns (Saudi Arabia)* and create a return. Choose any day of the month.
-2. Read the checks at the top, and the *Payments* tab.
-3. Click the magnifier on a line to see the bill items behind it (at their full amount: a partly paid bill counts its paid share).
-4. *Mark as reviewed*, enter the figures on the ZATCA portal, then *Mark as filed* with the ZATCA reference.
+2. Read the checks at the top, then the *ZATCA Form* tab: the magnifier on a row opens its schedule.
+3. In the *Odoo Lines* tab, the magnifier on a line opens the bill items behind it (at their full amount: a partly paid bill counts its paid share).
+4. *Mark as reviewed*, enter the form on the ZATCA portal row by row and attach the schedules, then *Mark as filed* with the ZATCA reference and the SADAD bill number.
 
 ## Setting up the taxes (Odoo 18)
 
@@ -36,8 +38,15 @@
 - **Odoo 18's own *Withholding Tax Report*** counts the tax at the bill date; this return counts it at payment, as ZATCA asks.
 - **Tax treaties:** a reduced treaty rate is not checked against the line's rate; the return warns, and your accountant decides.
 - **No tax lock:** locking the tax period in Odoo would also lock VAT, so the module does not do it.
+- **Rounding:** each row of the form and each of Odoo's lines is rounded on its own, so the two monthly totals can differ by a halala or two.
 - **Excel is a working paper.** ZATCA takes the return by entry on its portal.
 - The module follows ZATCA's published rules. Have your accountant review your first returns.
+
+## Uninstall
+
+Uninstalling the module deletes everything it stored: the returns in every state, filed ones included, with their ZATCA form, their Odoo lines and their payments annex, the withholding tax type of the suppliers, and the scheduled action with its reminders. Journal entries, taxes and payments are not touched: they belong to Accounting.
+
+Before uninstalling, export every filed return to PDF and Excel and keep the files: they are your record of what was filed with ZATCA.
 
 ## Install
 
@@ -62,10 +71,10 @@ It backs up the database first and rolls back if the install fails.
 Accountants and users: send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `sa_wht_return`
-- the module version: `18.0.1.0.0`
+- the module version: `18.0.1.1.0`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `sa_wht_return 18.0.1.0.0 - Odoo 18 Community`
+Example subject: `sa_wht_return 18.0.1.1.0 - Odoo 18 Community`
 
 ## Changelog
 
