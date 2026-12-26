@@ -44,7 +44,76 @@
                                 <td t-att-style="label">ZATCA Reference:</td>
                                 <td style="padding: 2px 6px; border: none;"><span t-field="doc.zatca_reference"/></td>
                             </tr>
+                            <tr t-if="doc.sadad_number">
+                                <td t-att-style="label">SADAD Bill Number:</td>
+                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.sadad_number"/></td>
+                            </tr>
                         </table>
+                        <h4>ZATCA Form</h4>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <thead>
+                                <tr>
+                                    <th t-att-style="head + ' width: 5%;'">#</th>
+                                    <th t-att-style="head">Type of payment</th>
+                                    <th t-att-style="head + ' width: 9%; text-align: center;'">Rate (%)</th>
+                                    <th t-att-style="head + ' width: 14%; text-align: center;'">Applies</th>
+                                    <th t-att-style="head_num">Total payment (SAR)</th>
+                                    <th t-att-style="head_num">Withholding amount (SAR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.portal_ids" t-as="row">
+                                    <td t-att-style="cell"><span t-out="row.sequence"/></td>
+                                    <td t-att-style="cell"><span t-field="row.portal_type"/></td>
+                                    <td t-att-style="num"><span t-out="'%g' % row.rate"/></td>
+                                    <td t-att-style="cell + ' text-align: center; white-space: nowrap;'"><t t-if="row.applies">Applies</t><t t-else="">Does not apply</t></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(row.base)"/></td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(row.tax)"/></td>
+                                </tr>
+                                <tr>
+                                    <td t-att-style="cell + total">14</td>
+                                    <td t-att-style="cell + total" colspan="4">Monthly total</td>
+                                    <td t-att-style="num + total"><span t-out="doc._fmt_amount(doc.portal_tax)"/></td>
+                                </tr>
+                                <tr>
+                                    <td t-att-style="cell">15</td>
+                                    <td t-att-style="cell" colspan="4">Late payment fine (estimate): 1% for every 30 days of delay</td>
+                                    <td t-att-style="num"><span t-out="doc._fmt_amount(doc.late_fine)"/></td>
+                                </tr>
+                                <tr>
+                                    <td t-att-style="cell + total">16</td>
+                                    <td t-att-style="cell + total" colspan="4">Total tax and fine due</td>
+                                    <td t-att-style="num + total"><span t-out="doc._fmt_amount(doc.total_due)"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-foreach="doc.portal_ids.filtered('applies')" t-as="row">
+                            <t t-set="schedule" t-value="doc.item_ids.filtered(lambda i: i.portal_type == row.portal_type)"/>
+                            <div style="page-break-inside: avoid;">
+                            <h5 style="margin-top: 18px;">Schedule: <span t-field="row.portal_type"/></h5>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                                <thead>
+                                    <tr>
+                                        <th t-att-style="head">Supplier</th>
+                                        <th t-att-style="head">Country</th>
+                                        <th t-att-style="head">Payment Date</th>
+                                        <th t-att-style="head_num">Amount paid (SAR)</th>
+                                        <th t-att-style="head_num">Tax withheld (SAR)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="schedule" t-as="item">
+                                        <td t-att-style="cell"><span t-field="item.partner_id"/></td>
+                                        <td t-att-style="cell"><span t-field="item.country_id"/></td>
+                                        <td t-att-style="cell"><span t-field="item.date"/></td>
+                                        <td t-att-style="num"><span t-out="doc._fmt_amount(item.base)"/></td>
+                                        <td t-att-style="num"><span t-out="doc._fmt_amount(item.tax)"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                        </t>
+                        <h4 style="margin-top: 22px;">Odoo Lines</h4>
                         <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
                             <thead>
                                 <tr>
@@ -68,31 +137,6 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <t t-if="doc.item_ids">
-                            <h4 style="margin-top: 22px;">Payments</h4>
-                            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
-                                <thead>
-                                    <tr>
-                                        <th t-att-style="head">Payment Date</th>
-                                        <th t-att-style="head">Supplier</th>
-                                        <th t-att-style="head">Country</th>
-                                        <th t-att-style="head">Type of payment</th>
-                                        <th t-att-style="head_num">Amount paid (SAR)</th>
-                                        <th t-att-style="head_num">Tax withheld (SAR)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr t-foreach="doc.item_ids" t-as="item">
-                                        <td t-att-style="cell"><span t-field="item.date"/></td>
-                                        <td t-att-style="cell"><span t-field="item.partner_id"/></td>
-                                        <td t-att-style="cell"><span t-field="item.country_id"/></td>
-                                        <td t-att-style="cell"><span t-field="item.code"/></td>
-                                        <td t-att-style="num"><span t-out="doc._fmt_amount(item.base)"/></td>
-                                        <td t-att-style="num"><span t-out="doc._fmt_amount(item.tax)"/></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </t>
                     </div>
                 </t>
             </t>

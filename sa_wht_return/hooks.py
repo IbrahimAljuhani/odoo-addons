@@ -13,5 +13,5 @@ def uninstall_hook(env):
         r"""DELETE FROM ir_model_data
              WHERE model IN ('ir.model.inherit', 'ir.model.fields.selection')
                AND module != 'sa_wht_return'
-               AND name ~ '(^|_)sa_wht_return(_line|_item)?__'""",
+               AND name ~ '(^|_)sa_wht_return(_line|_item|_portal)?__'""",
     )

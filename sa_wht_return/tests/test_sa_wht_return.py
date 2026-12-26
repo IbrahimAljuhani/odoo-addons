@@ -4,7 +4,9 @@
 
 - Gross withholding (cash-basis tax on the bill): counted in the month of payment, pro rata.
 - Deducted withholding (withholding on the payment): counted on the payment date.
+- The ZATCA form (13 types): the supplier's type picks the row inside an Odoo line.
 - Payments annex, checks, states, Excel, reminders and multi-company isolation.
+- Returns made with 1.0.0 get their form from their payments annex.
 """
 import io
 import zipfile
@@ -27,6 +29,7 @@ class TestSaWhtReturn(AccountTestInvoicingCommon):
         super().setUpClass()
         ref = cls.env["account.chart.template"].ref
         cls.rent_gross = ref("sa_withholding_tax_5_rental")
+        cls.freight_gross = ref("sa_withholding_tax_5_tickets_or_air_freight")
         cls.royalty_deducted = ref("sa_withholding_tax_15_royalties_d")
         cls.royalty_deducted.active = True
         cls.royalty_deducted.withholding_sequence_id = cls.env["ir.sequence"].create({
@@ -64,6 +67,11 @@ class TestSaWhtReturn(AccountTestInvoicingCommon):
                 line.tax_id = tax
                 line.base_amount = base
         return wizard._create_payments()
+
+    def _supplier(self, name, wht_type=False):
+        """A non-resident supplier paid in full (partner_b has a 30% advance payment term: the
+        payment wizard of 18+ proposes only that installment)."""
+        return self.env["res.partner"].create({"name": name, "country_id": self.us.id, "sa_wht_type": wht_type})
 
     def _return(self, month):
         return self.env["sa.wht.return"].create({"date_from": month})
@@ -119,6 +127,74 @@ class TestSaWhtReturn(AccountTestInvoicingCommon):
         self.assertAlmostEqual(item.tax, 526.32)
         self.assertEqual(str(item.date), "2026-08-20")
 
+    # ------------------------------------------------------------------ the ZATCA form
+    def _row(self, wht_return, portal_type):
+        return wht_return.portal_ids.filtered(lambda row: row.portal_type == portal_type)
+
+    def test_portal_form_rows(self):
+        """Line 2 holds air and maritime freight: the supplier's type picks the row; without it the
+        payment goes to the line's first row (air) and a check names the supplier."""
+        sea_line = self._supplier("Sea Freight Line", "sea")
+        self._pay(self._bill(10000.0, "2026-03-02", self.freight_gross, sea_line), "2026-03-05")
+        self._pay(self._bill(20000.0, "2026-03-02", self.freight_gross, self.partner_a), "2026-03-06")
+        self._pay(self._bill(10000.0, "2026-03-03", self.rent_gross), "2026-03-07")
+        march = self._return("2026-03-01")
+        self.assertEqual(len(march.portal_ids), 13)
+        self.assertEqual(march.portal_ids.mapped("sequence"), list(range(1, 14)))
+        self.assertAlmostEqual(self._row(march, "sea").tax, 526.32)
+        self.assertAlmostEqual(self._row(march, "air").tax, 1052.63)
+        self.assertAlmostEqual(self._row(march, "rent").tax, 526.32)
+        self.assertTrue(self._row(march, "sea").applies)
+        self.assertFalse(self._row(march, "royalty").applies)
+        self.assertAlmostEqual(march.portal_tax, march.total_tax, places=2)
+        self.assertEqual(set(march.item_ids.mapped("portal_type")), {"sea", "air", "rent"})
+        text = "\n".join(march._get_checks())
+        self.assertIn(self.partner_a.name, text.split("Suppliers without a withholding tax type")[1])
+        schedule = self._row(march, "sea").action_open_items()
+        self.assertEqual(self.env["sa.wht.return.item"].search(schedule["domain"]).partner_id, sea_line)
+
+    def test_portal_form_deducted(self):
+        bill = self._bill(20000.0, "2026-07-03")
+        self._pay_with_withholding(bill, "2026-07-15", self.royalty_deducted, 20000.0)
+        july = self._return("2026-07-01")
+        self.assertAlmostEqual(self._row(july, "royalty").tax, 3000.0)
+        self.assertAlmostEqual(july.portal_tax, 3000.0)
+
+    def test_late_fine_rows(self):
+        self._pay(self._bill(10000.0, "2026-10-01", self.rent_gross), "2026-10-02")
+        with freeze_time("2026-11-05"):
+            october = self._return("2026-10-01")  # due 2026-11-10
+            self.assertEqual(october.late_fine, 0.0)
+            self.assertAlmostEqual(october.total_due, 526.32)
+        with freeze_time("2026-12-15"):  # 35 days late: two periods of 30 days
+            october.invalidate_recordset(["late_fine", "total_due"])
+            self.assertAlmostEqual(october.late_fine, 10.53)
+            self.assertAlmostEqual(october.total_due, 536.85)
+            october.action_review()
+            october.action_file()
+        with freeze_time("2027-03-01"):  # filed: the estimate stays at the filing date
+            october.invalidate_recordset(["late_fine", "total_due"])
+            self.assertAlmostEqual(october.late_fine, 10.53)
+
+    def test_upgrade_from_1_0_0(self):
+        """A return of 1.0.0 has no form and its payments no type: the migration rebuilds them from
+        the payments annex, the supplier's type first, without reading the books again."""
+        self._pay(self._bill(10000.0, "2026-04-02", self.freight_gross, self._supplier("Sea Freight Line", "sea")),
+                  "2026-04-05")
+        self._pay(self._bill(10000.0, "2026-04-02", self.freight_gross, self.partner_a), "2026-04-05")
+        april = self._return("2026-04-01")
+        april.action_review()
+        april.action_file()
+        april.item_ids.portal_type = False
+        april.portal_ids = [Command.clear()]
+        for item in april.item_ids:
+            item.portal_type = item._guess_portal_type()
+        april._portal_from_items()
+        self.assertEqual(april.state, "filed")
+        self.assertAlmostEqual(self._row(april, "sea").tax, 526.32)
+        self.assertAlmostEqual(self._row(april, "air").tax, 526.32)
+        self.assertAlmostEqual(april.portal_tax, april.total_tax, places=2)
+
     # ------------------------------------------------------------------ period, name, due date
     def test_month_name_due_date_and_overlap(self):
         march = self._return("2026-03-17")
@@ -133,7 +209,7 @@ class TestSaWhtReturn(AccountTestInvoicingCommon):
     def test_checks(self):
         resident = self.env["res.partner"].create({"name": "Riyadh Landlord", "country_id": self.env.ref("base.sa").id})
         nowhere = self.env["res.partner"].create({"name": "No Country Co"})
-        typed = self.env["res.partner"].create({"name": "Typed Supplier", "country_id": self.us.id, "sa_wht_type": "6"})
+        typed = self.env["res.partner"].create({"name": "Typed Supplier", "country_id": self.us.id, "sa_wht_type": "royalty"})
         self._pay(self._bill(1000.0, "2026-09-01", self.rent_gross, resident), "2026-09-05")
         self._pay(self._bill(1000.0, "2026-09-01", self.rent_gross, nowhere), "2026-09-05")
         self._bill(1000.0, "2026-09-02", self.rent_gross)  # not paid
@@ -188,7 +264,7 @@ class TestSaWhtReturn(AccountTestInvoicingCommon):
         content = jan._xlsx_content()
         with zipfile.ZipFile(io.BytesIO(content)) as book:
             names = book.namelist()
-        self.assertEqual(len([n for n in names if n.startswith("xl/worksheets/sheet")]), 4)
+        self.assertEqual(len([n for n in names if n.startswith("xl/worksheets/sheet")]), 6)
 
     # ------------------------------------------------------------------ reminders
     def test_cron_creates_next_month_and_reminds(self):

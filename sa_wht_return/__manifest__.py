@@ -2,8 +2,8 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     "name": "Saudi Withholding Tax Return",
-    "summary": "ZATCA monthly withholding tax return for Saudi companies: lines, payments annex, checks, PDF and Excel",
-    "version": "19.0.1.0.0",
+    "summary": "ZATCA monthly withholding tax return for Saudi companies: the portal form with its 13 payment types, schedules, checks, PDF and Excel",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Localizations",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",

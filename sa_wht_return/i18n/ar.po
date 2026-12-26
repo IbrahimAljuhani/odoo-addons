@@ -15,56 +15,53 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__1
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__late_fine
+msgid "1% of the tax for every 30 days after the due date, up to the filing date (or today while the return is not filed). An estimate: ZATCA assesses the fine."
+msgstr "1% من الضريبة عن كل 30 يوما بعد تاريخ الاستحقاق، حتى تاريخ التقديم (أو اليوم ما دام الإقرار لم يقدّم). هذا تقدير: الهيئة هي التي تحدد الغرامة."
+
+#. module: sa_wht_return
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__1
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__1
 msgid "1. Rent"
 msgstr "1. الإيجار"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__2
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__2
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__2
 msgid "2. Air tickets, air freight and maritime freight"
 msgstr "2. تذاكر الطيران والشحن الجوي والبحري"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__3
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__3
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__3
 msgid "3. Technical and consulting services and international telecommunication services"
 msgstr "3. الخدمات الفنية والاستشارية وخدمات الاتصالات الدولية"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__4
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__4
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__4
 msgid "4. Dividends"
 msgstr "4. أرباح الأسهم الموزعة"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__5
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__5
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__5
 msgid "5. Interest on loan, insurance and reinsurance premium"
 msgstr "5. عوائد القروض وأقساط التأمين وإعادة التأمين"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__6
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__6
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__6
 msgid "6. Royalty"
 msgstr "6. الإتاوات"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__7
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__7
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__7
 msgid "7. Any other payments"
 msgstr "7. أي دفعات أخرى"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__8
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__8
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__8
 msgid "8. Management fees"
@@ -131,6 +128,13 @@ msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__air
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__air
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__air
+msgid "Air tickets or air freight"
+msgstr "تذاكر طيران أو شحن جوي"
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
 msgid "Amount"
@@ -148,6 +152,26 @@ msgstr "المبلغ المدفوع"
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "Amount paid (SAR)"
 msgstr "المبلغ المدفوع (ريال)"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__other
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__other
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__other
+msgid "Any other payments"
+msgstr "أي دفعات أخرى"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__applies
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Applies"
+msgstr "ينطبق"
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return_portal__applies
+msgid "Applies when the month has payments of this type."
+msgstr "ينطبق إذا كان في الشهر دفعات من هذا النوع."
 
 #. module: sa_wht_return
 #. odoo-python
@@ -186,8 +210,8 @@ msgstr "الفحوصات"
 
 #. module: sa_wht_return
 #: model_terms:ir.actions.act_window,help:sa_wht_return.sa_wht_return_action
-msgid "Choose the month: the lines of the ZATCA return are read from the payments of that month."
-msgstr "اختر الشهر: تقرأ بنود إقرار الهيئة من دفعات ذلك الشهر."
+msgid "Choose the month: the ZATCA form, its schedules and Odoo's lines are read from the payments of that month."
+msgstr "اختر الشهر: نموذج الهيئة وجداوله وبنود Odoo تقرأ من دفعات ذلك الشهر."
 
 #. module: sa_wht_return
 #. odoo-python
@@ -211,6 +235,7 @@ msgstr "أنشئ أول إقرار لضريبة الاستقطاع"
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__currency_id
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__currency_id
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__currency_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -245,6 +270,20 @@ msgstr "مخصومة: الضريبة"
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__dividends
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__dividends
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__dividends
+msgid "Dividends"
+msgstr "أرباح موزعة"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Does not apply"
+msgstr "لا ينطبق"
 
 #. module: sa_wht_return
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return__state__draft
@@ -361,12 +400,26 @@ msgstr "المعرف"
 #. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
+msgstr "إذا كان محددا، فهناك رسائل جديدة عليك رؤيتها."
 
 #. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+msgstr "إذا كان محددا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__insurance
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__insurance
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__insurance
+msgid "Insurance or reinsurance premium"
+msgstr "قسط تأمين أو إعادة تأمين"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__telecom
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__telecom
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__telecom
+msgid "International telephone services"
+msgstr "خدمات اتصالات هاتفية دولية"
 
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_is_follower
@@ -387,6 +440,7 @@ msgid "Journal Entry"
 msgstr "قيد اليومية"
 
 #. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_item_view_list
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "Journal entry"
 msgstr "قيد اليومية"
@@ -412,6 +466,18 @@ msgstr "يونيو"
 
 #. module: sa_wht_return
 #. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__late_fine
+msgid "Late payment fine (estimate)"
+msgstr "غرامة التأخير (تقدير)"
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Late payment fine (estimate): 1% for every 30 days of delay"
+msgstr "غرامة التأخير (تقدير): 1% عن كل 30 يوما من التأخير"
+
+#. module: sa_wht_return
+#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Line %s"
 msgstr "البند %s"
@@ -420,6 +486,20 @@ msgstr "البند %s"
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__line_ids
 msgid "Lines"
 msgstr "البنود"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__loan
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__loan
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__loan
+msgid "Loan returns"
+msgstr "عوائد قروض"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__management
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__management
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__management
+msgid "Management fees"
+msgstr "أتعاب إدارة"
 
 #. module: sa_wht_return
 #. odoo-python
@@ -457,6 +537,14 @@ msgstr "الرسائل"
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__date_from
 msgid "Month"
 msgstr "الشهر"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__portal_tax
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Monthly total"
+msgstr "الإجمالي الشهري"
 
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__my_activity_date_deadline
@@ -534,6 +622,19 @@ msgid "October"
 msgstr "أكتوبر"
 
 #. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__code
+msgid "Odoo line"
+msgstr "بند Odoo"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Odoo Lines"
+msgstr "بنود Odoo"
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Only a draft withholding tax return can be updated from the books."
@@ -561,7 +662,6 @@ msgstr "تاريخ الدفع"
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__item_ids
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "Payments"
 msgstr "الدفعات"
@@ -580,6 +680,7 @@ msgstr "الفترة:"
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__rate
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__rate
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__rate
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "Rate (%)"
 msgstr "النسبة (%)"
@@ -588,6 +689,13 @@ msgstr "النسبة (%)"
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__user_id
 msgid "Receives the reminder to file the return before its due date."
 msgstr "يتلقى التذكير بتقديم الإقرار قبل تاريخ استحقاقه."
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__rent
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__rent
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__rent
+msgid "Rent"
+msgstr "إيجار"
 
 #. module: sa_wht_return
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
@@ -606,16 +714,9 @@ msgstr "المستخدم المسؤول"
 
 #. module: sa_wht_return
 #. odoo-python
-#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
-msgid "Return"
-msgstr "الإقرار"
-
-#. module: sa_wht_return
-#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Review the withholding tax return before marking it as filed."
-msgstr "راجع الإقرار قبل تعليمه مقدّماً."
+msgstr "راجع الإقرار قبل تعليمه مقدّما."
 
 #. module: sa_wht_return
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return__state__reviewed
@@ -623,9 +724,31 @@ msgid "Reviewed"
 msgstr "تمت المراجعة"
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__royalty
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__royalty
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__royalty
+msgid "Royalty"
+msgstr "أتاوة أو ريع"
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__sadad_number
+msgid "SADAD Bill Number"
+msgstr "رقم فاتورة سداد"
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "SADAD Bill Number:"
+msgstr "رقم فاتورة سداد:"
+
+#. module: sa_wht_return
 #: model:ir.model,name:sa_wht_return.model_sa_wht_return
 msgid "Saudi Withholding Tax Return"
 msgstr "إقرار ضريبة الاستقطاع (السعودية)"
+
+#. module: sa_wht_return
+#: model:ir.model,name:sa_wht_return.model_sa_wht_return_portal
+msgid "Saudi Withholding Tax Return Form Row"
+msgstr "صف نموذج إقرار ضريبة الاستقطاع السعودي"
 
 #. module: sa_wht_return
 #: model:ir.model,name:sa_wht_return.model_sa_wht_return_line
@@ -638,6 +761,33 @@ msgid "Saudi Withholding Tax Return Payment"
 msgstr "دفعة إقرار ضريبة الاستقطاع (السعودية)"
 
 #. module: sa_wht_return
+#: model:ir.actions.server,name:sa_wht_return.ir_cron_sa_wht_return_reminders_ir_actions_server
+msgid "Saudi Withholding Tax Return: next return and reminders"
+msgstr "إقرار ضريبة الاستقطاع (السعودية): الإقرار التالي والتذكيرات"
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Schedule"
+msgstr "الجدول"
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Schedule:"
+msgstr "الجدول:"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_portal.py:0
+msgid "Schedule: %s"
+msgstr "الجدول: %s"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Schedules"
+msgstr "الجداول"
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "September"
@@ -645,8 +795,23 @@ msgstr "سبتمبر"
 
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__sequence
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__sequence
 msgid "Sequence"
 msgstr "تسلسل"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__related
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__related
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__related
+msgid "Services paid to a related company"
+msgstr "خدمات مدفوعة لشركة مرتبطة"
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__head_office
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__head_office
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__head_office
+msgid "Services paid to the head office"
+msgstr "خدمات مدفوعة للمركز الرئيسي"
 
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__state
@@ -672,7 +837,14 @@ msgstr "موردون بلا دولة: %s. حدد الدولة ليظهر أنه�
 
 #. module: sa_wht_return
 #. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Suppliers without a withholding tax type that fits their line: %s. Their payments are in the line's first row of the ZATCA form: set the type on the supplier and update the return."
+msgstr "موردون دون نوع ضريبة استقطاع يناسب بندهم: %s. دفعاتهم في أول صف لبندهم في نموذج الهيئة: حدد النوع في المورد ثم حدّث الإقرار."
+
+#. module: sa_wht_return
+#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_item_view_list
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "Tax"
 msgstr "الضريبة"
@@ -700,15 +872,27 @@ msgid "Tax withheld (SAR)"
 msgstr "الضريبة المستقطعة (ريال)"
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__technical
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__technical
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__technical
+msgid "Technical or consulting services"
+msgstr "خدمات فنية أو استشارية"
+
+#. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__date_due
 msgid "The 10th of the month following the month of the return: filing and payment."
 msgstr "اليوم العاشر من الشهر التالي لشهر الإقرار: للتقديم والسداد."
 
 #. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "The 8 lines of Odoo's withholding tax report, to reconcile with the books."
+msgstr "بنود تقرير ضريبة الاستقطاع الثمانية في Odoo، للمطابقة مع الدفاتر."
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "The due date has passed. ZATCA charges 1%% of the unpaid tax for every 30 days of delay: about %s so far."
-msgstr "مضى تاريخ الاستحقاق. تفرض الهيئة غرامة 1%% من الضريبة غير المسددة عن كل 30 يوماً من التأخير: نحو %s حتى الآن."
+msgstr "مضى تاريخ الاستحقاق. تفرض الهيئة غرامة 1%% من الضريبة غير المسددة عن كل 30 يوما من التأخير: نحو %s حتى الآن."
 
 #. module: sa_wht_return
 #. odoo-python
@@ -717,32 +901,79 @@ msgid "The due date has passed: file the return with ZATCA."
 msgstr "مضى تاريخ الاستحقاق: قدم الإقرار للهيئة."
 
 #. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "The form of the ZATCA e-service, row by row: enter what applies and attach the schedule of each type (the magnifier)."
+msgstr "نموذج الخدمة الإلكترونية للهيئة صفا صفا: أدخل ما ينطبق وأرفق جدول كل نوع (العدسة)."
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return_item__portal_type
+msgid "The row of the ZATCA form this payment is in."
+msgstr "صف نموذج الهيئة الذي فيه هذه الدفعة."
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__sadad_number
+msgid "The SADAD bill ZATCA issues once the return is filed, to pay the tax."
+msgstr "فاتورة سداد التي تصدرها الهيئة بعد تقديم الإقرار، لدفع الضريبة."
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "This company already has a withholding tax return for this month."
 msgstr "لهذه الشركة إقرار استقطاع لهذا الشهر."
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__sea
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__sea
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__sea
+msgid "Tickets or maritime freight"
+msgstr "تذاكر أو شحن بحري"
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_item_view_list
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_list
 msgid "Total"
 msgstr "الإجمالي"
 
 #. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__portal_tax
+msgid "Total of the tax of the 13 types of payment, as on the ZATCA form."
+msgstr "مجموع ضريبة أنواع الدفعات الـ13، كما في نموذج الهيئة."
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__base
+msgid "Total payment"
+msgstr "إجمالي الدفع"
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Total payment (SAR)"
+msgstr "إجمالي الدفع (ريال)"
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
-#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__code
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__total_due
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Total tax and fine due"
+msgstr "إجمالي الضريبة والغرامة المستحقة"
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__portal_type
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__code
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__portal_type
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "Type of payment"
 msgstr "نوع الدفعة"
 
 #. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_res_partner__sa_wht_type
-msgid "Type of payment to this non-resident supplier on the Saudi withholding tax return. The return warns about payments to the supplier without withholding."
-msgstr "نوع الدفعة لهذا المورد غير المقيم في إقرار ضريبة الاستقطاع. ينبه الإقرار إلى الدفعات له بلا استقطاع."
+msgid "Type of payment to this non-resident supplier on the ZATCA withholding tax form. Odoo has one withholding tax for several types (air or maritime freight...): this type puts the payment in its row of the form. The return also warns about payments to the supplier without withholding."
+msgstr "نوع الدفعة لهذا المورد غير المقيم في نموذج ضريبة الاستقطاع لدى الهيئة. في Odoo ضريبة استقطاع واحدة لعدة أنواع (الشحن الجوي أو البحري...): هذا النوع يضع الدفعة في صفها من النموذج. وينبهك الإقرار أيضا إلى الدفعات لهذا المورد دون استقطاع."
 
 #. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__activity_exception_decoration
@@ -771,6 +1002,16 @@ msgid "Withholding"
 msgstr "الاستقطاع"
 
 #. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__tax
+msgid "Withholding amount"
+msgstr "قيمة الاستقطاع"
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Withholding amount (SAR)"
+msgstr "قيمة الاستقطاع (ريال)"
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Withholding at a rate other than the line's rate on %s."
@@ -786,6 +1027,7 @@ msgstr "استقطاع على موردين في السعودية: %s. ضريبة
 #: model:ir.actions.report,name:sa_wht_return.action_report_sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__return_id
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__return_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__return_id
 msgid "Withholding Tax Return"
 msgstr "إقرار ضريبة الاستقطاع"
 
@@ -807,6 +1049,15 @@ msgid "Withholding without a supplier on %s. ZATCA asks for the supplier of ever
 msgstr "استقطاع بلا مورد في %s. تطلب الهيئة المورد لكل دفعة."
 
 #. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__portal_ids
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "ZATCA Form"
+msgstr "نموذج الهيئة"
+
+#. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__zatca_reference
 msgid "ZATCA Reference"
 msgstr "مرجع الهيئة"
@@ -815,8 +1066,3 @@ msgstr "مرجع الهيئة"
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "ZATCA Reference:"
 msgstr "مرجع الهيئة:"
-
-#. module: sa_wht_return
-#: model:ir.actions.server,name:sa_wht_return.ir_cron_sa_wht_return_reminders_ir_actions_server
-msgid "Saudi Withholding Tax Return: next return and reminders"
-msgstr "إقرار ضريبة الاستقطاع (السعودية): الإقرار التالي والتذكيرات"

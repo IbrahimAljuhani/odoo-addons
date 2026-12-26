@@ -1,5 +1,23 @@
 # Changelog — sa_wht_return (Odoo 19)
 
+## 19.0.1.1.0 — 2026-12-26
+
+### Added
+- **The ZATCA form:** a new first tab with the 13 types of payment of the ZATCA e-service, in its order, with *Applies*, the total payment and the withholding amount, then the monthly total, the late payment fine (an estimate) and the total due.
+- **Schedules:** the magnifier on a row of the form lists its payments, the schedule the portal asks you to attach. The PDF and the Excel file have them too.
+- **SADAD bill number** on a filed return, next to the ZATCA reference.
+- A check names the suppliers whose payments went to the default row of their Odoo line.
+- README: a new *Uninstall* section says what an uninstall deletes and to export filed returns first.
+
+### Changed
+- The supplier's *Withholding tax type* now lists the 13 types of the form (it listed Odoo's 8 lines). On upgrade each old value becomes the first type of its line (line 2 becomes air freight, line 3 technical or consulting services, line 5 loan returns, line 7 any other payments): check the suppliers of those lines.
+- Odoo's 8 lines move to their own tab, *Odoo Lines*. The PDF starts with the ZATCA form; the Excel file starts with the *ZATCA Form* and *Schedules* sheets.
+- The late fine is now shown on the return, not only in the checks.
+- Arabic texts without tanween.
+
+### Existing returns
+- Returns made with 1.0.0, filed ones included, get their ZATCA form from their payments annex on upgrade. Their figures are not read again from the books.
+
 ## 19.0.1.0.0 — 2026-12-24
 
 ### Added
