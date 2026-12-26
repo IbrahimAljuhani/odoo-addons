@@ -24,6 +24,51 @@ LINE_SELECTION = [
 RATES = {"1": 5.0, "2": 5.0, "3": 5.0, "4": 5.0, "5": 5.0, "6": 15.0, "7": 15.0, "8": 20.0}
 LINES = [code for code, _label in LINE_SELECTION]
 
+# The form of the ZATCA e-service, in its order: 13 types of payment. Odoo's lines group some of
+# them (line 2 = air + maritime freight, 3 = technical or consulting + international telephone,
+# 5 = loan returns + insurance, 7 = head office + related company + other payments).
+PORTAL_SELECTION = [
+    ("rent", "Rent"),
+    ("royalty", "Royalty"),
+    ("management", "Management fees"),
+    ("air", "Air tickets or air freight"),
+    ("sea", "Tickets or maritime freight"),
+    ("telecom", "International telephone services"),
+    ("head_office", "Services paid to the head office"),
+    ("related", "Services paid to a related company"),
+    ("dividends", "Dividends"),
+    ("technical", "Technical or consulting services"),
+    ("loan", "Loan returns"),
+    ("insurance", "Insurance or reinsurance premium"),
+    ("other", "Any other payments"),
+]
+PORTAL_TYPES = [code for code, _label in PORTAL_SELECTION]
+# portal type: Odoo line
+PORTAL_LINE = {
+    "rent": "1", "royalty": "6", "management": "8", "air": "2", "sea": "2", "telecom": "3",
+    "head_office": "7", "related": "7", "dividends": "4", "technical": "3", "loan": "5",
+    "insurance": "5", "other": "7",
+}
+# Odoo line: the portal type used when nothing says which of its types a payment is. Also how the
+# supplier types of 1.0.0 (the 8 line codes) are read since 1.1.0.
+LINE_DEFAULT_PORTAL = {
+    "1": "rent", "2": "air", "3": "technical", "4": "dividends", "5": "loan", "6": "royalty",
+    "7": "other", "8": "management",
+}
+
+
+def portal_rate(portal_type):
+    return RATES[PORTAL_LINE[portal_type]]
+
+
+def portal_type_for(supplier_type, code):
+    """The row of the ZATCA form for a payment on Odoo line `code`: the supplier's type when it
+    belongs to that line, else the line's default."""
+    if supplier_type and PORTAL_LINE.get(supplier_type) == code:
+        return supplier_type
+    return LINE_DEFAULT_PORTAL.get(code)
+
+
 # The two ways of withholding.
 KINDS = {"gross": "G", "deducted": "D"}
 KIND_SELECTION = [("gross", "Gross (borne by the company)"), ("deducted", "Deducted from the supplier")]

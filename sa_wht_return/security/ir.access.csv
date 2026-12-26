@@ -8,3 +8,6 @@ access_sa_wht_return_item_readonly,sa.wht.return.item readonly,sa.wht.return.ite
 sa_wht_return_rule_company,Saudi Withholding Tax Return: multi-company,sa.wht.return,,crud,"[('company_id', 'in', company_ids)]"
 sa_wht_return_line_rule_company,Saudi Withholding Tax Return lines: multi-company,sa.wht.return.line,,crud,"[('return_id.company_id', 'in', company_ids)]"
 sa_wht_return_item_rule_company,Saudi Withholding Tax Return payments: multi-company,sa.wht.return.item,,crud,"[('return_id.company_id', 'in', company_ids)]"
+access_sa_wht_return_portal_manager,sa.wht.return.portal manager,sa.wht.return.portal,account.group_account_manager,crud,
+access_sa_wht_return_portal_readonly,sa.wht.return.portal readonly,sa.wht.return.portal,account.group_account_readonly,r,
+sa_wht_return_portal_rule_company,Saudi Withholding Tax Return form: multi-company,sa.wht.return.portal,,crud,"[('return_id.company_id', 'in', company_ids)]"

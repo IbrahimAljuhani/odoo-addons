@@ -1,6 +1,5 @@
 # Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
-import math
 from collections import defaultdict
 from datetime import date
 
@@ -14,12 +13,14 @@ from odoo.tools.misc import formatLang
 
 from .wht_lines import (
     KIND_SELECTION,
-    LATE_FINE_RATE,
     LINE_SELECTION,
     LINES,
+    PORTAL_LINE,
+    PORTAL_SELECTION,
     RATES,
     REMINDER_DAYS,
     parse_tag,
+    portal_type_for,
     tag_name,
 )
 
@@ -171,6 +172,13 @@ class SaWhtReturn(models.Model):
         return parts
 
     @staticmethod
+    def _portal_type(line, code):
+        """The row of the ZATCA form for a journal item on Odoo line `code`. 20.0 has one tax per
+        line: the supplier's withholding tax type says which of the line's types it is (line 2: air
+        or maritime freight...), else the line's default (see wht_lines.LINE_DEFAULT_PORTAL)."""
+        return portal_type_for(line.partner_id.sa_wht_type, code)
+
+    @staticmethod
     def _source_documents(move):
         """The bills behind a journal entry of the return: the bill of a cash-basis entry, or the
         bills a payment paid."""
@@ -185,12 +193,15 @@ class SaWhtReturn(models.Model):
             if rec.state != "draft":
                 raise UserError(_("Only a draft withholding tax return can be updated from the books."))
             amounts = defaultdict(float)
+            portal = defaultdict(float)
             annex = defaultdict(lambda: {"base": 0.0, "tax": 0.0})
             for line in rec._wht_items():
                 for code, part, kind, value in rec._item_parts(line):
                     key = "base" if part == "B" else "tax"
+                    ptype = rec._portal_type(line, code)
                     amounts[(code, kind, key)] += value
-                    annex[(line.move_id.id, line.partner_id.id, code, kind)][key] += value
+                    portal[(ptype, key)] += value
+                    annex[(line.move_id.id, line.partner_id.id, code, kind, ptype)][key] += value
             round_ = rec.currency_id.round
             commands = [fields.Command.clear()]
             for seq, code in enumerate(LINES):
@@ -204,17 +215,18 @@ class SaWhtReturn(models.Model):
             Move = self.env["account.move"]
             Partner = self.env["res.partner"]
             items = [fields.Command.clear()]
-            for (move_id, partner_id, code, kind), vals in annex.items():
+            for (move_id, partner_id, code, kind, ptype), vals in annex.items():
                 move = Move.browse(move_id)
                 partner = Partner.browse(partner_id)
                 items.append(fields.Command.create({
                     "move_id": move_id, "date": move.date, "partner_id": partner_id or False,
                     "country_id": partner.country_id.id or False,
                     "documents": ", ".join(rec._source_documents(move).mapped("name")),
-                    "code": code, "kind": kind,
+                    "code": code, "kind": kind, "portal_type": ptype,
                     "base": round_(vals["base"]), "tax": round_(vals["tax"]),
                 }))
-            rec.write({"line_ids": commands, "item_ids": items, "computed_at": fields.Datetime.now()})
+            rec.write({"line_ids": commands, "item_ids": items, "portal_ids": rec._portal_commands(portal),
+                       "computed_at": fields.Datetime.now()})
 
     def _previous_return(self):
         self.ensure_one()
@@ -285,13 +297,21 @@ class SaWhtReturn(models.Model):
         if missing:
             checks.append(_("Payments to suppliers marked for withholding, with no withholding this month: %s.",
                             self._names(missing)))
+        # Odoo lines 2, 3, 5 and 7 hold several types of the ZATCA form: without the supplier's type
+        # the payment goes to the line's default row (air freight, technical services, loan returns,
+        # other payments), which may be the wrong one.
+        guessed = items.filtered(lambda i: i.code in ("2", "3", "5", "7") and i.partner_id
+                                 and PORTAL_LINE.get(i.partner_id.sa_wht_type) != i.code).partner_id
+        if guessed:
+            checks.append(_("Suppliers without a withholding tax type that fits their line: %s. Their payments "
+                            "are in the line's first row of the ZATCA form: set the type on the supplier and "
+                            "update the return.", self._names(guessed)))
         previous = self._previous_return()
         if previous and previous.date_to + relativedelta(days=1) != self.date_from:
             checks.append(_("No return between %(previous)s and this one.", previous=previous.name))
         today = fields.Date.context_today(self)
         if self.state != "filed" and self.date_due and today > self.date_due:
-            periods = math.ceil((today - self.date_due).days / 30)
-            fine = self.currency_id.round(self.total_tax * LATE_FINE_RATE * periods)
+            fine = self._late_fine_on(today)
             if self.currency_id.is_zero(fine):
                 checks.append(_("The due date has passed: file the return with ZATCA."))
             else:
@@ -440,7 +460,9 @@ class SaWhtReturnItem(models.Model):
     documents = fields.Char(string="Bills", readonly=True)
     partner_id = fields.Many2one("res.partner", string="Supplier", readonly=True)
     country_id = fields.Many2one("res.country", string="Country", readonly=True)
-    code = fields.Selection(LINE_SELECTION, string="Type of payment", readonly=True)
+    code = fields.Selection(LINE_SELECTION, string="Odoo line", readonly=True)
+    portal_type = fields.Selection(PORTAL_SELECTION, string="Type of payment", readonly=True,
+                                   help="The row of the ZATCA form this payment is in.")
     kind = fields.Selection(KIND_SELECTION, string="Withholding", readonly=True)
     rate = fields.Float(string="Rate (%)", compute="_compute_rate", digits=(3, 0))
     base = fields.Monetary(string="Amount paid", readonly=True)
@@ -450,6 +472,11 @@ class SaWhtReturnItem(models.Model):
     def _compute_rate(self):
         for item in self:
             item.rate = RATES[item.code] if item.code else 0.0
+
+    def _guess_portal_type(self):
+        """The row of a payment recorded before 1.1.0, from the supplier's type."""
+        self.ensure_one()
+        return portal_type_for(self.partner_id.sa_wht_type, self.code)
 
     def action_open_move(self):
         self.ensure_one()

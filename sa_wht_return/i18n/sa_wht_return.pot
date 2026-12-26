@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,56 +14,53 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__1
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__late_fine
+msgid "1% of the tax for every 30 days after the due date, up to the filing date (or today while the return is not filed). An estimate: ZATCA assesses the fine."
+msgstr ""
+
+#. module: sa_wht_return
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__1
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__1
 msgid "1. Rent"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__2
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__2
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__2
 msgid "2. Air tickets, air freight and maritime freight"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__3
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__3
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__3
 msgid "3. Technical and consulting services and international telecommunication services"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__4
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__4
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__4
 msgid "4. Dividends"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__5
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__5
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__5
 msgid "5. Interest on loan, insurance and reinsurance premium"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__6
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__6
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__6
 msgid "6. Royalty"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__7
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__7
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__7
 msgid "7. Any other payments"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__8
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__code__8
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_line__code__8
 msgid "8. Management fees"
@@ -120,6 +117,11 @@ msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_state
 msgid "Activity State"
 msgstr ""
@@ -127,6 +129,13 @@ msgstr ""
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__air
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__air
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__air
+msgid "Air tickets or air freight"
 msgstr ""
 
 #. module: sa_wht_return
@@ -146,6 +155,26 @@ msgstr ""
 #. module: sa_wht_return
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "Amount paid (SAR)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__other
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__other
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__other
+msgid "Any other payments"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__applies
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Applies"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return_portal__applies
+msgid "Applies when the month has payments of this type."
 msgstr ""
 
 #. module: sa_wht_return
@@ -185,7 +214,7 @@ msgstr ""
 
 #. module: sa_wht_return
 #: model_terms:ir.actions.act_window,help:sa_wht_return.sa_wht_return_action
-msgid "Choose the month: the lines of the ZATCA return are read from the payments of that month."
+msgid "Choose the month: the ZATCA form, its schedules and Odoo's lines are read from the payments of that month."
 msgstr ""
 
 #. module: sa_wht_return
@@ -210,6 +239,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__currency_id
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__currency_id
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__currency_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__currency_id
 msgid "Currency"
 msgstr ""
 
@@ -243,6 +273,20 @@ msgstr ""
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__dividends
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__dividends
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__dividends
+msgid "Dividends"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Does not apply"
 msgstr ""
 
 #. module: sa_wht_return
@@ -318,11 +362,6 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: sa_wht_return
-#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
-
-#. module: sa_wht_return
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__kind__gross
 msgid "Gross (borne by the company)"
 msgstr ""
@@ -368,6 +407,20 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__insurance
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__insurance
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__insurance
+msgid "Insurance or reinsurance premium"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__telecom
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__telecom
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__telecom
+msgid "International telephone services"
+msgstr ""
+
+#. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -386,6 +439,7 @@ msgid "Journal Entry"
 msgstr ""
 
 #. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_item_view_list
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "Journal entry"
 msgstr ""
@@ -411,6 +465,18 @@ msgstr ""
 
 #. module: sa_wht_return
 #. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__late_fine
+msgid "Late payment fine (estimate)"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Late payment fine (estimate): 1% for every 30 days of delay"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Line %s"
 msgstr ""
@@ -418,6 +484,20 @@ msgstr ""
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__line_ids
 msgid "Lines"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__loan
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__loan
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__loan
+msgid "Loan returns"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__management
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__management
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__management
+msgid "Management fees"
 msgstr ""
 
 #. module: sa_wht_return
@@ -455,6 +535,14 @@ msgstr ""
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__date_from
 msgid "Month"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__portal_tax
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Monthly total"
 msgstr ""
 
 #. module: sa_wht_return
@@ -533,6 +621,19 @@ msgid "October"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__code
+msgid "Odoo line"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Odoo Lines"
+msgstr ""
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Only a draft withholding tax return can be updated from the books."
@@ -560,7 +661,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__item_ids
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "Payments"
 msgstr ""
@@ -579,6 +679,7 @@ msgstr ""
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__rate
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__rate
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__rate
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "Rate (%)"
 msgstr ""
@@ -586,6 +687,13 @@ msgstr ""
 #. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__user_id
 msgid "Receives the reminder to file the return before its due date."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__rent
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__rent
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__rent
+msgid "Rent"
 msgstr ""
 
 #. module: sa_wht_return
@@ -605,13 +713,6 @@ msgstr ""
 
 #. module: sa_wht_return
 #. odoo-python
-#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
-msgid "Return"
-msgstr ""
-
-#. module: sa_wht_return
-#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Review the withholding tax return before marking it as filed."
 msgstr ""
@@ -622,8 +723,30 @@ msgid "Reviewed"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__royalty
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__royalty
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__royalty
+msgid "Royalty"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__sadad_number
+msgid "SADAD Bill Number"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "SADAD Bill Number:"
+msgstr ""
+
+#. module: sa_wht_return
 #: model:ir.model,name:sa_wht_return.model_sa_wht_return
 msgid "Saudi Withholding Tax Return"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model,name:sa_wht_return.model_sa_wht_return_portal
+msgid "Saudi Withholding Tax Return Form Row"
 msgstr ""
 
 #. module: sa_wht_return
@@ -637,6 +760,33 @@ msgid "Saudi Withholding Tax Return Payment"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.actions.server,name:sa_wht_return.ir_cron_sa_wht_return_reminders_ir_actions_server
+msgid "Saudi Withholding Tax Return: next return and reminders"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Schedule"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Schedule:"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_portal.py:0
+msgid "Schedule: %s"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "Schedules"
+msgstr ""
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "September"
@@ -644,7 +794,22 @@ msgstr ""
 
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__sequence
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__related
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__related
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__related
+msgid "Services paid to a related company"
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__head_office
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__head_office
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__head_office
+msgid "Services paid to the head office"
 msgstr ""
 
 #. module: sa_wht_return
@@ -671,7 +836,14 @@ msgstr ""
 
 #. module: sa_wht_return
 #. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "Suppliers without a withholding tax type that fits their line: %s. Their payments are in the line's first row of the ZATCA form: set the type on the supplier and update the return."
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_item_view_list
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "Tax"
 msgstr ""
@@ -699,8 +871,20 @@ msgid "Tax withheld (SAR)"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__technical
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__technical
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__technical
+msgid "Technical or consulting services"
+msgstr ""
+
+#. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__date_due
 msgid "The 10th of the month following the month of the return: filing and payment."
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "The 8 lines of Odoo's withholding tax report, to reconcile with the books."
 msgstr ""
 
 #. module: sa_wht_return
@@ -716,31 +900,78 @@ msgid "The due date has passed: file the return with ZATCA."
 msgstr ""
 
 #. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "The form of the ZATCA e-service, row by row: enter what applies and attach the schedule of each type (the magnifier)."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return_item__portal_type
+msgid "The row of the ZATCA form this payment is in."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__sadad_number
+msgid "The SADAD bill ZATCA issues once the return is filed, to pay the tax."
+msgstr ""
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "This company already has a withholding tax return for this month."
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__sea
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__sea
+#: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__sea
+msgid "Tickets or maritime freight"
+msgstr ""
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_item_view_list
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_list
 msgid "Total"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__portal_tax
+msgid "Total of the tax of the 13 types of payment, as on the ZATCA form."
+msgstr ""
+
+#. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__base
+msgid "Total payment"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Total payment (SAR)"
+msgstr ""
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
-#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__code
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__total_due
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Total tax and fine due"
+msgstr ""
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__portal_type
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__code
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__portal_type
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "Type of payment"
 msgstr ""
 
 #. module: sa_wht_return
 #: model:ir.model.fields,help:sa_wht_return.field_res_partner__sa_wht_type
-msgid "Type of payment to this non-resident supplier on the Saudi withholding tax return. The return warns about payments to the supplier without withholding."
+msgid "Type of payment to this non-resident supplier on the ZATCA withholding tax form. Odoo has one withholding tax for several types (air or maritime freight...): this type puts the payment in its row of the form. The return also warns about payments to the supplier without withholding."
 msgstr ""
 
 #. module: sa_wht_return
@@ -770,6 +1001,16 @@ msgid "Withholding"
 msgstr ""
 
 #. module: sa_wht_return
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__tax
+msgid "Withholding amount"
+msgstr ""
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+msgid "Withholding amount (SAR)"
+msgstr ""
+
+#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Withholding at a rate other than the line's rate on %s."
@@ -785,6 +1026,7 @@ msgstr ""
 #: model:ir.actions.report,name:sa_wht_return.action_report_sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_item__return_id
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_line__return_id
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return_portal__return_id
 msgid "Withholding Tax Return"
 msgstr ""
 
@@ -806,6 +1048,15 @@ msgid "Withholding without a supplier on %s. ZATCA asks for the supplier of ever
 msgstr ""
 
 #. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__portal_ids
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "ZATCA Form"
+msgstr ""
+
+#. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__zatca_reference
 msgid "ZATCA Reference"
 msgstr ""
@@ -813,9 +1064,4 @@ msgstr ""
 #. module: sa_wht_return
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "ZATCA Reference:"
-msgstr ""
-
-#. module: sa_wht_return
-#: model:ir.actions.server,name:sa_wht_return.ir_cron_sa_wht_return_reminders_ir_actions_server
-msgid "Saudi Withholding Tax Return: next return and reminders"
 msgstr ""

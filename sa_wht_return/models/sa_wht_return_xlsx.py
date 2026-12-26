@@ -1,7 +1,7 @@
 # Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
-"""Excel working paper of a withholding tax return: the return, the payments, the journal items
-of every line and the checks. ZATCA takes the return by entry on its portal: this file is for
+"""Excel working paper of a withholding tax return: the ZATCA form, the schedule of every type of
+payment, Odoo's lines, the payments, the journal items of every line and the checks. ZATCA takes the return by entry on its portal: this file is for
 review, audit and entering the figures."""
 import io
 from datetime import datetime
@@ -42,13 +42,16 @@ class SaWhtReturn(models.Model):
         }
         Line = self.env["sa.wht.return.line"]
         Item = self.env["sa.wht.return.item"]
+        Row = self.env["sa.wht.return.portal"]
         codes = dict(Line.fields_get(["code"], ["selection"])["code"]["selection"])
+        ptypes = dict(Row.fields_get(["portal_type"], ["selection"])["portal_type"]["selection"])
+        row_str = Row.fields_get(["portal_type", "rate", "applies", "base", "tax"], ["string"])
         kinds = dict(Item.fields_get(["kind"], ["selection"])["kind"]["selection"])
         line_str = Line.fields_get(
             ["code", "rate", "gross_base", "gross_tax", "deducted_base", "deducted_tax", "base", "tax"], ["string"])
         item_str = Item.fields_get(
-            ["date", "partner_id", "country_id", "code", "kind", "rate", "documents", "move_id", "base", "tax"],
-            ["string"])
+            ["date", "partner_id", "country_id", "portal_type", "code", "kind", "rate", "documents", "move_id",
+             "base", "tax"], ["string"])
 
         def sheet(name, widths):
             ws = book.add_worksheet(name[:31])
@@ -63,8 +66,60 @@ class SaWhtReturn(models.Model):
                 ws.write(row, col, label, f["head"])
             ws.freeze_panes(row + 1, 0)
 
-        # ---- 1. The return
-        ws = sheet(_("Return"), [60, 22, 16, 16, 16, 16, 16, 16])
+        # ---- 1. The ZATCA form, row by row as the e-service asks for it
+        ws = sheet(_("ZATCA Form"), [6, 44, 10, 14, 20, 20])
+        ws.write(0, 0, self.name, f["title"])
+        ws.write(1, 0, _("Company"), f["label"])
+        ws.write(1, 2, self.company_id.name)
+        ws.write(2, 0, _("Due Date"), f["label"])
+        ws.write_datetime(2, 2, self._xlsx_dt(self.date_due), book.add_format({"num_format": "yyyy-mm-dd"}))
+        header(ws, 4, ["#"] + [row_str[x]["string"] for x in ("portal_type", "rate", "applies", "base", "tax")])
+        row = 5
+        for line in self.portal_ids:
+            ws.write_number(row, 0, line.sequence, f["text"])
+            ws.write(row, 1, ptypes.get(line.portal_type, line.portal_type), f["wrap"])
+            ws.write_number(row, 2, line.rate, f["text"])
+            ws.write(row, 3, _("Applies") if line.applies else _("Does not apply"), f["text"])
+            ws.write_number(row, 4, line.base, f["money"])
+            ws.write_number(row, 5, line.tax, f["money"])
+            row += 1
+        for number, label, value, fmt in (
+                (14, _("Monthly total"), self.portal_tax, "total"),
+                (15, _("Late payment fine (estimate)"), self.late_fine, "money"),
+                (16, _("Total tax and fine due"), self.total_due, "total")):
+            text = f["total_text"] if fmt == "total" else f["text"]
+            ws.write_number(row, 0, number, text)
+            ws.write(row, 1, label, text)
+            for col in (2, 3, 4):
+                ws.write(row, col, "", text)
+            ws.write_number(row, 5, value, f[fmt])
+            row += 1
+
+        # ---- 2. The schedule of every type that applies (the e-service asks to attach it)
+        ws = sheet(_("Schedules"), [44, 34, 16, 12, 30, 18, 18])
+        header(ws, 0, [item_str[x]["string"] for x in ("portal_type", "partner_id", "country_id", "date",
+                                                         "documents", "base", "tax")])
+        row = 1
+        for line in self.portal_ids.filtered("applies"):
+            schedule = self.item_ids.filtered(lambda i: i.portal_type == line.portal_type)
+            for item in schedule:
+                ws.write(row, 0, ptypes.get(item.portal_type, item.portal_type), f["wrap"])
+                ws.write(row, 1, item.partner_id.display_name or "", f["text"])
+                ws.write(row, 2, item.country_id.name or "", f["text"])
+                ws.write_datetime(row, 3, self._xlsx_dt(item.date), f["date"])
+                ws.write(row, 4, item.documents or "", f["wrap"])
+                ws.write_number(row, 5, item.base, f["money"])
+                ws.write_number(row, 6, item.tax, f["money"])
+                row += 1
+            ws.write(row, 0, _("Total"), f["total_text"])
+            for col in (1, 2, 3, 4):
+                ws.write(row, col, "", f["total_text"])
+            ws.write_number(row, 5, sum(schedule.mapped("base")), f["total"])
+            ws.write_number(row, 6, sum(schedule.mapped("tax")), f["total"])
+            row += 2
+
+        # ---- 3. Odoo's lines
+        ws = sheet(_("Odoo Lines"), [60, 22, 16, 16, 16, 16, 16, 16])
         ws.write(0, 0, self.name, f["title"])
         ws.write(1, 0, _("Company"), f["label"])
         ws.write(1, 1, self.company_id.name)
@@ -84,30 +139,32 @@ class SaWhtReturn(models.Model):
         for col, fname in enumerate(fields_[2:], start=2):
             ws.write_number(row, col, sum(self.line_ids.mapped(fname)), f["total"])
 
-        # ---- 2. Payments
-        ws = sheet(_("Payments"), [12, 34, 16, 50, 26, 8, 30, 22, 16, 16])
-        cols = ["date", "partner_id", "country_id", "code", "kind", "rate", "documents", "move_id", "base", "tax"]
+        # ---- 4. Payments
+        ws = sheet(_("Payments"), [12, 34, 16, 44, 50, 26, 8, 30, 22, 16, 16])
+        cols = ["date", "partner_id", "country_id", "portal_type", "code", "kind", "rate", "documents", "move_id",
+                "base", "tax"]
         header(ws, 0, [item_str[x]["string"] for x in cols])
         row = 1
         for item in self.item_ids:
             ws.write_datetime(row, 0, self._xlsx_dt(item.date), f["date"])
             ws.write(row, 1, item.partner_id.display_name or "", f["text"])
             ws.write(row, 2, item.country_id.name or "", f["text"])
-            ws.write(row, 3, codes.get(item.code, item.code or ""), f["wrap"])
-            ws.write(row, 4, kinds.get(item.kind, item.kind or ""), f["text"])
-            ws.write_number(row, 5, item.rate, f["text"])
-            ws.write(row, 6, item.documents or "", f["wrap"])
-            ws.write(row, 7, item.move_id.name or "", f["text"])
-            ws.write_number(row, 8, item.base, f["money"])
-            ws.write_number(row, 9, item.tax, f["money"])
+            ws.write(row, 3, ptypes.get(item.portal_type, item.portal_type or ""), f["wrap"])
+            ws.write(row, 4, codes.get(item.code, item.code or ""), f["wrap"])
+            ws.write(row, 5, kinds.get(item.kind, item.kind or ""), f["text"])
+            ws.write_number(row, 6, item.rate, f["text"])
+            ws.write(row, 7, item.documents or "", f["wrap"])
+            ws.write(row, 8, item.move_id.name or "", f["text"])
+            ws.write_number(row, 9, item.base, f["money"])
+            ws.write_number(row, 10, item.tax, f["money"])
             row += 1
         ws.write(row, 0, _("Total"), f["total_text"])
-        for col in range(1, 8):
+        for col in range(1, 9):
             ws.write(row, col, "", f["total_text"])
-        ws.write_number(row, 8, sum(self.item_ids.mapped("base")), f["total"])
-        ws.write_number(row, 9, sum(self.item_ids.mapped("tax")), f["total"])
+        ws.write_number(row, 9, sum(self.item_ids.mapped("base")), f["total"])
+        ws.write_number(row, 10, sum(self.item_ids.mapped("tax")), f["total"])
 
-        # ---- 3. Journal items behind the lines
+        # ---- 5. Journal items behind the lines
         ws = sheet(_("Journal items"), [12, 22, 34, 30, 50, 12, 16])
         header(ws, 0, [_("Date"), _("Journal Entry"), _("Partner"), _("Account"), _("Type of payment"),
                        _("Part"), _("Amount")])
@@ -123,7 +180,7 @@ class SaWhtReturn(models.Model):
                 ws.write_number(row, 6, value, f["money"])
                 row += 1
 
-        # ---- 4. Checks
+        # ---- 6. Checks
         ws = sheet(_("Checks"), [110])
         header(ws, 0, [_("Checks")])
         checks = self._get_checks() if self.state != "filed" else []
