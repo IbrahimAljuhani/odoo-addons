@@ -12,7 +12,7 @@
     <t t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('pos-receipt-contact')]" position="inside">
             <div t-if="order.pager_number" class="pager-number-display">
-                <div class="pager-number-label">رقم جهاز النداء / Pager Number</div>
+                <div class="pager-number-label" t-translation="off">رقم جهاز النداء / Pager Number</div>
                 <div class="pager-number-value" t-out="order.pager_number"/>
             </div>
         </xpath>

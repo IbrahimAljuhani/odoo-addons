@@ -19,7 +19,7 @@ msgstr ""
 #: model:ir.model.fields,help:pos_pager_number.field_pos_order__pager_number
 msgid ""
 "Guest pager device number given to the customer, printed on the receipt"
-msgstr "رقم جهاز النداء الذي يُعطى للعميل، ويُطبع على الفاتورة"
+msgstr "رقم جهاز النداء الذي يعطى للعميل، ويطبع على الفاتورة"
 
 #. module: pos_pager_number
 #. odoo-javascript
