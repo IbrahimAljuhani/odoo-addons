@@ -1,5 +1,11 @@
 # Changelog — pos_pager_number (Odoo 20)
 
+## 20.0.1.2.2 — 2026-12-26
+
+### Changed
+- README: a new *Uninstall* section says that an uninstall deletes the pager numbers saved on past orders, and how to export them first.
+- Arabic texts without harakat or tanween, and "Odoo" in Latin letters.
+
 ## 20.0.1.2.1 — 2026-12-24
 
 ### Changed
