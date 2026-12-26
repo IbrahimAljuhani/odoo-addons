@@ -5,7 +5,10 @@ import { patch } from "@web/core/utils/patch";
 import { WebClient } from "@web/webclient/webclient";
 
 patch(WebClient.prototype, {
-    /** Opening Odoo without a page in the URL shows the home menu, not the first app. */
+    /**
+     * Opening Odoo without a page in the URL shows the home menu, not the first app.
+     * Replaces Odoo's method on purpose: calling super would open the first app.
+     */
     _loadDefaultApp() {
         return this.env.services.modern_home_menu.open();
     },
