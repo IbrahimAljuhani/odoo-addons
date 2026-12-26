@@ -30,7 +30,10 @@ patch(NavBar.prototype, {
         this.modernHomeMenu.toggle();
     },
 
-    /** Mobile sidebar: "All Apps" opens the full-screen home menu. */
+    /**
+     * Mobile sidebar: "All Apps" opens the full-screen home menu.
+     * Replaces Odoo's method on purpose: super would open Odoo's own app list.
+     */
     onAllAppsBtnClick() {
         this._closeAppMenuSidebar();
         this.modernHomeMenu.open();
