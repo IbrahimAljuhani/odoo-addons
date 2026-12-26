@@ -17,4 +17,9 @@
         <field name="model_id" ref="model_sa_wht_return_item"/>
         <field name="domain_force">[('return_id.company_id', 'in', company_ids)]</field>
     </record>
+    <record id="sa_wht_return_portal_rule_company" model="ir.rule">
+        <field name="name">Saudi Withholding Tax Return form: multi-company</field>
+        <field name="model_id" ref="model_sa_wht_return_portal"/>
+        <field name="domain_force">[('return_id.company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

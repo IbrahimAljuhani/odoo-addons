@@ -57,10 +57,35 @@
                             <field name="user_id" widget="many2one_avatar_user"/>
                             <field name="filed_date" invisible="state != 'filed'"/>
                             <field name="zatca_reference" invisible="state != 'filed'"/>
+                            <field name="sadad_number" invisible="state != 'filed'"/>
                         </group>
                     </group>
                     <notebook invisible="not id">
-                        <page string="Return" name="return">
+                        <page string="ZATCA Form" name="portal">
+                            <p class="text-muted mb-2">The form of the ZATCA e-service, row by row: enter what applies and attach the schedule of each type (the magnifier).</p>
+                            <field name="portal_ids" nolabel="1" readonly="1">
+                                <tree create="0" delete="0" decoration-muted="not applies">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="sequence" string="#"/>
+                                    <field name="portal_type"/>
+                                    <field name="rate" optional="show"/>
+                                    <field name="applies"/>
+                                    <field name="base" sum="Total"/>
+                                    <field name="tax" sum="Total"/>
+                                    <button name="action_open_items" type="object" icon="fa-search" title="Schedule"
+                                            invisible="not applies"/>
+                                </tree>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="portal_tax" class="fw-bold"/>
+                                    <field name="late_fine"/>
+                                    <field name="total_due" class="fw-bold"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Odoo Lines" name="return">
+                            <p class="text-muted mb-2">The 8 lines of Odoo's withholding tax report, to reconcile with the books.</p>
                             <field name="line_ids" nolabel="1" readonly="1">
                                 <tree create="0" delete="0">
                                     <field name="currency_id" column_invisible="1"/>
@@ -70,7 +95,8 @@
                                     <field name="gross_tax" optional="hide"/>
                                     <field name="base" sum="Total"/>
                                     <field name="tax" string="Tax" sum="Total"/>
-                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"/>
+                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"
+                                            invisible="not base and not tax"/>
                                 </tree>
                             </field>
                             <group>
@@ -88,7 +114,8 @@
                                     <field name="date"/>
                                     <field name="partner_id"/>
                                     <field name="country_id"/>
-                                    <field name="code"/>
+                                    <field name="portal_type"/>
+                                    <field name="code" optional="hide"/>
                                     <field name="kind" optional="show"/>
                                     <field name="rate" optional="hide"/>
                                     <field name="documents" optional="show"/>
@@ -110,6 +137,25 @@
         </field>
     </record>
 
+    <!-- The schedule of one type of payment, opened from its row of the ZATCA form. -->
+    <record id="sa_wht_return_item_view_list" model="ir.ui.view">
+        <field name="name">sa.wht.return.item.list</field>
+        <field name="model">sa.wht.return.item</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" edit="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="partner_id"/>
+                <field name="country_id"/>
+                <field name="date"/>
+                <field name="portal_type" optional="hide"/>
+                <field name="documents" optional="show"/>
+                <field name="base" sum="Total"/>
+                <field name="tax" string="Tax" sum="Total"/>
+                <button name="action_open_move" type="object" icon="fa-search" title="Journal entry"/>
+            </tree>
+        </field>
+    </record>
+
     <record id="sa_wht_return_view_search" model="ir.ui.view">
         <field name="name">sa.wht.return.search</field>
         <field name="model">sa.wht.return</field>
@@ -128,7 +174,7 @@
         <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create your first withholding tax return</p>
-            <p>Choose the month: the lines of the ZATCA return are read from the payments of that month.</p>
+            <p>Choose the month: the ZATCA form, its schedules and Odoo's lines are read from the payments of that month.</p>
         </field>
     </record>
 

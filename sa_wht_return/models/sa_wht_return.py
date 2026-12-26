@@ -1,6 +1,5 @@
 # Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
-import math
 from collections import defaultdict
 from datetime import date
 
@@ -14,12 +13,15 @@ from odoo.tools.misc import formatLang
 
 from .wht_lines import (
     KIND_SELECTION,
-    LATE_FINE_RATE,
     LINE_SELECTION,
+    LINE_DEFAULT_PORTAL,
     LINES,
+    PORTAL_LINE,
+    PORTAL_SELECTION,
     RATES,
     REMINDER_DAYS,
     parse_tag,
+    tag_portal_type,
 )
 
 
@@ -189,6 +191,16 @@ class SaWhtReturn(models.Model):
                 parts.append((code, part, kind, line.balance))
         return parts
 
+    @staticmethod
+    def _portal_type(line, code):
+        """The row of the ZATCA form for a bill item on Odoo line `code`: 17.0 has a tax for every
+        type of the form, so its tag says it."""
+        for tag in line.tax_tag_ids.with_context(lang="en_US"):
+            ptype = tag_portal_type(tag.name)
+            if ptype and PORTAL_LINE[ptype] == code:
+                return ptype
+        return LINE_DEFAULT_PORTAL[code]
+
     def _refresh_lines(self):
         """Read the lines and the payments annex from the books."""
         for rec in self:
@@ -196,13 +208,16 @@ class SaWhtReturn(models.Model):
                 raise UserError(_("Only a draft withholding tax return can be updated from the books."))
             tags = rec._tags()
             amounts = defaultdict(float)
+            portal = defaultdict(float)
             annex = defaultdict(lambda: {"base": 0.0, "tax": 0.0, "bills": set(), "date": False})
             for bill, payment_move, pay_date, share in rec._payments():
                 for line in bill.line_ids.filtered(lambda l: l.tax_tag_ids & tags):
                     for code, part, kind, value in rec._item_parts(line):
                         key = "base" if part == "B" else "tax"
+                        ptype = rec._portal_type(line, code)
                         amounts[(code, kind, key)] += value * share
-                        entry = annex[(payment_move.id, bill.partner_id.id, code, kind)]
+                        portal[(ptype, key)] += value * share
+                        entry = annex[(payment_move.id, bill.partner_id.id, code, kind, ptype)]
                         entry[key] += value * share
                         entry["bills"].add(bill.name)
                         # The payment's own date: the month is the reconciliation's (pay_date),
@@ -220,16 +235,17 @@ class SaWhtReturn(models.Model):
                 }))
             Partner = self.env["res.partner"]
             items = [fields.Command.clear()]
-            for (move_id, partner_id, code, kind), vals in annex.items():
+            for (move_id, partner_id, code, kind, ptype), vals in annex.items():
                 partner = Partner.browse(partner_id)
                 items.append(fields.Command.create({
                     "move_id": move_id, "date": vals["date"], "partner_id": partner_id or False,
                     "country_id": partner.country_id.id or False,
                     "documents": ", ".join(sorted(vals["bills"])),
-                    "code": code, "kind": kind,
+                    "code": code, "kind": kind, "portal_type": ptype,
                     "base": round_(vals["base"]), "tax": round_(vals["tax"]),
                 }))
-            rec.write({"line_ids": commands, "item_ids": items, "computed_at": fields.Datetime.now()})
+            rec.write({"line_ids": commands, "item_ids": items, "portal_ids": rec._portal_commands(portal),
+                       "computed_at": fields.Datetime.now()})
 
     def _previous_return(self):
         self.ensure_one()
@@ -305,8 +321,7 @@ class SaWhtReturn(models.Model):
             checks.append(_("No return between %(previous)s and this one.", previous=previous.name))
         today = fields.Date.context_today(self)
         if self.state != "filed" and self.date_due and today > self.date_due:
-            periods = math.ceil((today - self.date_due).days / 30)
-            fine = self.currency_id.round(self.total_tax * LATE_FINE_RATE * periods)
+            fine = self._late_fine_on(today)
             if self.currency_id.is_zero(fine):
                 checks.append(_("The due date has passed: file the return with ZATCA."))
             else:
@@ -456,7 +471,9 @@ class SaWhtReturnItem(models.Model):
     documents = fields.Char(string="Bills", readonly=True)
     partner_id = fields.Many2one("res.partner", string="Supplier", readonly=True)
     country_id = fields.Many2one("res.country", string="Country", readonly=True)
-    code = fields.Selection(LINE_SELECTION, string="Type of payment", readonly=True)
+    code = fields.Selection(LINE_SELECTION, string="Odoo line", readonly=True)
+    portal_type = fields.Selection(PORTAL_SELECTION, string="Type of payment", readonly=True,
+                                   help="The row of the ZATCA form this payment is in.")
     kind = fields.Selection(KIND_SELECTION, string="Withholding", readonly=True)
     rate = fields.Float(string="Rate (%)", compute="_compute_rate", digits=(3, 0))
     base = fields.Monetary(string="Amount paid", readonly=True)
@@ -466,6 +483,19 @@ class SaWhtReturnItem(models.Model):
     def _compute_rate(self):
         for item in self:
             item.rate = RATES[item.code] if item.code else 0.0
+
+    def _guess_portal_type(self):
+        """The row of a payment recorded before 1.1.0: the tax of its bills (named in `documents`),
+        when they say one type of the line; else the line's first type."""
+        self.ensure_one()
+        names = [name.strip() for name in (self.documents or "").split(",") if name.strip()]
+        bills = self.env["account.move"].search([
+            ("company_id", "=", self.return_id.company_id.id), ("name", "in", names),
+            ("partner_id", "=", self.partner_id.id),
+        ]) if names else self.env["account.move"]
+        types = {ptype for tag in bills.line_ids.tax_tag_ids.with_context(lang="en_US")
+                 if (ptype := tag_portal_type(tag.name)) and PORTAL_LINE[ptype] == self.code}
+        return types.pop() if len(types) == 1 else LINE_DEFAULT_PORTAL.get(self.code)
 
     def action_open_move(self):
         self.ensure_one()
