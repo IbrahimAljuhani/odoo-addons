@@ -43,7 +43,11 @@
                         <table style="margin-bottom: 14px; font-size: 13px; border: none; border-radius: 0;">
                             <tr>
                                 <td t-att-style="label">Period:</td>
-                                <td style="padding: 2px 6px; border: none;"><span t-field="doc.date_from"/> - <span t-field="doc.date_to"/></td>
+                                <!-- dir=ltr keeps "from - to" in order on an Arabic page; each date is embedded
+                                     in the page's own direction so a format with month names stays readable
+                                     (wkhtmltopdf knows unicode-bidi: embed, not bdi) -->
+                                <t t-set="date_dir" t-value="'rtl' if (doc.env.lang or '').startswith('ar') else 'ltr'"/>
+                                <td style="padding: 2px 6px; border: none;"><span dir="ltr"><span t-att-dir="date_dir" style="unicode-bidi: embed;" t-field="doc.date_from"/> - <span t-att-dir="date_dir" style="unicode-bidi: embed;" t-field="doc.date_to"/></span></td>
                             </tr>
                             <tr t-if="doc.company_id.vat">
                                 <td t-att-style="label">VAT Number:</td>

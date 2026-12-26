@@ -19,6 +19,8 @@
             <field name="code">model._cron_reminders()</field>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
+            <!-- 17.0: numbercall defaults to 1 (run once, then stop) -->
+            <field name="numbercall">-1</field>
             <field name="active" eval="True"/>
         </record>
     </data>
