@@ -1,5 +1,12 @@
 # Changelog — pos_pager_number (Odoo 17)
 
+## 17.0.1.2.2 — 2026-12-26
+
+### Changed
+- README: a new *Uninstall* section says that an uninstall deletes the pager numbers saved on past orders, and how to export them first.
+- Arabic texts without harakat or tanween, and "Odoo" in Latin letters.
+- The bilingual receipt label is marked `t-translation="off"`: it prints in both languages whatever the user's language, and is no longer offered for translation.
+
 ## 17.0.1.2.1 — 2026-12-24
 
 ### Changed
