@@ -1,5 +1,11 @@
 # Changelog — currency_sar_symbol (Odoo 20)
 
+## 20.0.1.0.2 — 2026-12-26
+
+### Changed
+- README: a new *Uninstall* section ("SR" comes back; nothing is deleted).
+- Arabic texts without harakat or tanween, and "Odoo" in Latin letters.
+
 ## 20.0.1.0.1 — 2026-12-24
 
 ### Changed
