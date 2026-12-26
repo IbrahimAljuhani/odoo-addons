@@ -4,7 +4,7 @@
 
 **يعرض رمز الريال السعودي الجديد (⃁، الرقم U+20C1 في Unicode) لمبالغ الريال في كل Odoo، وعلى كل جهاز.**
 
-[English](README.md) · الإصدار `20.0.1.0.2` · الترخيص LGPL-3
+[English](README.md) · الإصدار `19.0.1.0.2` · الترخيص LGPL-3
 
 ## المزايا
 
@@ -38,17 +38,17 @@ sudo odoo-manage addons --instance prod --install currency_sar_symbol --db mycom
 
 ## المتطلبات
 
-- Odoo 20 (المجتمعي أو المؤسسي).
+- Odoo 19 (المجتمعي أو المؤسسي).
 
 ## الملاحظات
 
 أرسل أي ملاحظة على هذا الموديل إلى odoo@ia.sa، واذكر فيها:
 
 - اسم الموديل: `currency_sar_symbol`
-- إصدار الموديل: `20.0.1.0.2`
+- إصدار الموديل: `19.0.1.0.2`
 - إصدار Odoo ونسخته (المجتمعي أو المؤسسي)
 
-مثال لعنوان الرسالة: `currency_sar_symbol 20.0.1.0.2 - Odoo 20 Community`
+مثال لعنوان الرسالة: `currency_sar_symbol 19.0.1.0.2 - Odoo 19 Community`
 
 ## سجل التغييرات
 

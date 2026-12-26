@@ -1,6 +1,6 @@
-# odoo-addons — Odoo 20 (`20.0`)
+# odoo-addons — Odoo 19 (`19.0`)
 
-Open-source modules for **Odoo 20**, by Ibrahim Aljuhani. About the project and
+Open-source modules for **Odoo 19**, by Ibrahim Aljuhani. About the project and
 the other versions: [main branch](../../tree/main).
 
 [العربية](README.ar.md) · Website: [odoo.ia.sa/modules](https://odoo.ia.sa/en/modules/) · Contact: odoo@ia.sa
@@ -9,14 +9,14 @@ the other versions: [main branch](../../tree/main).
 
 | Module | What it does | Version |
 |---|---|---|
-| [currency_sar_symbol](currency_sar_symbol) | Shows the new Saudi Riyal sign (U+20C1) for SAR amounts everywhere: backend, Point of Sale, PDF reports, website and portal | `20.0.1.0.2` |
-| [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `20.0.1.2.2` |
-| [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `20.0.1.2.2` |
-| [sa_wht_return](sa_wht_return) | Saudi Arabia: the ZATCA monthly withholding tax return, counted in the month of payment: the ZATCA form with its 13 types and their schedules, Odoo's 8 lines, a payments annex, pre-filing checks, PDF and Excel | `20.0.1.1.0` |
-| [web_modern_ui](web_modern_ui) | Community only: full-screen home menu with live search and drag-to-reorder apps, a branded navbar, dark mode, a language switch and one Arabic/Latin font | `20.0.1.1.1` |
+| [currency_sar_symbol](currency_sar_symbol) | Shows the new Saudi Riyal sign (U+20C1) for SAR amounts everywhere: backend, Point of Sale, PDF reports, website and portal | `19.0.1.0.2` |
+| [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `19.0.1.2.2` |
+| [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `19.0.1.2.2` |
+| [sa_wht_return](sa_wht_return) | Saudi Arabia: the ZATCA monthly withholding tax return, counted in the month of payment: the ZATCA form with its 13 types and their schedules, Odoo's 8 lines, a payments annex, pre-filing checks, PDF and Excel | `19.0.1.1.0` |
+| [web_modern_ui](web_modern_ui) | Community only: full-screen home menu with live search and drag-to-reorder apps, a branded navbar, dark mode, a language switch and one Arabic/Latin font | `19.0.1.1.1` |
 
-Module versions start with the Odoo version: `20.0.1.2.0` is module version 1.2.0
-for Odoo 20.
+Module versions start with the Odoo version: `19.0.1.2.0` is module version 1.2.0
+for Odoo 19.
 
 ## Install
 
@@ -48,7 +48,7 @@ from odoo-addons**.
 module:
 
 ```bash
-git clone --depth 1 -b 20.0 https://github.com/IbrahimAljuhani/odoo-addons.git /tmp/odoo-addons
+git clone --depth 1 -b 19.0 https://github.com/IbrahimAljuhani/odoo-addons.git /tmp/odoo-addons
 sudo cp -r /tmp/odoo-addons/MODULE_NAME /prod/custom/addons/
 sudo chown -R prod:prod /prod/custom/addons/MODULE_NAME
 sudo systemctl restart prod-server
