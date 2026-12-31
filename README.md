@@ -38,6 +38,9 @@ Your version is shown in Odoo under **Settings**, at the bottom of the page.
 | Module | What it does | 17 | 18 | 19 | 20 |
 |---|---|:-:|:-:|:-:|:-:|
 | [currency_sar_symbol](../../tree/18.0/currency_sar_symbol) | Shows the new Saudi Riyal sign for SAR amounts everywhere in Odoo | ✓ | ✓ | ✓ | ✓ |
+| [ia_account_reports](../../tree/18.0/ia_account_reports) | Trial Balance and General Ledger: screen, PDF and Excel (Saudi market) | – | ✓ | ✓ | ✓ |
+| [ia_accounting](../../tree/18.0/ia_accounting) | Community only: the Accounting app with the Bookkeeper and Read-only levels (Saudi market) | – | ✓ | ✓ | ✓ |
+| [ia_fiscal_year](../../tree/18.0/ia_fiscal_year) | Community only: fiscal years, year-end closing entry, reopening and lock dates (Saudi market) | – | ✓ | ✓ | ✓ |
 | [pos_pager_number](../../tree/18.0/pos_pager_number) | POS: records the guest pager number on the order and prints it on the receipt | ✓ | ✓ | ✓ | ✓ |
 | [sa_vat_return](../../tree/18.0/sa_vat_return) | Saudi ZATCA VAT return: official form, corrections, checks, PDF and Excel | ✓ | ✓ | ✓ | ✓ |
 | [sa_wht_return](../../tree/18.0/sa_wht_return) | Saudi ZATCA withholding tax return: the ZATCA form with its 13 types, and Odoo's 8 lines, in the month of payment, payments annex, checks, PDF and Excel | ✓ | ✓ | ✓ | ✓ |
