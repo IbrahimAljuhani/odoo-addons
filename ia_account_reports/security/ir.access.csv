@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_ia_account_report_readonly,ia.account.report readonly,ia.account.report,account.group_account_readonly,r,
+access_ia_trial_balance_pdf_readonly,trial balance pdf readonly,report.ia_account_reports.report_ia_trial_balance,account.group_account_readonly,r,
+access_ia_general_ledger_pdf_readonly,general ledger pdf readonly,report.ia_account_reports.report_ia_general_ledger,account.group_account_readonly,r,

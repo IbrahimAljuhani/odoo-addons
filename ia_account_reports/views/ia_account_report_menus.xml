@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="action_ia_trial_balance" model="ir.actions.client">
+        <field name="name">Trial Balance</field>
+        <field name="tag">ia_account_report</field>
+        <field name="params" eval="{'report': 'trial_balance'}"/>
+    </record>
+    <record id="action_ia_general_ledger" model="ir.actions.client">
+        <field name="name">General Ledger</field>
+        <field name="tag">ia_account_report</field>
+        <field name="params" eval="{'report': 'general_ledger'}"/>
+    </record>
+
+    <!-- Odoo Community keeps an empty "Statement Reports" folder under Reporting for these. -->
+    <menuitem id="menu_ia_trial_balance" action="action_ia_trial_balance"
+              parent="account.account_reports_legal_statements_menu" sequence="30"
+              groups="account.group_account_readonly"/>
+    <menuitem id="menu_ia_general_ledger" action="action_ia_general_ledger"
+              parent="account.account_reports_legal_statements_menu" sequence="40"
+              groups="account.group_account_readonly"/>
+</odoo>

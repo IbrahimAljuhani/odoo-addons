@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="paperformat_ia_account_landscape" model="report.paperformat">
+        <field name="name">Accounting Reports (A4 landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- One print action and one report name per report: Odoo finds the action, and so the name of the
+         downloaded file, by report_name. Both thin templates render the same body. -->
+    <record id="action_report_ia_trial_balance" model="ir.actions.report">
+        <field name="name">Trial Balance</field>
+        <field name="model">ia.account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ia_account_reports.report_ia_trial_balance</field>
+        <field name="paperformat_id" ref="paperformat_ia_account_landscape"/>
+    </record>
+    <record id="action_report_ia_general_ledger" model="ir.actions.report">
+        <field name="name">General Ledger</field>
+        <field name="model">ia.account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ia_account_reports.report_ia_general_ledger</field>
+        <field name="paperformat_id" ref="paperformat_ia_account_landscape"/>
+    </record>
+
+    <template id="report_ia_account">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" style="font-size: 11px;">
+                    <h4><t t-out="report['title']"/> - <t t-out="report['company']"/></h4>
+                    <p><t t-out="report['period']"/> - <t t-out="report['currency']"/></p>
+                    <p t-foreach="report['warnings']" t-as="warning" style="color: #b00;" t-out="warning"/>
+                    <t t-set="lab" t-value="report['labels']"/>
+                    <table t-if="report['report'] == 'trial_balance'" class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" t-out="lab['account']"/>
+                                <th colspan="2" class="text-center" t-out="lab['opening']"/>
+                                <th colspan="2" class="text-center" t-out="lab['period']"/>
+                                <th colspan="2" class="text-center" t-out="lab['closing']"/>
+                            </tr>
+                            <tr>
+                                <t t-foreach="range(3)" t-as="i">
+                                    <th class="text-end" t-out="lab['debit']"/>
+                                    <th class="text-end" t-out="lab['credit']"/>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report['groups']" t-as="group">
+                                <tr t-if="group['name']" style="font-weight: bold; background-color: #f2f2f2;">
+                                    <td t-out="group['name']"/>
+                                    <t t-foreach="['opening_debit', 'opening_credit', 'debit', 'credit', 'closing_debit', 'closing_credit']" t-as="k">
+                                        <td class="text-end" t-out="group['fmt'][k]"/>
+                                    </t>
+                                </tr>
+                                <tr t-foreach="group['rows']" t-as="row">
+                                    <td><t t-out="row['code']"/> <t t-out="row['name']"/></td>
+                                    <t t-foreach="['opening_debit', 'opening_credit', 'debit', 'credit', 'closing_debit', 'closing_credit']" t-as="k">
+                                        <td class="text-end" t-out="row['fmt'][k]"/>
+                                    </t>
+                                </tr>
+                            </t>
+                            <tr style="font-weight: bold; border-top: 2px solid #000;">
+                                <td t-out="lab['total']"/>
+                                <t t-foreach="['opening_debit', 'opening_credit', 'debit', 'credit', 'closing_debit', 'closing_credit']" t-as="k">
+                                    <td class="text-end" t-out="report['totals'][k]"/>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table t-else="" class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th t-out="lab['date']"/>
+                                <th t-out="lab['entry']"/>
+                                <th t-out="lab['partner']"/>
+                                <th t-out="lab['label']"/>
+                                <th class="text-end" t-out="lab['debit']"/>
+                                <th class="text-end" t-out="lab['credit']"/>
+                                <th class="text-end" t-out="lab['balance']"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report['accounts']" t-as="entry">
+                                <t t-set="row" t-value="entry['row']"/>
+                                <tr style="font-weight: bold; background-color: #f2f2f2;">
+                                    <td colspan="4"><t t-out="row['code']"/> <t t-out="row['name']"/></td>
+                                    <td class="text-end" t-out="row['fmt']['debit']"/>
+                                    <td class="text-end" t-out="row['fmt']['credit']"/>
+                                    <td class="text-end" t-out="row['fmt']['closing']"/>
+                                </tr>
+                                <tr t-if="row['account_id']">
+                                    <td colspan="6" style="font-style: italic;" t-out="lab['opening']"/>
+                                    <td class="text-end" t-out="row['fmt']['opening']"/>
+                                </tr>
+                                <tr t-foreach="entry['lines']" t-as="line">
+                                    <td t-out="line['date']"/>
+                                    <td t-out="line['move']"/>
+                                    <td t-out="line['partner']"/>
+                                    <td t-out="line['label']"/>
+                                    <td class="text-end" t-out="line['fmt']['debit']"/>
+                                    <td class="text-end" t-out="line['fmt']['credit']"/>
+                                    <td class="text-end" t-out="line['fmt']['balance']"/>
+                                </tr>
+                            </t>
+                            <tr style="font-weight: bold; border-top: 2px solid #000;">
+                                <td colspan="4" t-out="lab['total']"/>
+                                <td class="text-end" t-out="report['totals']['debit']"/>
+                                <td class="text-end" t-out="report['totals']['credit']"/>
+                                <td/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_ia_trial_balance">
+        <t t-call="ia_account_reports.report_ia_account"/>
+    </template>
+    <template id="report_ia_general_ledger">
+        <t t-call="ia_account_reports.report_ia_account"/>
+    </template>
+</odoo>

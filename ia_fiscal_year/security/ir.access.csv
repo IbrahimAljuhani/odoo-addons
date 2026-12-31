@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_ia_fiscal_year_manager,ia.fiscal.year manager,ia.fiscal.year,account.group_account_manager,crud,
+access_ia_fiscal_year_readonly,ia.fiscal.year readonly,ia.fiscal.year,account.group_account_readonly,r,
+ia_fiscal_year_rule_company,Fiscal years: multi-company,ia.fiscal.year,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_fiscal_year_close_manager,ia.fiscal.year.close manager,ia.fiscal.year.close,account.group_account_manager,crud,
+access_ia_lock_dates_manager,ia.lock.dates manager,ia.lock.dates,account.group_account_manager,crud,
+ia_fiscal_year_close_rule_company,Close fiscal year wizard: multi-company,ia.fiscal.year.close,,crud,"[('fiscal_year_id.company_id', 'in', company_ids)]"
+ia_lock_dates_rule_company,Lock dates wizard: multi-company,ia.lock.dates,,crud,"[('company_id', 'in', company_ids)]"

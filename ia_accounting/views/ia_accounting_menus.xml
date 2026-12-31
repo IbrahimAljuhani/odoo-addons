@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- The Accounting app: Odoo's own menu tree moves under it; the Invoicing root, left empty,
+         is hidden by Odoo. The uninstall hook moves the menus back before this root is deleted. -->
+    <menuitem id="menu_accounting" name="Accounting" sequence="55"
+              web_icon="ia_accounting,static/description/icon.png"
+              groups="account.group_account_readonly,account.group_account_invoice"/>
+
+    <record id="account.menu_board_journal_1" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+    <record id="account.menu_finance_receivables" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+    <record id="account.menu_finance_payables" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+    <record id="account.menu_finance_entries" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+    <record id="account.account_audit_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+    <record id="account.menu_finance_reports" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+    <record id="account.menu_finance_configuration" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_accounting"/>
+    </record>
+</odoo>

@@ -10,6 +10,9 @@ the other versions: [main branch](../../tree/main).
 | Module | What it does | Version |
 |---|---|---|
 | [currency_sar_symbol](currency_sar_symbol) | Shows the new Saudi Riyal sign (U+20C1) for SAR amounts everywhere: backend, Point of Sale, PDF reports, website and portal | `20.0.1.0.2` |
+| [ia_account_reports](ia_account_reports) | Trial Balance and General Ledger on screen, in PDF and in Excel, with correct opening balances; made for the Saudi market | `20.0.1.0.0` |
+| [ia_accounting](ia_accounting) | Community only: the Accounting app with Odoo's full accounting menus, and the Bookkeeper and Read-only access levels; made for the Saudi market | `20.0.1.0.0` |
+| [ia_fiscal_year](ia_fiscal_year) | Community only: fiscal years, the year-end closing entry (net income to retained earnings), reopening, and a lock dates screen; made for the Saudi market | `20.0.1.0.0` |
 | [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `20.0.1.2.2` |
 | [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `20.0.1.2.2` |
 | [sa_wht_return](sa_wht_return) | Saudi Arabia: the ZATCA monthly withholding tax return, counted in the month of payment: the ZATCA form with its 13 types and their schedules, Odoo's 8 lines, a payments annex, pre-filing checks, PDF and Excel | `20.0.1.1.0` |
