@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates xml:space="preserve">
+
+    <t t-name="ia_account_reports.Report">
+        <div class="o_action ia_account_report">
+            <ControlPanel>
+                <t t-set-slot="control-panel-always-buttons">
+                    <t t-if="this.data">
+                        <button class="btn btn-primary" t-on-click="() => this.printPdf()" t-out="this.data.labels.pdf"/>
+                        <button class="btn btn-secondary ms-1" t-on-click="() => this.exportXlsx()" t-out="this.data.labels.xlsx"/>
+                    </t>
+                </t>
+                <t t-set-slot="layout-actions">
+                    <t t-if="this.data" t-call="ia_account_reports.Filters"/>
+                </t>
+            </ControlPanel>
+            <div class="o_content p-3" t-if="this.data">
+                <div class="mb-2">
+                    <h4 class="mb-0"><t t-out="this.data.title"/> · <t t-out="this.data.company"/></h4>
+                    <div class="text-muted small">
+                        <t t-out="this.data.period"/> · <t t-out="this.data.currency"/> ·
+                        <t t-out="this.data.labels.fiscal_year_start"/>: <t t-out="this.data.fiscal_year_start"/>
+                    </div>
+                </div>
+                <div t-foreach="this.data.warnings" t-as="warning" t-key="warning_index"
+                     class="alert alert-danger py-2" role="alert" t-out="warning"/>
+                <t t-if="this.isTrialBalance" t-call="ia_account_reports.TrialBalance"/>
+                <t t-else="" t-call="ia_account_reports.GeneralLedger"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ia_account_reports.Filters">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <label class="d-flex align-items-center gap-1">
+                <span t-out="this.data.labels.from"/>
+                <input type="date" class="form-control form-control-sm" t-att-value="this.state.options.date_from"
+                       t-on-change="(ev) => this.onDate('date_from', ev)"/>
+            </label>
+            <label class="d-flex align-items-center gap-1">
+                <span t-out="this.data.labels.to"/>
+                <input type="date" class="form-control form-control-sm" t-att-value="this.state.options.date_to"
+                       t-on-change="(ev) => this.onDate('date_to', ev)"/>
+            </label>
+            <select t-if="this.isTrialBalance" class="form-select form-select-sm w-auto"
+                    t-on-change="(ev) => this.setOption('group_by', ev.target.value)">
+                <option value="type" t-att-selected="this.state.options.group_by === 'type'" t-out="this.data.labels.group_type"/>
+                <option value="prefix1" t-att-selected="this.state.options.group_by === 'prefix1'" t-out="this.data.labels.group_prefix1"/>
+                <option value="prefix2" t-att-selected="this.state.options.group_by === 'prefix2'" t-out="this.data.labels.group_prefix2"/>
+                <option value="none" t-att-selected="this.state.options.group_by === 'none'" t-out="this.data.labels.group_none"/>
+            </select>
+            <details class="position-relative">
+                <summary class="btn btn-sm btn-light">
+                    <t t-out="this.state.options.journal_ids.length ? this.data.labels.journals + ' (' + this.state.options.journal_ids.length + ')' : this.data.labels.all_journals"/>
+                </summary>
+                <div class="position-absolute bg-white border rounded p-2 shadow-sm" style="z-index: 10; max-height: 300px; overflow: auto; min-width: 220px;">
+                    <label t-foreach="this.data.journals" t-as="journal" t-key="journal.id" class="d-flex gap-1 align-items-center text-nowrap">
+                        <input type="checkbox" t-att-checked="this.state.options.journal_ids.includes(journal.id)"
+                               t-on-change="() => this.toggleJournal(journal.id)"/>
+                        <span t-out="journal.name"/>
+                    </label>
+                </div>
+            </details>
+            <label class="d-flex align-items-center gap-1 text-nowrap">
+                <input type="checkbox" t-att-checked="this.state.options.posted_only"
+                       t-on-change="(ev) => this.setOption('posted_only', ev.target.checked)"/>
+                <span t-out="this.data.labels.posted_only"/>
+            </label>
+            <label class="d-flex align-items-center gap-1 text-nowrap">
+                <input type="checkbox" t-att-checked="this.state.options.include_closing"
+                       t-on-change="(ev) => this.setOption('include_closing', ev.target.checked)"/>
+                <span t-out="this.data.labels.include_closing"/>
+            </label>
+            <label class="d-flex align-items-center gap-1 text-nowrap">
+                <input type="checkbox" t-att-checked="this.state.options.show_zero"
+                       t-on-change="(ev) => this.setOption('show_zero', ev.target.checked)"/>
+                <span t-out="this.data.labels.show_zero"/>
+            </label>
+            <label t-if="this.isTrialBalance" class="d-flex align-items-center gap-1 text-nowrap">
+                <input type="checkbox" t-att-checked="this.state.options.show_balance"
+                       t-on-change="(ev) => this.setOption('show_balance', ev.target.checked)"/>
+                <span t-out="this.data.labels.show_balance"/>
+            </label>
+            <button t-else="" class="btn btn-sm btn-light" t-on-click="() => this.setOption('unfold_all', !this.state.options.unfold_all)"
+                    t-out="this.state.options.unfold_all ? this.data.labels.fold_all : this.data.labels.unfold_all"/>
+        </div>
+    </t>
+
+    <t t-name="ia_account_reports.TrialBalance">
+        <t t-set="bal" t-value="this.state.options.show_balance"/>
+        <table class="table table-sm table-hover align-middle ia_report_table">
+            <thead class="table-light">
+                <tr>
+                    <th rowspan="2" t-out="this.data.labels.account"/>
+                    <th t-att-colspan="bal ? 3 : 2" class="text-center" t-out="this.data.labels.opening"/>
+                    <th colspan="2" class="text-center" t-out="this.data.labels.period"/>
+                    <th t-att-colspan="bal ? 3 : 2" class="text-center" t-out="this.data.labels.closing"/>
+                </tr>
+                <tr>
+                    <th class="text-end" t-out="this.data.labels.debit"/>
+                    <th class="text-end" t-out="this.data.labels.credit"/>
+                    <th t-if="bal" class="text-end" t-out="this.data.labels.balance"/>
+                    <th class="text-end" t-out="this.data.labels.debit"/>
+                    <th class="text-end" t-out="this.data.labels.credit"/>
+                    <th class="text-end" t-out="this.data.labels.debit"/>
+                    <th class="text-end" t-out="this.data.labels.credit"/>
+                    <th t-if="bal" class="text-end" t-out="this.data.labels.balance"/>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-if="!this.data.groups.length"><td colspan="9" class="text-muted" t-out="this.data.labels.no_data"/></tr>
+                <t t-foreach="this.data.groups" t-as="group" t-key="group.key">
+                    <tr t-if="group.name" class="fw-bold table-active" style="cursor: pointer;" t-on-click="() => this.toggleGroup(group.key)">
+                        <td><i aria-hidden="true" t-att-class="this.state.folded[group.key] ? 'fa fa-caret-right me-1' : 'fa fa-caret-down me-1'"/><t t-out="group.name"/></td>
+                        <t t-call="ia_account_reports.TbCells"><t t-set="fmt" t-value="group.fmt"/></t>
+                    </tr>
+                    <t t-if="!this.state.folded[group.key]">
+                        <tr t-foreach="group.rows" t-as="row" t-key="row.account_id or 'undistributed'"
+                            t-att-class="row.account_id ? '' : 'fst-italic'" t-att-style="row.account_id ? 'cursor: pointer;' : ''"
+                            t-on-click="() => this.openLedger(row)">
+                            <td class="ps-4"><t t-out="row.code"/> <t t-out="row.name"/></td>
+                            <t t-call="ia_account_reports.TbCells"><t t-set="fmt" t-value="row.fmt"/></t>
+                        </tr>
+                    </t>
+                </t>
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold border-top border-dark">
+                    <td t-out="this.data.labels.total"/>
+                    <t t-call="ia_account_reports.TbCells"><t t-set="fmt" t-value="this.data.totals"/></t>
+                </tr>
+            </tfoot>
+        </table>
+    </t>
+
+    <t t-name="ia_account_reports.TbCells">
+        <td class="text-end text-nowrap" t-out="fmt.opening_debit"/>
+        <td class="text-end text-nowrap" t-out="fmt.opening_credit"/>
+        <td t-if="bal" class="text-end text-nowrap" t-out="fmt.opening or ''"/>
+        <td class="text-end text-nowrap" t-out="fmt.debit"/>
+        <td class="text-end text-nowrap" t-out="fmt.credit"/>
+        <td class="text-end text-nowrap" t-out="fmt.closing_debit"/>
+        <td class="text-end text-nowrap" t-out="fmt.closing_credit"/>
+        <td t-if="bal" class="text-end text-nowrap" t-out="fmt.closing or ''"/>
+    </t>
+
+    <t t-name="ia_account_reports.GeneralLedger">
+        <table class="table table-sm table-hover align-middle ia_report_table">
+            <thead class="table-light">
+                <tr>
+                    <th t-out="this.data.labels.date"/>
+                    <th t-out="this.data.labels.entry"/>
+                    <th t-out="this.data.labels.partner"/>
+                    <th t-out="this.data.labels.label"/>
+                    <th class="text-end" t-out="this.data.labels.debit"/>
+                    <th class="text-end" t-out="this.data.labels.credit"/>
+                    <th class="text-end" t-out="this.data.labels.balance"/>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-if="!this.data.accounts.length"><td colspan="7" class="text-muted" t-out="this.data.labels.no_data"/></tr>
+                <t t-foreach="this.data.accounts" t-as="entry" t-key="entry.row.account_id or 'undistributed'">
+                    <t t-set="row" t-value="entry.row"/>
+                    <tr class="fw-bold table-active" t-att-style="row.account_id ? 'cursor: pointer;' : ''"
+                        t-on-click="() => row.account_id and this.toggleAccount(row.account_id)">
+                        <td colspan="4">
+                            <i t-if="row.account_id" aria-hidden="true" t-att-class="this.isUnfolded(row.account_id) ? 'fa fa-caret-down me-1' : 'fa fa-caret-right me-1'"/>
+                            <t t-out="row.code"/> <t t-out="row.name"/>
+                        </td>
+                        <td class="text-end text-nowrap" t-out="row.fmt.debit"/>
+                        <td class="text-end text-nowrap" t-out="row.fmt.credit"/>
+                        <td class="text-end text-nowrap" t-out="row.fmt.closing"/>
+                    </tr>
+                    <t t-if="row.account_id and this.isUnfolded(row.account_id)">
+                        <tr class="fst-italic">
+                            <td colspan="6" class="ps-4" t-out="this.data.labels.opening"/>
+                            <td class="text-end text-nowrap" t-out="row.fmt.opening"/>
+                        </tr>
+                        <tr t-foreach="entry.lines" t-as="line" t-key="line.id" style="cursor: pointer;" t-on-click="() => this.openMove(line)">
+                            <td class="ps-4 text-nowrap" t-out="line.date"/>
+                            <td class="text-nowrap" t-out="line.move"/>
+                            <td t-out="line.partner"/>
+                            <td t-out="line.label"/>
+                            <td class="text-end text-nowrap" t-out="line.fmt.debit"/>
+                            <td class="text-end text-nowrap" t-out="line.fmt.credit"/>
+                            <td class="text-end text-nowrap" t-out="line.fmt.balance"/>
+                        </tr>
+                        <tr t-if="entry.more"><td colspan="7" class="ps-4 text-muted" t-out="this.data.labels.more"/></tr>
+                    </t>
+                </t>
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold border-top border-dark">
+                    <td colspan="4" t-out="this.data.labels.total"/>
+                    <td class="text-end text-nowrap" t-out="this.data.totals.debit"/>
+                    <td class="text-end text-nowrap" t-out="this.data.totals.credit"/>
+                    <td/>
+                </tr>
+            </tfoot>
+        </table>
+    </t>
+
+</templates>

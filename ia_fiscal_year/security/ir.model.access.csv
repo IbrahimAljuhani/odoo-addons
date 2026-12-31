@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ia_fiscal_year_manager,ia.fiscal.year manager,model_ia_fiscal_year,account.group_account_manager,1,1,1,1
+access_ia_fiscal_year_readonly,ia.fiscal.year readonly,model_ia_fiscal_year,account.group_account_readonly,1,0,0,0
+access_ia_fiscal_year_close_manager,ia.fiscal.year.close manager,model_ia_fiscal_year_close,account.group_account_manager,1,1,1,1
+access_ia_lock_dates_manager,ia.lock.dates manager,model_ia_lock_dates,account.group_account_manager,1,1,1,1

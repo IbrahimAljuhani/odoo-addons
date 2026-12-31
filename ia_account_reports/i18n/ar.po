@@ -1,0 +1,280 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ia_account_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Account"
+msgstr "الحساب"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Account type"
+msgstr "نوع الحساب"
+
+#. module: ia_account_reports
+#: model:ir.module.module,shortdesc:base.module_ia_account_reports
+msgid "Accounting Reports"
+msgstr "تقارير المحاسبة"
+
+#. module: ia_account_reports
+#: model:ir.model,name:ia_account_reports.model_ia_account_report
+msgid "Accounting Reports (Trial Balance, General Ledger)"
+msgstr "تقارير المحاسبة (ميزان المراجعة، ودفتر الأستاذ العام)"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "All journals"
+msgstr "كل دفاتر اليومية"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Closing Balance"
+msgstr "الرصيد الختامي"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Credit"
+msgstr "دائن"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Debit"
+msgstr "مدين"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Entry"
+msgstr "القيد"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Excel"
+msgstr "Excel"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "First digit of the code"
+msgstr "أول رقم من رمز الحساب"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "First two digits of the code"
+msgstr "أول رقمين من رمز الحساب"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Fiscal year start"
+msgstr "بداية السنة المالية"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Fold all"
+msgstr "طي الكل"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "From"
+msgstr "من"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "From %(from)s to %(to)s"
+msgstr "من %(from)s إلى %(to)s"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+#: model:ir.actions.client,name:ia_account_reports.action_ia_general_ledger
+#: model:ir.actions.report,name:ia_account_reports.action_report_ia_general_ledger
+#: model:ir.ui.menu,name:ia_account_reports.menu_ia_general_ledger
+msgid "General Ledger"
+msgstr "دفتر الأستاذ العام"
+
+#. module: ia_account_reports
+#: model:ir.model,name:ia_account_reports.model_report_ia_account_reports_report_ia_general_ledger
+msgid "General Ledger PDF"
+msgstr "دفتر الأستاذ العام PDF"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Group by"
+msgstr "التجميع حسب"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Include closing entries"
+msgstr "مع قيود الإقفال"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Journals"
+msgstr "دفاتر اليومية"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Label"
+msgstr "البيان"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "More journal items: print the PDF or the Excel file to see them all."
+msgstr "توجد بنود أخرى: اطبع PDF أو ملف Excel لتراها كلها."
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "No grouping"
+msgstr "بلا تجميع"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "No journal items in this period."
+msgstr "لا توجد بنود قيود في هذه الفترة."
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Opening Balance"
+msgstr "الرصيد الافتتاحي"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "PDF"
+msgstr "PDF"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Period"
+msgstr "حركة الفترة"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Posted entries only"
+msgstr "القيود المرحلة فقط"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Show accounts without balance"
+msgstr "إظهار الحسابات بلا رصيد"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Show balance columns"
+msgstr "إظهار أعمدة الرصيد"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "The date %s is not valid."
+msgstr "التاريخ %s غير صحيح."
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "The debit and credit totals are not equal: check the journal items of the period."
+msgstr "مجموع المدين لا يساوي مجموع الدائن: راجع بنود قيود الفترة."
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "The start date must be on or before the end date."
+msgstr "يجب أن يكون تاريخ البداية في تاريخ النهاية أو قبله."
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "To"
+msgstr "إلى"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+#: model:ir.actions.client,name:ia_account_reports.action_ia_trial_balance
+#: model:ir.actions.report,name:ia_account_reports.action_report_ia_trial_balance
+#: model:ir.ui.menu,name:ia_account_reports.menu_ia_trial_balance
+msgid "Trial Balance"
+msgstr "ميزان المراجعة"
+
+#. module: ia_account_reports
+#: model:ir.module.module,summary:base.module_ia_account_reports
+msgid "Trial Balance and General Ledger on screen, in PDF and in Excel, for Odoo Community"
+msgstr "ميزان المراجعة ودفتر الأستاذ العام على الشاشة وبصيغة PDF وExcel، لـOdoo المجتمعي"
+
+#. module: ia_account_reports
+#: model:ir.model,name:ia_account_reports.model_report_ia_account_reports_report_ia_trial_balance
+msgid "Trial Balance PDF"
+msgstr "ميزان المراجعة PDF"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Undistributed Profits/Losses"
+msgstr "الأرباح/الخسائر غير الموزعة"
+
+#. module: ia_account_reports
+#. odoo-python
+#: code:addons/ia_account_reports/models/ia_account_report.py:0
+msgid "Unfold all"
+msgstr "كشف الكل"

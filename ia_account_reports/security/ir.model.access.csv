@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ia_account_report_readonly,ia.account.report readonly,model_ia_account_report,account.group_account_readonly,1,0,0,0
+access_ia_trial_balance_pdf_readonly,trial balance pdf readonly,model_report_ia_account_reports_report_ia_trial_balance,account.group_account_readonly,1,0,0,0
+access_ia_general_ledger_pdf_readonly,general ledger pdf readonly,model_report_ia_account_reports_report_ia_general_ledger,account.group_account_readonly,1,0,0,0
