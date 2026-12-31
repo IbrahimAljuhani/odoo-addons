@@ -1,0 +1,586 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ia_fiscal_year
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid ". They are not counted in the closing."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "A fiscal year cannot be longer than 18 months."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.actions.act_window,help:ia_fiscal_year.ia_fiscal_year_action
+msgid "A fiscal year is closed with a closing entry that moves its net income to the retained earnings, then locked."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "A fiscal year that was closed keeps its history: it cannot be deleted."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Accounts"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__account_count
+msgid "Accounts to Close"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "Amount"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__blocking_reason
+msgid "Blocking Reason"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_lock_dates_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Choose the retained earnings account, or tick 'Create the retained earnings account'."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+#: model:ir.model,name:ia_fiscal_year.model_ia_fiscal_year_close
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "Close Fiscal Year"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Close the Year"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__confirm_drafts
+msgid "Close the year with its draft entries left out"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields.selection,name:ia_fiscal_year.selection__ia_fiscal_year__state__closed
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_search
+msgid "Closed"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Closing Entries"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Closing Entries (CLOS) will be created"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__closing_move_ids
+msgid "Closing Entries and Reversals"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__closing_move_id
+msgid "Closing Entry"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Closing entry"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "Closing History"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__journal_id
+msgid "Closing Journal"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Closing of %s"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__new_account_code
+msgid "Code"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__company_id
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__company_id
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "Create Next Year"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__create_account
+msgid "Create the retained earnings account"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.actions.act_window,help:ia_fiscal_year.ia_fiscal_year_action
+msgid "Create your first fiscal year"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__current_hard_lock_date
+msgid "Current Hard Lock Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year_close__confirm_drafts
+msgid "Draft entries are not counted. They cannot be posted in the year once it is locked."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__draft_count
+msgid "Draft Entries in the Year"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Draft entries in this fiscal year:"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Draft entries in this fiscal year: %s. Post or delete them, or tick 'Close the year with its draft entries left out'."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "e.g. 2026"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Earlier fiscal years are still open:"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__open_years
+msgid "Earlier Open Years"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__date_to
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__date_to
+msgid "End Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "Entry"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Entry Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year__closing_move_ids
+msgid "Every closing entry of this year and the reversal of each reopening, in order."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_lock_dates__hard_lock_date
+msgid "Final and irreversible: no entry on or before this date, no exception, and the date can never go back."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model,name:ia_fiscal_year.model_ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__fiscal_year_id
+msgid "Fiscal Year"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Fiscal year '%s' overlaps another fiscal year of the same company."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Fiscal year closed. Net income moved to the retained earnings: %(amount)s. Lock date: %(lock)s."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Fiscal year reopened: the closing entry was reversed."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.actions.act_window,name:ia_fiscal_year.ia_fiscal_year_action
+#: model:ir.ui.menu,name:ia_fiscal_year.ia_fiscal_year_menu
+msgid "Fiscal Years"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.module.module,shortdesc:base.module_ia_fiscal_year
+msgid "Fiscal Years and Year-End Closing"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.module.module,summary:base.module_ia_fiscal_year
+msgid "Fiscal years, lock dates and the year-end closing entry (net income to retained earnings) for Odoo Community"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Give the code and the name of the retained earnings account to create."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__fiscalyear_lock_date
+msgid "Global Lock Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_lock_dates_view_form
+msgid "Hard lock (irreversible)"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__hard_lock_date
+msgid "Hard Lock Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__confirm_hard_lock
+msgid "I understand that the hard lock date can never be removed or moved back"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year_close__journal_id
+msgid "Leave empty to create a 'Closing Entries' journal (code CLOS)."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.actions.act_window,name:ia_fiscal_year.ia_lock_dates_action
+#: model:ir.model,name:ia_fiscal_year.model_ia_lock_dates
+#: model:ir.ui.menu,name:ia_fiscal_year.ia_lock_dates_menu
+msgid "Lock Dates"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_lock_dates_view_form
+msgid "Lock dates"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__name
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__new_account_name
+msgid "Name"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__net_income
+msgid "Net Income"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__net_income
+msgid "Net Income Closed"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Net income of %s"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "Net Income to Close"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_lock_dates__fiscalyear_lock_date
+msgid "No entry on or before this date, except by users given an exception."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_lock_dates__tax_lock_date
+msgid "No entry with taxes on or before this date: set it once the VAT return of the period is filed."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Only a closed fiscal year can be reopened."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Only an accounting administrator can close, reopen or lock a fiscal year."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Only lock dates can be changed here."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields.selection,name:ia_fiscal_year.selection__ia_fiscal_year__state__open
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_search
+msgid "Open"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year__net_income
+msgid "Profit (positive) or loss (negative) moved to the retained earnings by the closing entry."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__purchase_lock_date
+msgid "Purchase Lock Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Reopen the fiscal year before changing its dates."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Reopen the later fiscal year(s) first: %s."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "Reopening of fiscal year %s"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Retained Earnings"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__retained_earnings_account_id
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__retained_earnings_account_id
+msgid "Retained Earnings Account"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__sale_lock_date
+msgid "Sales Lock Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_lock_dates_view_form
+msgid "Save"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_account_move__ia_is_closing
+msgid "Set on the year-end closing entry and on its reversal. Reports leave these entries out of the year's income and expenses, or the closed year would show a zero profit."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__date_from
+msgid "Start Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__state
+msgid "State"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__tax_lock_date
+msgid "Tax Return Lock Date"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,help:ia_fiscal_year.field_ia_fiscal_year_close__create_account
+msgid "The chart of accounts has no retained earnings account: create one (type Equity)."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_form
+msgid "The closing entry will be reversed and the lock date moved back to the start of this year. Continue?"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_close_view_form
+msgid "The closing entry, dated on the last day of the year, sets every income and expense account to zero and moves the net income to the retained earnings account. Then the global lock date is set to the end of the year. Reopening the year reverses the entry."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "The end date of a fiscal year must be after its start date."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "The hard lock date (%s) covers this fiscal year. A hard lock cannot be undone, so the year cannot be reopened."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "The hard lock date (%s) covers this year: the closing entry cannot be posted in it."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_lock_dates.py:0
+msgid "The hard lock date is final: tick 'I understand that the hard lock date can never be removed or moved back' to save it."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+msgid "The next fiscal year already exists."
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/models/ia_fiscal_year.py:0
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "This fiscal year is already closed."
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model_terms:ir.ui.view,arch_db:ia_fiscal_year.ia_fiscal_year_view_list
+msgid "Total"
+msgstr ""
+
+#. module: ia_fiscal_year
+#. odoo-python
+#: code:addons/ia_fiscal_year/wizard/ia_fiscal_year_close.py:0
+msgid "Year-end closing %s"
+msgstr ""
+
+#. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_account_move__ia_is_closing
+msgid "Year-End Closing Entry"
+msgstr ""

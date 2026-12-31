@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- Odoo Community keeps the full accounting groups hidden (category Hidden): show them in the
+         user form, under Accounting, with Odoo's own names. The uninstall hook puts them back. -->
+    <record id="account.group_account_readonly" model="res.groups">
+        <field name="name">Read-only</field>
+        <field name="comment">Sees all the accounting data (journal entries, reports, configuration) without changing anything.</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+    </record>
+
+    <record id="account.group_account_user" model="res.groups">
+        <field name="name">Bookkeeper</field>
+        <field name="comment">All accounting features (journal entries, reconciliation, reports, closing), without the configuration.</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+    </record>
+
+    <!-- The accounting administrator sees everything the bookkeeper sees. -->
+    <record id="account.group_account_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('account.group_account_user'))]"/>
+    </record>
+</odoo>

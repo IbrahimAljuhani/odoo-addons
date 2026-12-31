@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_fiscal_year_view_list" model="ir.ui.view">
+        <field name="name">ia.fiscal.year.list</field>
+        <field name="model">ia.fiscal.year</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="net_income" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'closed'" decoration-info="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ia_fiscal_year_view_form" model="ir.ui.view">
+        <field name="name">ia.fiscal.year.form</field>
+        <field name="model">ia.fiscal.year</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_close_wizard" type="object" string="Close Fiscal Year"
+                            class="btn-primary" invisible="state != 'open' or not id"
+                            groups="account.group_account_manager"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            invisible="state != 'closed'" groups="account.group_account_manager"
+                            confirm="The closing entry will be reversed and the lock date moved back to the start of this year. Continue?"/>
+                    <button name="action_create_next_year" type="object" string="Create Next Year"
+                            invisible="not id" groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. 2026" readonly="state == 'closed'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state == 'closed'"/>
+                            <field name="date_to" readonly="state == 'closed'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'closed'"/>
+                        </group>
+                        <group invisible="state != 'closed'">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="net_income"/>
+                            <field name="retained_earnings_account_id"/>
+                            <field name="closing_move_id"/>
+                        </group>
+                    </group>
+                    <notebook invisible="not closing_move_ids">
+                        <page string="Closing History" name="history">
+                            <field name="closing_move_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="name" string="Entry"/>
+                                    <field name="ref"/>
+                                    <field name="amount_total_signed" string="Amount"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ia_fiscal_year_view_search" model="ir.ui.view">
+        <field name="name">ia.fiscal.year.search</field>
+        <field name="model">ia.fiscal.year</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ia_fiscal_year_action" model="ir.actions.act_window">
+        <field name="name">Fiscal Years</field>
+        <field name="res_model">ia.fiscal.year</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first fiscal year</p>
+            <p>A fiscal year is closed with a closing entry that moves its net income to the retained earnings, then locked.</p>
+        </field>
+    </record>
+
+    <!-- Close wizard -->
+    <record id="ia_fiscal_year_close_view_form" model="ir.ui.view">
+        <field name="name">ia.fiscal.year.close.form</field>
+        <field name="model">ia.fiscal.year.close</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-danger" role="alert" invisible="not blocking_reason">
+                    <field name="blocking_reason" readonly="1"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not draft_count">Draft entries in this fiscal year: <field name="draft_count" class="oe_inline" readonly="1"/>. They are not counted in the closing.</div>
+                <div class="alert alert-warning" role="alert" invisible="not open_years">
+                    Earlier fiscal years are still open: <field name="open_years" class="oe_inline" readonly="1"/>
+                </div>
+                <group>
+                    <group string="Closing entry">
+                        <field name="fiscal_year_id" force_save="1"/>
+                        <field name="date_to" string="Entry Date"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="net_income" string="Net Income to Close"/>
+                        <field name="account_count"/>
+                    </group>
+                    <group string="Accounts">
+                        <field name="journal_id" placeholder="Closing Entries (CLOS) will be created"/>
+                        <field name="retained_earnings_account_id" invisible="create_account"/>
+                        <field name="create_account"/>
+                        <field name="new_account_code" invisible="not create_account" required="create_account"/>
+                        <field name="new_account_name" invisible="not create_account" required="create_account"/>
+                    </group>
+                </group>
+                <group invisible="not draft_count">
+                    <field name="confirm_drafts"/>
+                </group>
+                <p class="text-muted">The closing entry, dated on the last day of the year, sets every income and expense account to zero and moves the net income to the retained earnings account. Then the global lock date is set to the end of the year. Reopening the year reverses the entry.</p>
+                <footer>
+                    <button name="action_close" type="object" string="Close the Year" class="btn-primary"
+                            invisible="blocking_reason"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Lock dates -->
+    <record id="ia_lock_dates_view_form" model="ir.ui.view">
+        <field name="name">ia.lock.dates.form</field>
+        <field name="model">ia.lock.dates</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group string="Lock dates">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="fiscalyear_lock_date"/>
+                        <field name="tax_lock_date"/>
+                        <field name="sale_lock_date"/>
+                        <field name="purchase_lock_date"/>
+                    </group>
+                    <group string="Hard lock (irreversible)">
+                        <field name="current_hard_lock_date"/>
+                        <field name="hard_lock_date"/>
+                        <field name="confirm_hard_lock"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="ia_lock_dates_action" model="ir.actions.act_window">
+        <field name="name">Lock Dates</field>
+        <field name="res_model">ia.lock.dates</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="ia_fiscal_year_menu" name="Fiscal Years" parent="account.account_account_menu"
+              action="ia_fiscal_year_action" sequence="20" groups="account.group_account_manager"/>
+    <menuitem id="ia_lock_dates_menu" name="Lock Dates" parent="account.account_account_menu"
+              action="ia_lock_dates_action" sequence="21" groups="account.group_account_manager"/>
+</odoo>
