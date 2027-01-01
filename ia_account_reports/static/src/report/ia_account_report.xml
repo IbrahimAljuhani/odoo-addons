@@ -12,11 +12,12 @@
                         <button class="btn btn-secondary ms-1" t-on-click="() => this.exportXlsx()" t-out="this.data.labels.xlsx"/>
                     </t>
                 </t>
-                <t t-set-slot="layout-actions">
-                    <t t-if="this.data" t-call="ia_account_reports.Filters"/>
-                </t>
             </ControlPanel>
             <div class="o_content p-3" t-if="this.data">
+                <!-- the filters sit above the report, not in the control panel: Odoo 18 centres the actions
+                     there and splits the rest between the title and an empty navigation area, so the title and
+                     the buttons were cut even at 1366px (2027-01-01) -->
+                <div class="mb-3 pb-2 border-bottom" t-call="ia_account_reports.Filters"/>
                 <div class="mb-2">
                     <h4 class="mb-0"><t t-out="this.data.title"/> · <t t-out="this.data.company"/></h4>
                     <div class="text-muted small">
@@ -36,13 +37,11 @@
         <div class="d-flex flex-wrap gap-2 align-items-center">
             <label class="d-flex align-items-center gap-1">
                 <span t-out="this.data.labels.from"/>
-                <input type="date" class="form-control form-control-sm" t-att-value="this.state.options.date_from"
-                       t-on-change="(ev) => this.onDate('date_from', ev)"/>
+                <div style="width: 9rem;"><DateTimeInput type="'date'" value="this.dateValue('date_from')" onChange="(date) => this.onDate('date_from', date)"/></div>
             </label>
             <label class="d-flex align-items-center gap-1">
                 <span t-out="this.data.labels.to"/>
-                <input type="date" class="form-control form-control-sm" t-att-value="this.state.options.date_to"
-                       t-on-change="(ev) => this.onDate('date_to', ev)"/>
+                <div style="width: 9rem;"><DateTimeInput type="'date'" value="this.dateValue('date_to')" onChange="(date) => this.onDate('date_to', date)"/></div>
             </label>
             <select t-if="this.isTrialBalance" class="form-select form-select-sm w-auto"
                     t-on-change="(ev) => this.setOption('group_by', ev.target.value)">

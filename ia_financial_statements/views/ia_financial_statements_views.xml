@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="action_ia_financial_statements" model="ir.actions.client">
+        <field name="name">Financial Statements</field>
+        <field name="tag">ia_financial_statements</field>
+    </record>
+
+    <record id="view_ia_fs_account_map_list" model="ir.ui.view">
+        <field name="name">ia.fs.account.map.list</field>
+        <field name="model">ia.fs.account.map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="account_id"/>
+                <field name="account_type"/>
+                <field name="line"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ia_fs_account_map_search" model="ir.ui.view">
+        <field name="name">ia.fs.account.map.search</field>
+        <field name="model">ia.fs.account.map</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id"/>
+                <field name="line"/>
+                <group>
+                    <filter name="group_line" string="Statement Line" context="{'group_by': 'line'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ia_fs_account_map" model="ir.actions.act_window">
+        <field name="name">Financial Statements Mapping</field>
+        <field name="res_model">ia.fs.account.map</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Map an account to a line of the financial statements</p>
+            <p>Accounts you do not map here follow the default map of the chart of accounts, then their account type. The statements list the accounts placed by their type only.</p>
+        </field>
+    </record>
+
+    <!-- Odoo Community keeps an empty "Statement Reports" folder under Reporting for these. -->
+    <menuitem id="menu_ia_financial_statements" action="action_ia_financial_statements"
+              parent="account.account_reports_legal_statements_menu" sequence="20"
+              groups="account.group_account_readonly"/>
+    <menuitem id="menu_ia_fs_account_map" action="action_ia_fs_account_map"
+              parent="account.account_account_menu" sequence="90"
+              groups="account.group_account_manager"/>
+</odoo>

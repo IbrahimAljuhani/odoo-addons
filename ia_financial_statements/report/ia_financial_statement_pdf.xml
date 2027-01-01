@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="paperformat_ia_financial_statements" model="report.paperformat">
+        <field name="name">Financial Statements (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ia_financial_statements" model="ir.actions.report">
+        <field name="name">Financial Statements</field>
+        <field name="model">ia.financial.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ia_financial_statements.report_ia_financial_statements</field>
+        <field name="paperformat_id" ref="paperformat_ia_financial_statements"/>
+    </record>
+
+    <!-- The five statements, each on its own page, with the header every statement must carry:
+         entity, separate or consolidated, period, currency and rounding level; then the checks. -->
+    <template id="report_ia_financial_statements">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <t t-set="lab" t-value="report['labels']"/>
+                <!-- 1px rows: the statement of financial position (46 rows) fits one A4 page -->
+                <style>.ia_fs_tight td, .ia_fs_tight th { padding: 1px 4px !important; line-height: 1.35; }</style>
+                <t t-set="periods" t-value="['current', 'prior'] if report['options']['comparative'] else ['current']"/>
+                <div t-foreach="report['statements']" t-as="statement" class="page" style="font-size: 13px; page-break-after: always;">
+                    <h4 class="mb-0" t-out="report['company']"/>
+                    <h5 class="mb-0" t-out="statement['title']"/>
+                    <p class="text-muted">
+                        <t t-out="lab['nature']"/> - <t t-out="lab['current']"/> - <t t-out="lab['level']"/>
+                    </p>
+                    <t t-if="statement['key'] == 'equity'">
+                        <table t-foreach="statement['equity']['blocks']" t-as="block" class="table table-sm" style="font-size: 10px;">
+                            <thead>
+                                <tr>
+                                    <th t-out="block['title']"/>
+                                    <th t-foreach="statement['equity']['columns']" t-as="column" class="text-end" t-out="column['label']"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="block['rows']" t-as="row" t-att-style="'font-weight: bold;' if row['total'] else None">
+                                    <td t-out="row['label']"/>
+                                    <td t-foreach="row['fmt']" t-as="value" class="text-end" t-out="value"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                    <table t-else="" class="table table-sm ia_fs_tight">
+                        <thead>
+                            <tr>
+                                <th t-out="lab['line']"/>
+                                <th class="text-center" style="width: 60px;" t-out="lab['note']"/>
+                                <th t-foreach="periods" t-as="p" class="text-end" style="width: 130px;" t-out="lab[p + '_end']"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="statement['rows']" t-as="row"
+                                t-att-style="'font-weight: bold;' if row['kind'] in ('title', 'total') else None">
+                                <td t-out="row['label']"/>
+                                <td/>
+                                <t t-if="row['kind'] != 'title'">
+                                    <td t-foreach="periods" t-as="p" class="text-end"
+                                        t-att-style="'border-top: 1px solid #333;' if row['kind'] == 'total' else None"
+                                        t-out="row['fmt'][p]"/>
+                                </t>
+                                <t t-else="">
+                                    <td t-foreach="periods" t-as="p"/>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="page" style="font-size: 12px;">
+                    <h5 t-out="lab['checks']"/>
+                    <p t-if="not report['checks']" t-out="lab['no_checks']"/>
+                    <div t-foreach="report['checks']" t-as="check" class="mb-2">
+                        <div t-att-style="'color: #b00;' if check['level'] == 'danger' else None" t-out="check['message']"/>
+                        <div t-foreach="check.get('accounts', [])" t-as="account" class="ms-3" t-out="account"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

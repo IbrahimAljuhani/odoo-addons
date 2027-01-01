@@ -27,6 +27,8 @@ msgid "Account type"
 msgstr ""
 
 #. module: ia_account_reports
+#. odoo-javascript
+#: code:addons/ia_account_reports/static/src/report/ia_account_report.js:0
 #: model:ir.module.module,shortdesc:base.module_ia_account_reports
 msgid "Accounting Reports"
 msgstr ""
