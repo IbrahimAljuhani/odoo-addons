@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="paperformat_ia_asset_schedule" model="report.paperformat">
+        <field name="name">Depreciation Schedule (A4 landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ia_asset_schedule" model="ir.actions.report">
+        <field name="name">Depreciation Schedule</field>
+        <field name="model">ia.asset.schedule</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ia_assets.report_ia_asset_schedule</field>
+        <field name="paperformat_id" ref="paperformat_ia_asset_schedule"/>
+    </record>
+
+    <!-- The movement by category (the property, plant and equipment note), then the register.
+         Tables take the whole width of the page. -->
+    <template id="report_ia_asset_schedule">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <t t-set="lab" t-value="report['labels']"/>
+                <style>.ia_as td, .ia_as th { padding: 2px 6px !important; }</style>
+                <div class="page" style="font-size: 13px;">
+                    <h4 class="mb-0" t-out="report['company']"/>
+                    <h5 class="mb-0" t-out="report['title']"/>
+                    <p class="text-muted"><t t-out="report['period']"/> - <t t-out="lab['currency']"/>: <t t-out="report['currency']"/></p>
+
+                    <h6 t-out="lab['movement']"/>
+                    <table class="table table-sm ia_as w-100">
+                        <thead>
+                            <tr>
+                                <th/>
+                                <th t-foreach="report['columns']" t-as="col" class="text-end" t-out="col['name']"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="report['rows']" t-as="row" t-att-class="'fw-bold' if row['title'] or row['total'] else ''">
+                                <td t-out="row['label']"/>
+                                <t t-if="not row['title']">
+                                    <td t-foreach="report['columns']" t-as="col" class="text-end"
+                                        t-att-style="'border-top: 1px solid #000;' if row['total'] else ''"
+                                        t-out="col['fmt'][row['key']]"/>
+                                </t>
+                                <t t-else="">
+                                    <td t-foreach="report['columns']" t-as="col"/>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h6 class="mt-4" t-out="lab['register']" style="page-break-before: always;"/>
+                    <p t-if="not report['register']" t-out="lab['no_data']"/>
+                    <table t-else="" class="table table-sm ia_as w-100">
+                        <thead>
+                            <tr>
+                                <th t-out="lab['asset']"/>
+                                <th t-out="lab['category']"/>
+                                <th t-out="lab['date']"/>
+                                <th class="text-end" t-out="lab['cost']"/>
+                                <th class="text-end" t-out="lab['depreciation']"/>
+                                <th class="text-end" t-out="lab['book_value']"/>
+                                <th t-out="lab['disposal']"/>
+                                <th t-out="lab['purpose']"/>
+                                <th t-out="lab['document']"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="report['register']" t-as="row">
+                                <td><t t-out="row['name']"/><t t-if="row['reference']"> (<t t-out="row['reference']"/>)</t></td>
+                                <td t-out="row['category']"/>
+                                <td t-out="row['date']"/>
+                                <td class="text-end" t-out="row['fmt']['cost']"/>
+                                <td class="text-end" t-out="row['fmt']['depreciation']"/>
+                                <td class="text-end" t-out="row['fmt']['book_value']"/>
+                                <td t-out="row['disposal']"/>
+                                <td t-out="row['purpose']"/>
+                                <td t-out="row['document']"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

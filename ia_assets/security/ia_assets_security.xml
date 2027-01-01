@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_asset_rule_company" model="ir.rule">
+        <field name="name">Fixed assets: multi-company</field>
+        <field name="model_id" ref="model_ia_asset"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_asset_category_rule_company" model="ir.rule">
+        <field name="name">Asset categories: multi-company</field>
+        <field name="model_id" ref="model_ia_asset_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_asset_dispose_rule_company" model="ir.rule">
+        <field name="name">Dispose wizard: multi-company</field>
+        <field name="model_id" ref="model_ia_asset_dispose"/>
+        <field name="domain_force">[('asset_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_asset_setup_rule_company" model="ir.rule">
+        <field name="name">Setup wizard: multi-company</field>
+        <field name="model_id" ref="model_ia_asset_setup"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_asset_schedule_rule_company" model="ir.rule">
+        <field name="name">Depreciation schedule: multi-company</field>
+        <field name="model_id" ref="model_ia_asset_schedule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_asset_setup_line_rule_company" model="ir.rule">
+        <field name="name">Setup wizard lines: multi-company</field>
+        <field name="model_id" ref="model_ia_asset_setup_line"/>
+        <field name="domain_force">[('wizard_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
