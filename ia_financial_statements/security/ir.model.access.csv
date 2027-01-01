@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ia_financial_statement_readonly,ia.financial.statement readonly,model_ia_financial_statement,account.group_account_readonly,1,0,0,0
+access_ia_fs_pdf_readonly,financial statements pdf readonly,model_report_ia_financial_statements_report_ia_financial_statements,account.group_account_readonly,1,0,0,0
+access_ia_fs_account_map_readonly,ia.fs.account.map readonly,model_ia_fs_account_map,account.group_account_readonly,1,0,0,0
+access_ia_fs_account_map_manager,ia.fs.account.map manager,model_ia_fs_account_map,account.group_account_manager,1,1,1,1

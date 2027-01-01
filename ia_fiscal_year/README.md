@@ -2,7 +2,7 @@
 
 **Fiscal years, lock dates and the year-end closing entry for Odoo Community: close a year, move its net income to the retained earnings, lock it, and reopen it if needed.**
 
-[العربية](README.ar.md) · Version `19.0.1.0.0` · License LGPL-3
+[العربية](README.ar.md) · Version `19.0.1.0.1` · License LGPL-3
 
 ## Features
 
@@ -50,7 +50,8 @@ It backs up the database first and rolls back if the install fails.
 
 ## Requirements
 
-- Odoo 19 Community, with `account`. Enterprise has its own fiscal years and closing.
+- Odoo 19 Community, with `account`. It cannot be installed with Odoo Enterprise's Accounting
+  (`account_accountant`), which has its own fiscal years and closing: Odoo refuses the pair.
 - Made for the Saudi market: built and tested with the Saudi chart of accounts (`l10n_sa`), in Arabic and English.
 
 ## Feedback
@@ -60,10 +61,10 @@ This module is made for the Saudi market: we follow up notes and requests from u
 Send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `ia_fiscal_year`
-- the module version: `19.0.1.0.0`
+- the module version: `19.0.1.0.1`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `ia_fiscal_year 19.0.1.0.0 - Odoo 19 Community`
+Example subject: `ia_fiscal_year 19.0.1.0.1 - Odoo 19 Community`
 
 ## Changelog
 

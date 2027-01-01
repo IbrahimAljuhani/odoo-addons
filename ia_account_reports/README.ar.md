@@ -4,7 +4,7 @@
 
 **ميزان المراجعة ودفتر الأستاذ العام على الشاشة وبصيغة PDF وExcel، لـOdoo المجتمعي.**
 
-[English](README.md) · الإصدار `19.0.1.0.0` · الترخيص LGPL-3
+[English](README.md) · الإصدار `19.0.1.0.1` · الترخيص LGPL-3
 
 ## المزايا
 
@@ -50,10 +50,10 @@ sudo odoo-manage addons --instance prod --install ia_account_reports --db mycomp
 أرسل أي ملاحظة على هذا الموديل إلى odoo@ia.sa، واذكر فيها:
 
 - اسم الموديل: `ia_account_reports`
-- إصدار الموديل: `19.0.1.0.0`
+- إصدار الموديل: `19.0.1.0.1`
 - إصدار Odoo ونسخته (المجتمعي أو المؤسسي)
 
-مثال لعنوان الرسالة: `ia_account_reports 19.0.1.0.0 - Odoo 19 Community`
+مثال لعنوان الرسالة: `ia_account_reports 19.0.1.0.1 - Odoo 19 Community`
 
 ## سجل التغييرات
 

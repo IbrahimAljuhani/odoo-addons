@@ -3,6 +3,9 @@
 // Trial Balance and General Ledger screen. The server computes and formats every figure and label
 // (ia.account.report.get_report); this component only lays them out and keeps the filters.
 import { registry } from "@web/core/registry";
+import { _t } from "@web/core/l10n/translation";
+import { DateTimeInput } from "@web/core/datetime/datetime_input";
+import { deserializeDate, serializeDate } from "@web/core/l10n/dates";
 import { KeepLast } from "@web/core/utils/concurrency";
 import { useService } from "@web/core/utils/hooks";
 import { download } from "@web/core/network/download";
@@ -13,7 +16,13 @@ import { Component, onWillStart, useState } from "@odoo/owl";
 
 export class IaAccountReport extends Component {
     static template = "ia_account_reports.Report";
-    static components = { ControlPanel };
+    // a path of its own: the URL then reads /odoo/ia-account-reports?date_from=..., and Odoo hands that state
+    // back as params on a reload (an action id alone reloads the defaults: fs20, 2027-01-01)
+    static path = "ia-account-reports";
+    // the breadcrumb name Odoo gives this screen when it rebuilds the breadcrumbs from the URL (a reload
+    // on a screen opened from here): without it the breadcrumb read "Untitled"
+    static displayName = _t("Accounting Reports");
+    static components = { ControlPanel, DateTimeInput };
     static props = { ...standardActionServiceProps };
 
     setup() {
@@ -84,8 +93,16 @@ export class IaAccountReport extends Component {
         return this.load();
     }
 
-    onDate(name, ev) {
-        return this.setOption(name, ev.target.value || false);
+    /** The options keep the dates as "YYYY-MM-DD"; Odoo's date picker works with luxon dates and shows
+     * them in the date format and digits of the user's language, like every other date in Odoo (the
+     * browser's own date field followed the
+     * device, Arabic-Indic digits even in English). */
+    dateValue(name) {
+        return this.state.options[name] ? deserializeDate(this.state.options[name]) : false;
+    }
+
+    onDate(name, date) {
+        return this.setOption(name, date ? serializeDate(date) : false);
     }
 
     toggleJournal(journalId) {

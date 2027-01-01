@@ -3,7 +3,7 @@
 {
     "name": "Fiscal Years and Year-End Closing",
     "summary": "Fiscal years, lock dates and the year-end closing entry (net income to retained earnings) for Odoo Community",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",
@@ -11,6 +11,8 @@
     "website": "https://odoo.ia.sa/modules/",
     "license": "LGPL-3",
     "depends": ["account"],
+    # Enterprise's Accounting (account_accountant) has its own fiscal years and closing: two of them would clash
+    "excludes": ["account_accountant"],
     "data": [
         "security/ia_fiscal_year_security.xml",
         "security/ir.model.access.csv",

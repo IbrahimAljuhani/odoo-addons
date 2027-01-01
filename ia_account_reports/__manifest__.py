@@ -3,7 +3,7 @@
 {
     "name": "Accounting Reports",
     "summary": "Trial Balance and General Ledger on screen, in PDF and in Excel, for Odoo Community",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Accounting/Accounting",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",

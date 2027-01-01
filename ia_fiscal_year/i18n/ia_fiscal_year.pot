@@ -172,6 +172,12 @@ msgid "Create your first fiscal year"
 msgstr ""
 
 #. module: ia_fiscal_year
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year__currency_id
+#: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_fiscal_year_close__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: ia_fiscal_year
 #: model:ir.model.fields,field_description:ia_fiscal_year.field_ia_lock_dates__current_hard_lock_date
 msgid "Current Hard Lock Date"
 msgstr ""
