@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_asset_dispose_view_form" model="ir.ui.view">
+        <field name="name">ia.asset.dispose.form</field>
+        <field name="model">ia.asset.dispose</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="asset_id" readonly="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="action" widget="radio"/>
+                        <field name="date"/>
+                    </group>
+                    <group>
+                        <field name="book_value"/>
+                        <field name="sale_amount" invisible="action != 'sell'"/>
+                        <field name="gain_account_id" required="1"/>
+                        <field name="loss_account_id" required="1"/>
+                    </group>
+                </group>
+                <group invisible="action != 'sell'">
+                    <field name="invoice_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="sale_line_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <group>
+                    <field name="note" placeholder="e.g. Sold to a used car dealer, stolen, damaged beyond repair"/>
+                </group>
+                <p class="text-muted">
+                    The depreciation is posted up to this date, then one posted entry takes the cost and the accumulated depreciation out and books the gain or the loss.
+</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

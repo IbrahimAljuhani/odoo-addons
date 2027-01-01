@@ -1,0 +1,1295 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ia_assets
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "%(asset)s: depreciation"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "%(asset)s: disposal"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__tax_group__1
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__tax_group__1
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_setup_line__tax_group__1
+msgid "1. Fixed buildings (5%)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__tax_group__2
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__tax_group__2
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_setup_line__tax_group__2
+msgid "2. Movable industrial and agricultural buildings (10%)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__tax_group__3
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__tax_group__3
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_setup_line__tax_group__3
+msgid "3. Factories, machines, equipment, software and vehicles (25%)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__tax_group__4
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__tax_group__4
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_setup_line__tax_group__4
+msgid "4. Geological survey, drilling and field development (20%)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__tax_group__5
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__tax_group__5
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_setup_line__tax_group__5
+msgid "5. All other assets: furniture, aircraft, ships, goodwill (10%)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__split_units
+msgid "A bill line of 3 units creates 3 assets instead of one."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.actions.act_window,help:ia_assets.ia_asset_category_action
+msgid "A category gives its assets their accounts and useful life. Fixed Assets Setup proposes one for each asset account of the chart, with its own accounts."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__create_from_bill
+msgid "A posted vendor bill line booked on the asset account of this category creates an asset."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Accounting"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__depreciated_value
+msgid "Accumulated Depreciation"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Accumulated Depreciation - %s"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__account_depreciation_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__account_depreciation_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__account_depreciation_id
+msgid "Accumulated Depreciation Account"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__acquisition_date
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Acquisition Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__action
+msgid "Action"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_needaction
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__active
+msgid "Active"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Additions"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__analytic_distribution
+msgid "Analytic Distribution"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__analytic_precision
+msgid "Analytic Precision"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset_category.py:0
+msgid "Another category already creates assets from the bills booked on %s. Only one category per account can do it."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__asset_id
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Asset"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Asset '%(asset)s' has depreciation posted after %(date)s. Reset those entries to draft first."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Asset '%(asset)s' needs: %(fields)s."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Asset '%s' cannot be disposed of before its depreciation start."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Asset '%s' has posted entries: it cannot be deleted. Sell or dispose of it instead."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Asset '%s' needs a cost above zero."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__account_asset_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__account_asset_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__account_asset_id
+msgid "Asset Account"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.actions.act_window,name:ia_assets.ia_asset_category_action
+msgid "Asset Categories"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model,name:ia_assets.model_ia_asset_category
+msgid "Asset Category"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_account_move__ia_asset_move_type
+msgid "Asset Entry"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__name
+msgid "Asset Name"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Asset Register"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/account_move.py:0
+#: model:ir.actions.act_window,name:ia_assets.ia_asset_action
+#: model:ir.model.fields,field_description:ia_assets.field_account_move__ia_asset_count
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__asset_count
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.view_move_form_ia_assets
+msgid "Assets"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.actions.act_window,help:ia_assets.ia_asset_action
+msgid "Assets are also created from vendor bills booked on the asset account of a category. Start with Fixed Assets Setup, in the accounting configuration."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_account_move__ia_asset_ids
+msgid "Assets of this Bill"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "At %s"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_attachment_count
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__book_value
+msgid "Book Value"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__book_value
+msgid "Book Value Today"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_dispose_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_schedule_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_setup_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_schedule__category_ids
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup__line_ids
+msgid "Categories"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__category_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__name
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Category"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Charge for the period"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_dispose.py:0
+msgid "Choose the customer invoice and the lines of the sale."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__state__close
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Closed"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__company_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__company_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__company_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_schedule__company_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup__company_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Computer Hardware and Software"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_dispose_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__confirm_from_bill
+msgid "Confirm Them at Once"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__ownership_doc_type__contract
+msgid "Contract"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__original_value
+msgid "Cost"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__selected
+msgid "Create"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__create_from_bill
+msgid "Create Assets from Vendor Bills"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_setup_view_form
+msgid "Create Categories"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.actions.act_window,help:ia_assets.ia_asset_category_action
+msgid "Create the asset categories"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/account_move.py:0
+msgid "Created from the vendor bill %s."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__currency_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Current Values"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__invoice_ids
+msgid "Customer Invoices"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__opening_date
+msgid "Cut-off Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__date
+msgid "Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__opening_date
+msgid "Date of the accumulated depreciation above, usually the last day before the opening balances."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__depreciable_value
+msgid "Depreciable Value"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__duration_mode
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__duration_mode
+msgid "Depreciate By"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__opening_depreciation
+msgid "Depreciated Before Odoo"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__account_move__ia_asset_move_type__depreciation
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Depreciation"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_account_move__ia_asset_depreciation
+msgid "Depreciation Amount"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Depreciation before Odoo"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__depreciated_value
+msgid "Depreciation before Odoo plus the posted depreciation entries."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__account_expense_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__account_expense_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__account_expense_id
+msgid "Depreciation Expense Account"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__tax_group
+msgid "Depreciation group of the Income Tax Law (article 17). Only companies with a non-Saudi partner pay income tax; the yearly tax depreciation table comes in a later version."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.actions.act_window,name:ia_assets.ia_asset_schedule_action
+#: model:ir.actions.report,name:ia_assets.action_report_ia_asset_schedule
+#: model:ir.model,name:ia_assets.model_ia_asset_schedule
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__depreciation_move_ids
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Depreciation Schedule"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model,name:ia_assets.model_report_ia_assets_report_ia_asset_schedule
+msgid "Depreciation Schedule PDF"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__start_date
+msgid "Depreciation Start"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__display_name
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__account_move__ia_asset_move_type__disposal
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Disposal"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__disposal_date
+msgid "Disposal Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__disposal_move_id
+msgid "Disposal Entry"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__disposal_note
+msgid "Disposal Reason"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Disposals"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_dispose__action__scrap
+msgid "Dispose of without a price"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_dispose__action
+msgid "Dispose of without a price: the asset is scrapped, lost or destroyed; its book value is a loss."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Disposed"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Disposed Of"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__distribution_analytic_account_ids
+msgid "Distribution Analytic Account"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__ownership_doc_ref
+msgid "Document Number"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__state__draft
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "e.g. Delivery van"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_form
+msgid "e.g. Motor Vehicles"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_dispose_view_form
+msgid "e.g. Sold to a used car dealer, stolen, damaged beyond repair"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_schedule__date_to
+msgid "End Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__move_ids
+msgid "Entries"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Entries of %s"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Entry"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_schedule_view_form
+msgid "Excel"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model,name:ia_assets.model_ia_asset
+#: model:ir.model.fields,field_description:ia_assets.field_account_move__ia_asset_id
+msgid "Fixed Asset"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.module.module,summary:base.module_ia_assets
+msgid "Fixed asset register, straight-line depreciation posted by Odoo on its date, assets from vendor bills, sale and disposal, and the depreciation schedule in PDF and Excel"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.module.module,shortdesc:base.module_ia_assets
+#: model:ir.ui.menu,name:ia_assets.menu_ia_assets_root
+msgid "Fixed Assets"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.actions.act_window,name:ia_assets.ia_asset_setup_action
+#: model:ir.model,name:ia_assets.model_ia_asset_setup
+msgid "Fixed Assets Setup"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model,name:ia_assets.model_ia_asset_setup_line
+msgid "Fixed Assets Setup Line"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_follower_ids
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_partner_ids
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__opening_depreciation
+msgid "For an asset already in use when the books start in Odoo: its accumulated depreciation on the cut-off date. Odoo then creates entries only after that date."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "From %(from)s to %(to)s"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Furniture and Equipment"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__gain_account_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup__gain_account_id
+#: model:ir.model.fields,field_description:ia_assets.field_res_company__ia_asset_gain_account_id
+msgid "Gain on Sale of Assets"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__disposal_gain
+msgid "Gain or Loss on Disposal"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Give the accumulated depreciation account of '%s', or a code to create it."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Give the cut-off date of the depreciation before Odoo of '%s'."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Give the depreciation expense account of '%s'."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__has_message
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__purpose__resale
+msgid "Held for resale"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Held for Resale"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__id
+msgid "ID"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__message_needaction
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__message_has_error
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Income Tax"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__tax_group
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__tax_group
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__tax_group
+msgid "Income Tax Group"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__taxable_use_percent
+msgid "Income Tax Law, article 17 (k): only the part of an asset used to earn taxable income is depreciated for income tax."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_is_follower
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__journal_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__journal_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Leasehold Improvements"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_schedule__category_ids
+msgid "Leave empty for all the categories."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/account_move.py:0
+msgid "Left in draft: %s"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_account_move__ia_asset_move_type
+msgid "Lets the cash flow statement tell the sale of an asset from its depreciation."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__loss_account_id
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup__loss_account_id
+#: model:ir.model.fields,field_description:ia_assets.field_res_company__ia_asset_loss_account_id
+msgid "Loss on Disposal of Assets"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_has_error
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_ids
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Method"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "Motor Vehicles"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "Movement by Category"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__name
+msgid "Name"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_setup.py:0
+msgid "No asset account of the Saudi chart is left without a category. Add the lines yourself, or create the categories one by one."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "No asset in this period."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup__note
+msgid "Note"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_needaction_counter
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__message_has_error_counter
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__message_needaction_counter
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__message_has_error_counter
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__method_number
+msgid "Number of months over which the assets are depreciated."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__confirm_from_bill
+msgid "Off: the assets created from bills stay in draft, to be checked and confirmed."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__split_units
+msgid "One Asset per Unit"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_setup_view_form
+msgid "One category for each asset account, with its own accumulated depreciation and expense accounts. Untick what you do not need; a missing accumulated depreciation account is created with the code shown."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Only a draft asset can be confirmed."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Only a running asset can be set back to draft."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Only a running asset can be sold or disposed of."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__new_depreciation_code
+msgid "Or Create Account"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__ownership_doc_type__other
+msgid "Other document"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__ownership_doc_type
+msgid "Ownership Document"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__salvage_value
+msgid "Part of the cost that is not depreciated: what the asset is expected to be worth at the end."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_schedule_view_form
+msgid "PDF"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Post on Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__entry_count
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Posted Entries"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__ownership_doc_type__invoice
+msgid "Purchase invoice"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__purpose
+msgid "Purpose"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__note
+msgid "Reason"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__reference
+msgid "Reference"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.actions.act_window,help:ia_assets.ia_asset_action
+msgid "Register a fixed asset"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__state__open
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Running"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__sale_line_ids
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__sale_line_ids
+msgid "Sale Lines"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_dispose__sale_amount
+msgid "Sale Price"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__salvage_value
+msgid "Salvage Value"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Scrapped on %(date)s with a loss of %(amount)s."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_dispose__action__sell
+msgid "Sell"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Sell or Dispose"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model,name:ia_assets.model_ia_asset_dispose
+msgid "Sell or Dispose of an Asset"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__reference
+msgid "Serial number, plate number, tag..."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Set the asset back to draft before changing its value, dates, method or accounts."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Set the gain and loss accounts of the assets first: Accounting > Configuration > Fixed Assets Setup."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Set to Draft"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__method_rate
+msgid "Share of the cost depreciated each year: 25% depreciates over 4 years."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Sold on %(date)s at its book value."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Sold on %(date)s with a gain of %(amount)s."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "Sold on %(date)s with a loss of %(amount)s."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_schedule__date_from
+msgid "Start Date"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__state
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Status"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_setup_line__new_depreciation_code
+msgid "The chart has no accumulated depreciation account for this asset account: one is created with this code."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The cost, salvage value and depreciation of '%s' cannot be negative."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The cut-off date of '%s' cannot be before its depreciation start."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The depreciation before Odoo of '%s' cannot be above its depreciable value."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "The depreciation entries of this asset, posted ones included, will be deleted (cancelled if the company keeps a restrictive audit trail). Continue?"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_dispose_view_form
+msgid "The depreciation is posted up to this date, then one posted entry takes the cost and the accumulated depreciation out and books the gain or the loss."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The entry of %(date)s of asset '%(asset)s' cannot be posted: %(error)s"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__start_date
+msgid "The first month is depreciated from this day: 17/31 of a month for an asset started on 15 January."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_dispose__sale_line_ids
+msgid "The invoice lines that record the sale of this asset."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_schedule_view_form
+msgid "The movement of cost and accumulated depreciation by category (the property, plant and equipment note), then the register of every asset."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_dispose.py:0
+msgid "The sale lines must come from posted customer invoices of the asset's company."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The salvage value of '%s' cannot be above its cost."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+msgid "The start date must be on or before the end date."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The use in taxable income of '%s' must be between 0 and 100%%."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The useful life of '%s' must be at least one month."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset_category.py:0
+msgid "The useful life of category '%s' must be at least one month."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset.py:0
+msgid "The yearly rate of '%s' must be above 0 and at most 100%%."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/ia_asset_category.py:0
+msgid "The yearly rate of category '%s' must be above 0 and at most 100%%."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/models/account_move.py:0
+msgid "These assets of the bill were already sold or disposed of: %s. The disposal is in the books: correct the bill with a credit note instead."
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_dispose.py:0
+msgid "These invoice lines already record the sale of %s."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__ownership_doc_type__deed
+msgid "Title deed"
+msgstr ""
+
+#. module: ia_assets
+#. odoo-python
+#: code:addons/ia_assets/wizard/ia_asset_schedule.py:0
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_list
+msgid "Total"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__taxable_use_percent
+msgid "Use in Taxable Income (%)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__purpose__use
+msgid "Used in the business"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__duration_mode__months
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__duration_mode__months
+msgid "Useful Life"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__method_number
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__method_number
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__method_number
+msgid "Useful Life (Months)"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__bill_id
+msgid "Vendor Bill"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__bill_line_id
+msgid "Vendor Bill Line"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_category_view_form
+msgid "Vendor Bills"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset_category__account_asset_id
+msgid "Where the cost of the assets is booked; vendor bill lines on this account can create the assets."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_res_company__ia_asset_gain_account_id
+msgid "Where the gain is booked when an asset is sold above its book value."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_res_company__ia_asset_loss_account_id
+msgid "Where the loss is booked when an asset is sold below its book value or scrapped."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_search
+msgid "Without Ownership Document"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_setup_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_schedule__xlsx_file
+msgid "Xlsx File"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_schedule__xlsx_name
+msgid "Xlsx Name"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset__duration_mode__rate
+#: model:ir.model.fields.selection,name:ia_assets.selection__ia_asset_category__duration_mode__rate
+msgid "Yearly Rate"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset__method_rate
+#: model:ir.model.fields,field_description:ia_assets.field_ia_asset_category__method_rate
+msgid "Yearly Rate (%)"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Zakat"
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Zakat and Income Tax"
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__ownership_doc_type
+msgid "Zakat and income tax accept the asset when it is registered in the name of the company: title deed for buildings, contract or purchase invoice for the others."
+msgstr ""
+
+#. module: ia_assets
+#: model_terms:ir.ui.view,arch_db:ia_assets.ia_asset_view_form
+msgid "Zakat deducts a fixed asset held for use and registered in the name of the company. Income tax concerns companies with a non-Saudi partner only; its yearly group table comes in a later version."
+msgstr ""
+
+#. module: ia_assets
+#: model:ir.model.fields,help:ia_assets.field_ia_asset__purpose
+msgid "Zakat: a fixed asset is deducted from the zakat base only when it is held for use, not for resale (Zakat Regulations, article 48)."
+msgstr ""

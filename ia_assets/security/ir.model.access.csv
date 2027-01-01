@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ia_asset_readonly,ia.asset readonly,model_ia_asset,account.group_account_readonly,1,0,0,0
+access_ia_asset_user,ia.asset accountant,model_ia_asset,account.group_account_user,1,1,1,1
+access_ia_asset_category_readonly,ia.asset.category readonly,model_ia_asset_category,account.group_account_readonly,1,0,0,0
+access_ia_asset_category_manager,ia.asset.category manager,model_ia_asset_category,account.group_account_manager,1,1,1,1
+access_ia_asset_dispose_user,ia.asset.dispose accountant,model_ia_asset_dispose,account.group_account_user,1,1,1,1
+access_ia_asset_setup_manager,ia.asset.setup manager,model_ia_asset_setup,account.group_account_manager,1,1,1,1
+access_ia_asset_setup_line_manager,ia.asset.setup.line manager,model_ia_asset_setup_line,account.group_account_manager,1,1,1,1
+access_ia_asset_schedule_readonly,ia.asset.schedule readonly,model_ia_asset_schedule,account.group_account_readonly,1,1,1,1
+access_ia_asset_schedule_pdf_readonly,depreciation schedule pdf readonly,model_report_ia_assets_report_ia_asset_schedule,account.group_account_readonly,1,0,0,0

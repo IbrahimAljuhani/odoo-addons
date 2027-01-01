@@ -1,0 +1,131 @@
+<!--
+  Module description page (static/description/index.html), shown in Odoo's Apps and on apps.odoo.com.
+  Made by _tools/description/store_page.py. Rules:
+  - apps.odoo.com keeps only Bootstrap 4 classes and the inline styles color, font-*, margin-*,
+    padding-* and border-*. No background, no flex, no width/height: use row / col-md-* / img-fluid.
+  - Do not set the body text colour: the theme picks it, so the page reads in light and dark.
+  - Every text colour must read on white and on the dark sheet #1F1C26 (3:1 at least, `check` warns).
+  - English is required by the store; Arabic goes next to it.
+  - Only mailto: links (the store drops other external links).
+  - Keep the file ASCII: write non-ASCII characters as HTML entities (apps.odoo.com reads Latin-1).
+-->
+<section class="container" style="font-size:15px">
+  <!-- HERO -->
+  <div class="row" style="padding-bottom:22px;border-bottom:4px solid #9F6F93">
+    <div class="col-12" style="margin-bottom:16px">
+      <img src="icon.png" alt="Fixed Assets" width="88" height="88" style="margin:0 16px 8px 0;border-radius:20px">
+      <span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #9F6F93;border-radius:999px;font-size:13px;font-weight:600;color:#9F6F93">ia_assets</span><span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #9F6F93;border-radius:999px;font-size:13px;font-weight:600;color:#9F6F93">Odoo 19.0</span><span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #9F6F93;border-radius:999px;font-size:13px;font-weight:600;color:#9F6F93">Community only</span><span style="margin:0 6px 6px 0;padding:2px 12px;border:1px solid #9F6F93;border-radius:999px;font-size:13px;font-weight:600;color:#9F6F93">LGPL-3</span>
+    </div>
+    <div class="col-md-6" dir="ltr">
+      <h1 style="font-size:32px;font-weight:700;margin:0 0 10px;color:#9F6F93">Fixed Assets</h1>
+      <p style="font-size:17px;margin:0">An asset register with straight-line depreciation posted by Odoo on its date, assets from vendor bills, sale and disposal with the gain or loss, and the depreciation schedule in PDF and Excel, for Odoo Community</p>
+    </div>
+    <div class="col-md-6" dir="rtl">
+      <h1 style="font-size:32px;font-weight:700;margin:0 0 10px;color:#9F6F93">&#1575;&#1604;&#1571;&#1589;&#1608;&#1604; &#1575;&#1604;&#1579;&#1575;&#1576;&#1578;&#1577;</h1>
+      <p style="font-size:17px;margin:0">&#1587;&#1580;&#1604; &#1571;&#1589;&#1608;&#1604; &#1576;&#1573;&#1607;&#1604;&#1575;&#1603; &#1576;&#1575;&#1604;&#1602;&#1587;&#1591; &#1575;&#1604;&#1579;&#1575;&#1576;&#1578; &#1610;&#1585;&#1581;&#1604;&#1607; Odoo &#1601;&#1610; &#1578;&#1575;&#1585;&#1610;&#1582;&#1607;&#1548; &#1608;&#1571;&#1589;&#1608;&#1604; &#1578;&#1606;&#1588;&#1571; &#1605;&#1606; &#1601;&#1608;&#1575;&#1578;&#1610;&#1585; &#1575;&#1604;&#1605;&#1608;&#1585;&#1583;&#1610;&#1606;&#1548; &#1608;&#1576;&#1610;&#1593; &#1608;&#1575;&#1587;&#1578;&#1576;&#1593;&#1575;&#1583; &#1605;&#1593; &#1575;&#1604;&#1585;&#1576;&#1581; &#1571;&#1608; &#1575;&#1604;&#1582;&#1587;&#1575;&#1585;&#1577;&#1548; &#1608;&#1580;&#1583;&#1608;&#1604; &#1575;&#1604;&#1573;&#1607;&#1604;&#1575;&#1603; &#1601;&#1610; PDF &#1608;Excel&#1548; &#1601;&#1610; Odoo &#1575;&#1604;&#1605;&#1580;&#1578;&#1605;&#1593;&#1610;</p>
+    </div>
+  </div>
+
+  <!-- FEATURES: one card per feature, English on top, Arabic under it -->
+
+  <div class="row" style="margin-top:40px;margin-bottom:16px">
+    <div class="col-md-6" dir="ltr"><div style="font-size:14px;font-weight:600;color:#018C93">Features</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#9F6F93">What it does</h2></div>
+    <div class="col-md-6" dir="rtl"><div style="font-size:14px;font-weight:600;color:#018C93">&#1575;&#1604;&#1582;&#1589;&#1575;&#1574;&#1589;</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#9F6F93">&#1605;&#1575;&#1584;&#1575; &#1610;&#1601;&#1593;&#1604;</h2></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #9F6F93;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#9F6F93">Saudi setup in one step</h3><p style="margin:0">Fixed Assets Setup proposes one category for each asset account of the Saudi chart, each with its own accumulated depreciation and expense accounts and its useful life, and sets the gain and loss accounts of disposals.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#9F6F93">&#1573;&#1593;&#1583;&#1575;&#1583; &#1587;&#1593;&#1608;&#1583;&#1610; &#1576;&#1582;&#1591;&#1608;&#1577; &#1608;&#1575;&#1581;&#1583;&#1577;</h3><p style="margin:0">&#1573;&#1593;&#1583;&#1575;&#1583; &#1575;&#1604;&#1571;&#1589;&#1608;&#1604; &#1575;&#1604;&#1579;&#1575;&#1576;&#1578;&#1577; &#1610;&#1602;&#1578;&#1585;&#1581; &#1601;&#1574;&#1577; &#1604;&#1603;&#1604; &#1581;&#1587;&#1575;&#1576; &#1571;&#1589;&#1608;&#1604; &#1601;&#1610; &#1583;&#1604;&#1610;&#1604; &#1575;&#1604;&#1581;&#1587;&#1575;&#1576;&#1575;&#1578; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;&#1548; &#1604;&#1603;&#1604; &#1601;&#1574;&#1577; &#1581;&#1587;&#1575;&#1576; &#1575;&#1587;&#1578;&#1607;&#1604;&#1575;&#1603; &#1605;&#1578;&#1585;&#1575;&#1603;&#1605; &#1608;&#1581;&#1587;&#1575;&#1576; &#1605;&#1589;&#1585;&#1608;&#1601; &#1582;&#1575;&#1589;&#1575;&#1606; &#1576;&#1607;&#1575; &#1608;&#1593;&#1605;&#1585;&#1607;&#1575; &#1575;&#1604;&#1573;&#1606;&#1578;&#1575;&#1580;&#1610;&#1548; &#1608;&#1610;&#1590;&#1576;&#1591; &#1581;&#1587;&#1575;&#1576;&#1610; &#1585;&#1576;&#1581; &#1575;&#1604;&#1575;&#1587;&#1578;&#1576;&#1593;&#1575;&#1583; &#1608;&#1582;&#1587;&#1575;&#1585;&#1578;&#1607;.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #018C93;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#018C93">Assets from vendor bills</h3><p style="margin:0">A posted bill line on the asset account of a category creates the asset, at the amount before the recoverable VAT, one per line or one per unit. A bill set back to draft takes its assets and their entries with it.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#018C93">&#1575;&#1604;&#1571;&#1589;&#1608;&#1604; &#1605;&#1606; &#1601;&#1608;&#1575;&#1578;&#1610;&#1585; &#1575;&#1604;&#1605;&#1608;&#1585;&#1583;&#1610;&#1606;</h3><p style="margin:0">&#1576;&#1606;&#1583; &#1601;&#1575;&#1578;&#1608;&#1585;&#1577; &#1605;&#1585;&#1581;&#1604; &#1593;&#1604;&#1609; &#1581;&#1587;&#1575;&#1576; &#1575;&#1604;&#1571;&#1589;&#1604; &#1604;&#1601;&#1574;&#1577; &#1605;&#1575; &#1610;&#1606;&#1588;&#1574; &#1575;&#1604;&#1571;&#1589;&#1604;&#1548; &#1576;&#1575;&#1604;&#1602;&#1610;&#1605;&#1577; &#1602;&#1576;&#1604; &#1575;&#1604;&#1590;&#1585;&#1610;&#1576;&#1577; &#1575;&#1604;&#1602;&#1575;&#1576;&#1604;&#1577; &#1604;&#1604;&#1575;&#1587;&#1578;&#1585;&#1583;&#1575;&#1583;&#1548; &#1571;&#1589;&#1604; &#1604;&#1603;&#1604; &#1576;&#1606;&#1583; &#1571;&#1608; &#1604;&#1603;&#1604; &#1608;&#1581;&#1583;&#1577;. &#1608;&#1575;&#1604;&#1601;&#1575;&#1578;&#1608;&#1585;&#1577; &#1575;&#1604;&#1578;&#1610; &#1578;&#1593;&#1575;&#1583; &#1573;&#1604;&#1609; &#1605;&#1587;&#1608;&#1583;&#1577; &#1578;&#1571;&#1582;&#1584; &#1571;&#1589;&#1608;&#1604;&#1607;&#1575; &#1608;&#1602;&#1610;&#1608;&#1583;&#1607;&#1575; &#1605;&#1593;&#1607;&#1575;.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #1A8F77;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#1A8F77">Straight line, posted by Odoo</h3><p style="margin:0">A useful life in months or a yearly rate, with a salvage value; the first month counts its days. One entry per month end: those up to today are posted, the later ones are posted by Odoo itself on their date.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#1A8F77">&#1602;&#1587;&#1591; &#1579;&#1575;&#1576;&#1578; &#1610;&#1585;&#1581;&#1604;&#1607; Odoo</h3><p style="margin:0">&#1593;&#1605;&#1585; &#1573;&#1606;&#1578;&#1575;&#1580;&#1610; &#1576;&#1575;&#1604;&#1571;&#1588;&#1607;&#1585; &#1571;&#1608; &#1606;&#1587;&#1576;&#1577; &#1587;&#1606;&#1608;&#1610;&#1577;&#1548; &#1605;&#1593; &#1602;&#1610;&#1605;&#1577; &#1605;&#1578;&#1576;&#1602;&#1610;&#1577;&#1563; &#1608;&#1575;&#1604;&#1588;&#1607;&#1585; &#1575;&#1604;&#1571;&#1608;&#1604; &#1610;&#1581;&#1587;&#1576; &#1576;&#1571;&#1610;&#1575;&#1605;&#1607;. &#1602;&#1610;&#1583; &#1601;&#1610; &#1570;&#1582;&#1585; &#1603;&#1604; &#1588;&#1607;&#1585;: &#1605;&#1575; &#1581;&#1578;&#1609; &#1575;&#1604;&#1610;&#1608;&#1605; &#1610;&#1585;&#1581;&#1604;&#1548; &#1608;&#1575;&#1604;&#1576;&#1575;&#1602;&#1610; &#1610;&#1585;&#1581;&#1604;&#1607; Odoo &#1606;&#1601;&#1587;&#1607; &#1601;&#1610; &#1578;&#1575;&#1585;&#1610;&#1582;&#1607;.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #9F6F93;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#9F6F93">Sell or dispose</h3><p style="margin:0">Pick the customer invoice lines of the sale, or dispose of the asset without a price. The depreciation is posted up to the day, then one posted entry takes the asset out and books the gain or the loss.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#9F6F93">&#1575;&#1604;&#1576;&#1610;&#1593; &#1608;&#1575;&#1604;&#1575;&#1587;&#1578;&#1576;&#1593;&#1575;&#1583;</h3><p style="margin:0">&#1575;&#1582;&#1578;&#1585; &#1576;&#1606;&#1608;&#1583; &#1601;&#1575;&#1578;&#1608;&#1585;&#1577; &#1575;&#1604;&#1593;&#1605;&#1610;&#1604; &#1604;&#1604;&#1576;&#1610;&#1593;&#1548; &#1571;&#1608; &#1575;&#1587;&#1578;&#1576;&#1593;&#1583; &#1575;&#1604;&#1571;&#1589;&#1604; &#1576;&#1604;&#1575; &#1579;&#1605;&#1606;. &#1610;&#1585;&#1581;&#1604; &#1575;&#1604;&#1573;&#1607;&#1604;&#1575;&#1603; &#1581;&#1578;&#1609; &#1575;&#1604;&#1610;&#1608;&#1605;&#1548; &#1579;&#1605; &#1602;&#1610;&#1583; &#1608;&#1575;&#1581;&#1583; &#1605;&#1585;&#1581;&#1604; &#1610;&#1582;&#1585;&#1580; &#1575;&#1604;&#1571;&#1589;&#1604; &#1608;&#1610;&#1602;&#1610;&#1583; &#1575;&#1604;&#1585;&#1576;&#1581; &#1571;&#1608; &#1575;&#1604;&#1582;&#1587;&#1575;&#1585;&#1577;.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #018C93;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#018C93">Depreciation schedule</h3><p style="margin:0">The property, plant and equipment note in PDF and Excel: cost and accumulated depreciation at the start, additions, disposals and at the end, by category, then the register of every asset.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#018C93">&#1580;&#1583;&#1608;&#1604; &#1575;&#1604;&#1573;&#1607;&#1604;&#1575;&#1603;</h3><p style="margin:0">&#1573;&#1610;&#1590;&#1575;&#1581; &#1575;&#1604;&#1605;&#1605;&#1578;&#1604;&#1603;&#1575;&#1578; &#1608;&#1575;&#1604;&#1570;&#1604;&#1575;&#1578; &#1608;&#1575;&#1604;&#1605;&#1593;&#1583;&#1575;&#1578; &#1601;&#1610; PDF &#1608;Excel: &#1575;&#1604;&#1578;&#1603;&#1604;&#1601;&#1577; &#1608;&#1575;&#1604;&#1575;&#1587;&#1578;&#1607;&#1604;&#1575;&#1603; &#1575;&#1604;&#1605;&#1578;&#1585;&#1575;&#1603;&#1605; &#1601;&#1610; &#1575;&#1604;&#1576;&#1583;&#1575;&#1610;&#1577; &#1608;&#1575;&#1604;&#1573;&#1590;&#1575;&#1601;&#1575;&#1578; &#1608;&#1575;&#1604;&#1575;&#1587;&#1578;&#1576;&#1593;&#1575;&#1583;&#1575;&#1578; &#1608;&#1601;&#1610; &#1575;&#1604;&#1606;&#1607;&#1575;&#1610;&#1577;&#1548; &#1604;&#1603;&#1604; &#1601;&#1574;&#1577;&#1548; &#1579;&#1605; &#1587;&#1580;&#1604; &#1603;&#1604; &#1575;&#1604;&#1571;&#1589;&#1608;&#1604;.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:20px">
+      <div class="h-100" style="padding:18px 20px;border:1px solid #D9CCD6;border-top:4px solid #1A8F77;border-radius:12px">
+        <div dir="ltr"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#1A8F77">Zakat and income tax fields</h3><p style="margin:0">On every asset: its purpose and ownership document, the two conditions for deducting it from the zakat base, and its income tax depreciation group with the share used in taxable income.</p></div>
+        <div dir="rtl" style="margin-top:14px;padding-top:12px;border-top:1px solid #D9CCD6"><h3 style="font-size:17px;font-weight:700;margin:0 0 6px;color:#1A8F77">&#1581;&#1602;&#1608;&#1604; &#1575;&#1604;&#1586;&#1603;&#1575;&#1577; &#1608;&#1590;&#1585;&#1610;&#1576;&#1577; &#1575;&#1604;&#1583;&#1582;&#1604;</h3><p style="margin:0">&#1601;&#1610; &#1603;&#1604; &#1571;&#1589;&#1604;: &#1594;&#1585;&#1590;&#1607; &#1608;&#1608;&#1579;&#1610;&#1602;&#1577; &#1605;&#1604;&#1603;&#1610;&#1578;&#1607;&#1548; &#1608;&#1607;&#1605;&#1575; &#1588;&#1585;&#1591;&#1575; &#1581;&#1587;&#1605;&#1607; &#1605;&#1606; &#1608;&#1593;&#1575;&#1569; &#1575;&#1604;&#1586;&#1603;&#1575;&#1577;&#1548; &#1608;&#1605;&#1580;&#1605;&#1608;&#1593;&#1577; &#1573;&#1607;&#1604;&#1575;&#1603;&#1607; &#1601;&#1610; &#1590;&#1585;&#1610;&#1576;&#1577; &#1575;&#1604;&#1583;&#1582;&#1604; &#1608;&#1606;&#1587;&#1576;&#1577; &#1575;&#1587;&#1578;&#1582;&#1583;&#1575;&#1605;&#1607; &#1601;&#1610; &#1575;&#1604;&#1583;&#1582;&#1604; &#1575;&#1604;&#1582;&#1575;&#1590;&#1593;.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS: full width, the caption under each -->
+
+  <div class="row" style="margin-top:40px;margin-bottom:16px">
+    <div class="col-md-6" dir="ltr"><div style="font-size:14px;font-weight:600;color:#018C93">Screenshots</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#9F6F93">See it in Odoo</h2></div>
+    <div class="col-md-6" dir="rtl"><div style="font-size:14px;font-weight:600;color:#018C93">&#1605;&#1606; &#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577;</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#9F6F93">&#1588;&#1575;&#1607;&#1583;&#1607; &#1601;&#1610; Odoo</h2></div>
+  </div>
+  <div class="row">
+    <div class="col-12" style="margin-bottom:28px">
+      <img src="screenshot_1_asset.png" alt="Asset with its depreciation schedule" class="img-fluid d-block mx-auto" style="border:1px solid #D9CCD6;border-radius:10px">
+      <div class="row" style="margin-top:8px;font-size:14px;color:#797E87">
+        <div class="col-6" dir="ltr">An asset created from a vendor bill, with its values and its monthly depreciation entries</div><div class="col-6" dir="rtl">&#1571;&#1589;&#1604; &#1571;&#1606;&#1588;&#1574; &#1605;&#1606; &#1601;&#1575;&#1578;&#1608;&#1585;&#1577; &#1605;&#1608;&#1585;&#1583;&#1548; &#1576;&#1602;&#1610;&#1605;&#1607; &#1608;&#1602;&#1610;&#1608;&#1583; &#1573;&#1607;&#1604;&#1575;&#1603;&#1607; &#1575;&#1604;&#1588;&#1607;&#1585;&#1610;&#1577;</div>
+      </div>
+    </div>
+    <div class="col-12" style="margin-bottom:28px">
+      <img src="screenshot_2_sale.png" alt="Sell or Dispose" class="img-fluid d-block mx-auto" style="border:1px solid #D9CCD6;border-radius:10px">
+      <div class="row" style="margin-top:8px;font-size:14px;color:#797E87">
+        <div class="col-6" dir="ltr">Selling an asset: the price comes from the customer invoice lines, the gain or loss account is proposed</div><div class="col-6" dir="rtl">&#1576;&#1610;&#1593; &#1571;&#1589;&#1604;: &#1575;&#1604;&#1587;&#1593;&#1585; &#1605;&#1606; &#1576;&#1606;&#1608;&#1583; &#1601;&#1575;&#1578;&#1608;&#1585;&#1577; &#1575;&#1604;&#1593;&#1605;&#1610;&#1604;&#1548; &#1608;&#1581;&#1587;&#1575;&#1576; &#1575;&#1604;&#1585;&#1576;&#1581; &#1571;&#1608; &#1575;&#1604;&#1582;&#1587;&#1575;&#1585;&#1577; &#1605;&#1602;&#1578;&#1585;&#1581;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+
+  <div class="row" style="margin-top:40px;margin-bottom:16px">
+    <div class="col-md-6" dir="ltr"><div style="font-size:14px;font-weight:600;color:#018C93">How to use</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#9F6F93">In three steps</h2></div>
+    <div class="col-md-6" dir="rtl"><div style="font-size:14px;font-weight:600;color:#018C93">&#1603;&#1610;&#1601;&#1610;&#1577; &#1575;&#1604;&#1575;&#1587;&#1578;&#1582;&#1583;&#1575;&#1605;</div><h2 style="font-size:26px;font-weight:700;margin:0;color:#9F6F93">&#1601;&#1610; &#1579;&#1604;&#1575;&#1579; &#1582;&#1591;&#1608;&#1575;&#1578;</h2></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6" dir="ltr" style="margin-bottom:16px">
+      <p style="margin:0 0 10px;padding-left:12px;border-left:3px solid #018C93"><b style="color:#9F6F93">1.</b> Install the module from <b>Apps</b> (it installs <b>ia_account_reports</b> with it), then run <b>Accounting</b> &#8594; <b>Configuration &#8594; Accounting &#8594; Fixed Assets Setup</b>.</p>
+      <p style="margin:0 0 10px;padding-left:12px;border-left:3px solid #018C93"><b style="color:#9F6F93">2.</b> Post a vendor bill on an asset account: the asset is created and running; open it from the bill's <b>Assets</b> button.</p>
+      <p style="margin:0 0 10px;padding-left:12px;border-left:3px solid #018C93"><b style="color:#9F6F93">3.</b> Use <b>Sell or Dispose</b> on the asset when it leaves, and print the <b>Depreciation Schedule</b> from <b>Reporting &#8594; Statement Reports</b> in PDF or Excel.</p>
+    </div>
+    <div class="col-md-6" dir="rtl" style="margin-bottom:16px">
+      <p style="margin:0 0 10px;padding-right:12px;border-right:3px solid #018C93"><b style="color:#9F6F93">&#1633;.</b> &#1579;&#1576;&#1578; &#1575;&#1604;&#1605;&#1608;&#1583;&#1610;&#1608;&#1604; &#1605;&#1606; <b>&#1575;&#1604;&#1578;&#1591;&#1576;&#1610;&#1602;&#1575;&#1578;</b> (&#1610;&#1579;&#1576;&#1578; &#1605;&#1593;&#1607; <b>ia_account_reports</b>)&#1548; &#1579;&#1605; &#1588;&#1594;&#1604; <b>&#1575;&#1604;&#1605;&#1581;&#1575;&#1587;&#1576;&#1577; &#8592; &#1575;&#1604;&#1578;&#1607;&#1610;&#1574;&#1577; &#8592; &#1575;&#1604;&#1605;&#1581;&#1575;&#1587;&#1576;&#1577; &#8592; &#1573;&#1593;&#1583;&#1575;&#1583; &#1575;&#1604;&#1571;&#1589;&#1608;&#1604; &#1575;&#1604;&#1579;&#1575;&#1576;&#1578;&#1577;</b>.</p>
+      <p style="margin:0 0 10px;padding-right:12px;border-right:3px solid #018C93"><b style="color:#9F6F93">&#1634;.</b> &#1585;&#1581;&#1617;&#1604; &#1601;&#1575;&#1578;&#1608;&#1585;&#1577; &#1605;&#1608;&#1585;&#1583; &#1593;&#1604;&#1609; &#1581;&#1587;&#1575;&#1576; &#1571;&#1589;&#1604;: &#1610;&#1606;&#1588;&#1571; &#1575;&#1604;&#1571;&#1589;&#1604; &#1580;&#1575;&#1585;&#1610;&#1575;&#1548; &#1608;&#1578;&#1601;&#1578;&#1581;&#1607; &#1605;&#1606; &#1586;&#1585; <b>&#1571;&#1589;&#1608;&#1604;</b> &#1601;&#1610; &#1575;&#1604;&#1601;&#1575;&#1578;&#1608;&#1585;&#1577;.</p>
+      <p style="margin:0 0 10px;padding-right:12px;border-right:3px solid #018C93"><b style="color:#9F6F93">&#1635;.</b> &#1575;&#1587;&#1578;&#1593;&#1605;&#1604; <b>&#1576;&#1610;&#1593; &#1571;&#1608; &#1575;&#1587;&#1578;&#1576;&#1593;&#1575;&#1583;</b> &#1601;&#1610; &#1575;&#1604;&#1571;&#1589;&#1604; &#1593;&#1606;&#1583; &#1582;&#1585;&#1608;&#1580;&#1607;&#1548; &#1608;&#1575;&#1591;&#1576;&#1593; <b>&#1580;&#1583;&#1608;&#1604; &#1575;&#1604;&#1573;&#1607;&#1604;&#1575;&#1603;</b> &#1605;&#1606; <b>&#1573;&#1593;&#1583;&#1575;&#1583; &#1575;&#1604;&#1578;&#1602;&#1575;&#1585;&#1610;&#1585; &#8592; &#1578;&#1602;&#1575;&#1585;&#1610;&#1585; &#1603;&#1588;&#1601; &#1575;&#1604;&#1581;&#1587;&#1575;&#1576;</b> &#1601;&#1610; PDF &#1571;&#1608; Excel.</p>
+    </div>
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="row" style="margin-top:32px;padding-top:22px;border-top:4px solid #9F6F93">
+    <div class="col-md-6" dir="ltr" style="margin-bottom:12px">
+      <div style="font-size:20px;font-weight:700;color:#9F6F93">Need help?</div>
+      <div>Made for the Saudi market: built and tested with the Saudi chart of accounts, in Arabic and English. Free and open source by Ibrahim Aljuhani. Notes and requests from users in Saudi Arabia are welcome.</div>
+      <div style="margin-top:6px">For any note, write to us with the module name (ia_assets), its version (19.0.1.0.0) and your Odoo version.</div>
+    </div>
+    <div class="col-md-6" dir="rtl" style="margin-bottom:12px">
+      <div style="font-size:20px;font-weight:700;color:#9F6F93">&#1578;&#1581;&#1578;&#1575;&#1580; &#1605;&#1587;&#1575;&#1593;&#1583;&#1577;&#1567;</div>
+      <div>&#1605;&#1608;&#1580;&#1607; &#1604;&#1604;&#1587;&#1608;&#1602; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;: &#1576;&#1606;&#1610; &#1608;&#1575;&#1582;&#1578;&#1576;&#1585; &#1593;&#1604;&#1609; &#1583;&#1604;&#1610;&#1604; &#1575;&#1604;&#1581;&#1587;&#1575;&#1576;&#1575;&#1578; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;&#1548; &#1576;&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577; &#1608;&#1575;&#1604;&#1573;&#1606;&#1580;&#1604;&#1610;&#1586;&#1610;&#1577;. &#1605;&#1608;&#1583;&#1610;&#1608;&#1604; &#1605;&#1580;&#1575;&#1606;&#1610; &#1608;&#1605;&#1601;&#1578;&#1608;&#1581; &#1575;&#1604;&#1605;&#1589;&#1583;&#1585; &#1605;&#1606; &#1573;&#1576;&#1585;&#1575;&#1607;&#1610;&#1605; &#1575;&#1604;&#1580;&#1607;&#1606;&#1610;. &#1605;&#1604;&#1575;&#1581;&#1592;&#1575;&#1578; &#1575;&#1604;&#1605;&#1587;&#1578;&#1582;&#1583;&#1605;&#1610;&#1606; &#1601;&#1610; &#1575;&#1604;&#1587;&#1593;&#1608;&#1583;&#1610;&#1577; &#1608;&#1591;&#1604;&#1576;&#1575;&#1578;&#1607;&#1605; &#1605;&#1585;&#1581;&#1617;&#1576; &#1576;&#1607;&#1575;.</div>
+      <div style="margin-top:6px">&#1604;&#1571;&#1610; &#1605;&#1604;&#1575;&#1581;&#1592;&#1577; &#1585;&#1575;&#1587;&#1604;&#1606;&#1575; &#1576;&#1575;&#1604;&#1576;&#1585;&#1610;&#1583; &#1608;&#1575;&#1584;&#1603;&#1585; &#1575;&#1587;&#1605; &#1575;&#1604;&#1605;&#1608;&#1583;&#1610;&#1608;&#1604; (ia_assets) &#1608;&#1573;&#1589;&#1583;&#1575;&#1585;&#1607; (19.0.1.0.0) &#1608;&#1573;&#1589;&#1583;&#1575;&#1585; Odoo.</div>
+    </div>
+    <div class="col-12 text-center" style="margin-top:8px">
+      <a href="mailto:odoo@ia.sa?subject=ia_assets%2019.0.1.0.0%20-%20Odoo%2019%20Community" style="padding:8px 20px;border:2px solid #9F6F93;border-radius:10px;font-weight:700;color:#9F6F93">odoo@ia.sa</a>
+    </div>
+  </div>
+
+</section>
