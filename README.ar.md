@@ -39,6 +39,7 @@ Odoo Online (النسخة السحابية) فلا تقبل موديلات خا�
 | [currency_sar_symbol](../../tree/18.0/currency_sar_symbol/README.ar.md) | يعرض رمز الريال السعودي الجديد لمبالغ الريال في كل Odoo | ✓ | ✓ | ✓ | ✓ |
 | [ia_account_reports](../../tree/18.0/ia_account_reports/README.ar.md) | ميزان المراجعة ودفتر الأستاذ العام: الشاشة وPDF وExcel (السوق السعودي) | – | ✓ | ✓ | ✓ |
 | [ia_accounting](../../tree/18.0/ia_accounting/README.ar.md) | للنسخة المجتمعية فقط: تطبيق المحاسبة بمستويي «محاسب» و«للقراءة فقط» (السوق السعودي) | – | ✓ | ✓ | ✓ |
+| [ia_financial_statements](../../tree/18.0/ia_financial_statements/README.ar.md) | القوائم المالية الخمس مع فحوص قبل الإيداع: الشاشة وPDF وExcel (السوق السعودي) | – | ✓ | ✓ | ✓ |
 | [ia_fiscal_year](../../tree/18.0/ia_fiscal_year/README.ar.md) | للنسخة المجتمعية فقط: السنوات المالية وقيد الإقفال وإعادة الفتح وتواريخ الإقفال (السوق السعودي) | – | ✓ | ✓ | ✓ |
 | [pos_pager_number](../../tree/18.0/pos_pager_number/README.ar.md) | نقطة البيع: يسجّل رقم جهاز نداء العميل ويطبعه على الفاتورة | ✓ | ✓ | ✓ | ✓ |
 | [sa_vat_return](../../tree/18.0/sa_vat_return/README.ar.md) | إقرار ضريبة القيمة المضافة السعودي: النموذج الرسمي، والتصحيحات، والفحوص، وملفا PDF وExcel | ✓ | ✓ | ✓ | ✓ |
