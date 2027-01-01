@@ -41,6 +41,7 @@ Your version is shown in Odoo under **Settings**, at the bottom of the page.
 | [ia_account_reports](../../tree/18.0/ia_account_reports) | Trial Balance and General Ledger: screen, PDF and Excel (Saudi market) | – | ✓ | ✓ | ✓ |
 | [ia_accounting](../../tree/18.0/ia_accounting) | Community only: the Accounting app with the Bookkeeper and Read-only levels (Saudi market) | – | ✓ | ✓ | ✓ |
 | [ia_financial_statements](../../tree/18.0/ia_financial_statements) | The five financial statements with checks before filing: screen, PDF and Excel (Saudi market) | – | ✓ | ✓ | ✓ |
+| [ia_assets](../../tree/18.0/ia_assets) | Fixed assets: depreciation posted by Odoo, assets from bills, sale and disposal, schedule in PDF and Excel (Community only, Saudi market) | – | ✓ | ✓ | ✓ |
 | [ia_fiscal_year](../../tree/18.0/ia_fiscal_year) | Community only: fiscal years, year-end closing entry, reopening and lock dates (Saudi market) | – | ✓ | ✓ | ✓ |
 | [pos_pager_number](../../tree/18.0/pos_pager_number) | POS: records the guest pager number on the order and prints it on the receipt | ✓ | ✓ | ✓ | ✓ |
 | [sa_vat_return](../../tree/18.0/sa_vat_return) | Saudi ZATCA VAT return: official form, corrections, checks, PDF and Excel | ✓ | ✓ | ✓ | ✓ |
