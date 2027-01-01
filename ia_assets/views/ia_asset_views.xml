@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_asset_view_list" model="ir.ui.view">
+        <field name="name">ia.asset.list</field>
+        <field name="model">ia.asset</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="reference" optional="hide"/>
+                <field name="category_id"/>
+                <field name="acquisition_date"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="original_value" sum="Total"/>
+                <field name="depreciated_value"/>
+                <field name="book_value"/>
+                <field name="purpose" optional="hide"/>
+                <field name="tax_group" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'open'" decoration-muted="state == 'close'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ia_asset_view_form" model="ir.ui.view">
+        <field name="name">ia.asset.form</field>
+        <field name="model">ia.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'" groups="account.group_account_user"/>
+                    <button name="action_dispose" type="object" string="Sell or Dispose"
+                            invisible="state != 'open'" groups="account.group_account_user"/>
+                    <button name="action_set_to_draft" type="object" string="Set to Draft"
+                            invisible="state != 'open'" groups="account.group_account_user"
+                            confirm="The depreciation entries of this asset, posted ones included, will be deleted (cancelled if the company keeps a restrictive audit trail). Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,close"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_entries" type="object" class="oe_stat_button" icon="fa-bars"
+                                invisible="not id">
+                            <field name="entry_count" widget="statinfo" string="Posted Entries"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Disposed" bg_color="text-bg-secondary" invisible="state != 'close'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Delivery van" readonly="state == 'close'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Asset">
+                            <field name="category_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="reference" readonly="state == 'close'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="original_value" readonly="state != 'draft'"/>
+                            <field name="salvage_value" readonly="state != 'draft'"/>
+                            <field name="acquisition_date" readonly="state != 'draft'"/>
+                            <field name="start_date" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Current Values">
+                            <field name="depreciable_value"/>
+                            <field name="depreciated_value"/>
+                            <field name="book_value"/>
+                            <field name="disposal_date" invisible="state != 'close'"/>
+                            <field name="disposal_gain" invisible="state != 'close'"/>
+                            <field name="disposal_move_id" invisible="not disposal_move_id"/>
+                            <field name="bill_id" invisible="not bill_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Depreciation" name="depreciation">
+                            <group>
+                                <group string="Method">
+                                    <field name="duration_mode" widget="radio" readonly="state != 'draft'"/>
+                                    <field name="method_number" invisible="duration_mode != 'months'"
+                                           readonly="state != 'draft'"/>
+                                    <field name="method_rate" invisible="duration_mode != 'rate'"
+                                           readonly="state != 'draft'"/>
+                                    <field name="opening_depreciation" readonly="state != 'draft'"/>
+                                    <field name="opening_date" readonly="state != 'draft'"
+                                           required="opening_depreciation"/>
+                                </group>
+                                <group string="Accounting">
+                                    <field name="account_asset_id" readonly="state != 'draft'" required="1"/>
+                                    <field name="account_depreciation_id" readonly="state != 'draft'" required="1"/>
+                                    <field name="account_expense_id" readonly="state != 'draft'" required="1"/>
+                                    <field name="journal_id" readonly="state != 'draft'" required="1"/>
+                                    <field name="analytic_distribution" widget="analytic_distribution"
+                                           groups="analytic.group_analytic_accounting" readonly="state != 'draft'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Depreciation Schedule" name="board" invisible="state == 'draft'">
+                            <field name="depreciation_move_ids" readonly="1">
+                                <list create="0" delete="0" decoration-muted="state == 'draft'">
+                                    <field name="date"/>
+                                    <field name="name" string="Entry"/>
+                                    <field name="company_currency_id" column_invisible="1"/>
+                                    <field name="ia_asset_depreciation" sum="Total"/>
+                                    <field name="auto_post" string="Post on Date" optional="hide"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'posted'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Zakat and Income Tax" name="saudi">
+                            <group>
+                                <group string="Zakat">
+                                    <field name="purpose" readonly="state == 'close'"/>
+                                    <field name="ownership_doc_type" readonly="state == 'close'"/>
+                                    <field name="ownership_doc_ref" readonly="state == 'close'"/>
+                                </group>
+                                <group string="Income Tax">
+                                    <field name="tax_group" readonly="state == 'close'"/>
+                                    <field name="taxable_use_percent" readonly="state == 'close'"/>
+                                </group>
+                            </group>
+                            <div class="text-muted">
+                                Zakat deducts a fixed asset held for use and registered in the name of the company. Income tax concerns companies with a non-Saudi partner only; its yearly group table comes in a later version.
+</div>
+                        </page>
+                        <page string="Disposal" name="disposal" invisible="state != 'close'">
+                            <group>
+                                <field name="sale_line_ids" widget="many2many_tags"/>
+                                <field name="disposal_note"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ia_asset_view_search" model="ir.ui.view">
+        <field name="name">ia.asset.search</field>
+        <field name="model">ia.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('reference', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <field name="bill_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'close')]"/>
+                <separator/>
+                <filter name="resale" string="Held for Resale" domain="[('purpose', '=', 'resale')]"/>
+                <filter name="no_document" string="Without Ownership Document" domain="[('ownership_doc_type', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_acquisition" string="Acquisition Date" context="{'group_by': 'acquisition_date:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ia_asset_action" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">ia.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_running': 1, 'search_default_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a fixed asset</p>
+            <p>Assets are also created from vendor bills booked on the asset account of a category. Start with Fixed Assets Setup, in the accounting configuration.
+</p>
+        </field>
+    </record>
+
+    <!-- The assets of a vendor bill -->
+    <record id="view_move_form_ia_assets" model="ir.ui.view">
+        <field name="name">account.move.form.ia.assets</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_ia_assets" type="object" class="oe_stat_button" icon="fa-building-o"
+                        invisible="ia_asset_count == 0" groups="account.group_account_readonly">
+                    <field name="ia_asset_count" widget="statinfo" string="Assets"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_asset_setup_view_form" model="ir.ui.view">
+        <field name="name">ia.asset.setup.form</field>
+        <field name="model">ia.asset.setup</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">
+                    One category for each asset account, with its own accumulated depreciation and expense accounts. Untick what you do not need; a missing accumulated depreciation account is created with the code shown.
+</p>
+                <div class="alert alert-info" role="status" invisible="not note">
+                    <field name="note" nolabel="1"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="journal_id"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="gain_account_id"/>
+                        <field name="loss_account_id"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="company_id" column_invisible="1"/>
+                        <field name="selected"/>
+                        <field name="name"/>
+                        <field name="account_asset_id"/>
+                        <field name="account_depreciation_id"/>
+                        <field name="new_depreciation_code" invisible="account_depreciation_id"/>
+                        <field name="account_expense_id"/>
+                        <field name="method_number"/>
+                        <field name="tax_group"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Create Categories" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="ia_asset_setup_action" model="ir.actions.act_window">
+        <field name="name">Fixed Assets Setup</field>
+        <field name="res_model">ia.asset.setup</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

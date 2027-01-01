@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_ia_asset_readonly,ia.asset readonly,ia.asset,account.group_account_readonly,r,
+access_ia_asset_user,ia.asset accountant,ia.asset,account.group_account_user,crud,
+ia_asset_rule_company,Fixed assets: multi-company,ia.asset,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_asset_category_readonly,ia.asset.category readonly,ia.asset.category,account.group_account_readonly,r,
+access_ia_asset_category_manager,ia.asset.category manager,ia.asset.category,account.group_account_manager,crud,
+ia_asset_category_rule_company,Asset categories: multi-company,ia.asset.category,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_asset_dispose_user,ia.asset.dispose accountant,ia.asset.dispose,account.group_account_user,crud,
+ia_asset_dispose_rule_company,Dispose wizard: multi-company,ia.asset.dispose,,crud,"[('asset_id.company_id', 'in', company_ids)]"
+access_ia_asset_setup_manager,ia.asset.setup manager,ia.asset.setup,account.group_account_manager,crud,
+access_ia_asset_setup_line_manager,ia.asset.setup.line manager,ia.asset.setup.line,account.group_account_manager,crud,
+ia_asset_setup_rule_company,Setup wizard: multi-company,ia.asset.setup,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_asset_schedule_readonly,ia.asset.schedule readonly,ia.asset.schedule,account.group_account_readonly,crud,
+ia_asset_schedule_rule_company,Depreciation schedule: multi-company,ia.asset.schedule,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_asset_schedule_pdf_readonly,depreciation schedule pdf readonly,report.ia_assets.report_ia_asset_schedule,account.group_account_readonly,r,
+ia_asset_setup_line_rule_company,Setup wizard lines: multi-company,ia.asset.setup.line,,crud,"[('wizard_id.company_id', 'in', company_ids)]"

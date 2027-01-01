@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_asset_category_view_list" model="ir.ui.view">
+        <field name="name">ia.asset.category.list</field>
+        <field name="model">ia.asset.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="account_asset_id"/>
+                <field name="account_depreciation_id"/>
+                <field name="account_expense_id"/>
+                <field name="duration_mode"/>
+                <field name="method_number" invisible="duration_mode != 'months'"/>
+                <field name="method_rate" invisible="duration_mode != 'rate'"/>
+                <field name="tax_group" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ia_asset_category_view_form" model="ir.ui.view">
+        <field name="name">ia.asset.category.form</field>
+        <field name="model">ia.asset.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_assets" type="object" class="oe_stat_button" icon="fa-building-o"
+                                invisible="not id">
+                            <field name="asset_count" widget="statinfo" string="Assets"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Motor Vehicles"/></h1>
+                    </div>
+                    <group>
+                        <group string="Accounting">
+                            <field name="account_asset_id"/>
+                            <field name="account_depreciation_id"/>
+                            <field name="account_expense_id"/>
+                            <field name="journal_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Depreciation">
+                            <field name="duration_mode" widget="radio"/>
+                            <field name="method_number" invisible="duration_mode != 'months'"/>
+                            <field name="method_rate" invisible="duration_mode != 'rate'"/>
+                            <field name="tax_group"/>
+                        </group>
+                        <group string="Vendor Bills">
+                            <field name="create_from_bill"/>
+                            <field name="confirm_from_bill" invisible="not create_from_bill"/>
+                            <field name="split_units" invisible="not create_from_bill"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ia_asset_category_view_search" model="ir.ui.view">
+        <field name="name">ia.asset.category.search</field>
+        <field name="model">ia.asset.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="account_asset_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ia_asset_category_action" model="ir.actions.act_window">
+        <field name="name">Asset Categories</field>
+        <field name="res_model">ia.asset.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the asset categories</p>
+            <p>A category gives its assets their accounts and useful life. Fixed Assets Setup proposes one for each asset account of the chart, with its own accounts.
+</p>
+        </field>
+    </record>
+</odoo>
