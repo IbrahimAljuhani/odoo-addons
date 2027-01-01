@@ -1,0 +1,946 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ia_financial_statements
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "%(count)s account(s) are placed by their account type only: check them in the mapping."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "%(from)s to %(to)s"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "%(period)s: cash at the end of the statement of cash flows (%(cf)s) differs from the statement of financial position (%(bs)s)."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "%(period)s: total assets (%(assets)s) differ from total equity and liabilities (%(other)s)."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "(Gain) loss on sale of property, plant and equipment"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "(Increase) decrease in inventories"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "(Increase) decrease in trade and other receivables"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+#: model:ir.model.fields,field_description:ia_financial_statements.field_ia_fs_account_map__account_id
+msgid "Account"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Account mapping"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Account type"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Account type: check"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model_terms:ir.actions.act_window,help:ia_financial_statements.action_ia_fs_account_map
+msgid "Accounts you do not map here follow the default map of the chart of accounts, then their account type. The statements list the accounts placed by their type only."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Actual amounts"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Adjustments for non-cash income and expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Advance payments to vendors"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Amortisation of intangible assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Amounts due from customers"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Amounts due to suppliers and vendors"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Amounts in %s"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Amounts in thousands of %s"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Capital"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Capital is zero: map the capital account to the Capital line."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Cash and cash equivalents"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Cash and cash equivalents at the beginning of the period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Cash and cash equivalents at the end of the period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Changes in working capital"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Checks before filing"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Code"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.model.fields,field_description:ia_financial_statements.field_ia_fs_account_map__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Comprehensive income attributable to non-controlling interests"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Comprehensive income attributable to owners of the parent"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Cost of sales"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Current assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Current liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Debt securities, term loans, borrowings and sukuk issued, current"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Debt securities, term loans, borrowings and sukuk issued, non-current"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Default map"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Deferred tax liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Depreciation of property, plant and equipment"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Dividends"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Dividends declared (in retained earnings)"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Dividends paid"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Employee benefit obligations"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Equity"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Equity and liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Equity at the beginning of the period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Equity at the end of the period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Equity attributable to owners of the parent"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Excel"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Finance costs"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#. odoo-javascript
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+#: code:addons/ia_financial_statements/static/src/statement/ia_financial_statements.js:0
+#: model:ir.actions.client,name:ia_financial_statements.action_ia_financial_statements
+#: model:ir.actions.report,name:ia_financial_statements.action_report_ia_financial_statements
+#: model:ir.model,name:ia_financial_statements.model_ia_financial_statement
+#: model:ir.module.module,shortdesc:base.module_ia_financial_statements
+#: model:ir.ui.menu,name:ia_financial_statements.menu_ia_financial_statements
+msgid "Financial Statements"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.model,name:ia_financial_statements.model_ia_fs_account_map
+msgid "Financial Statements Account Mapping"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.actions.act_window,name:ia_financial_statements.action_ia_fs_account_map
+#: model:ir.ui.menu,name:ia_financial_statements.menu_ia_fs_account_map
+msgid "Financial Statements Mapping"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.model,name:ia_financial_statements.model_report_ia_financial_statements_report_ia_financial_statements
+msgid "Financial Statements PDF"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "From"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Gains (losses) on disposals of investment properties"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Gains (losses) on disposals of investments"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Gains (losses) on remeasurements of defined benefit plans"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Gains (losses) on revaluation of property, plant and equipment"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "General and administrative expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "General Ledger"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Gross profit (loss)"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Impairment loss"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Income and expense accounts (not yet closed)"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Income tax"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Increase (decrease) in trade and other payables"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Intangible assets other than goodwill"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Inventories"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Investment properties"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Investments accounted for using the equity method"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Investments at fair value through profit or loss"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Line"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model_terms:ir.actions.act_window,help:ia_financial_statements.action_ia_fs_account_map
+msgid "Map an account to a line of the financial statements"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Net cash from (used in) financing activities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Net cash from (used in) investing activities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Net cash from (used in) operating activities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Net increase (decrease) in cash and cash equivalents"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "No problem found."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "No sales or revenue in the period: the filing platform expects a value."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Non-controlling interests"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Non-current assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Non-current liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Non-current receivables"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Note"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other changes in equity"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other components of equity"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other comprehensive income"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other current assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other current liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other income"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other inflows (outflows) of cash, financing activities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other inflows (outflows) of cash, investing activities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other non-cash items"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other non-current assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Other non-current liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Outstanding Receipts/Payments"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "PDF"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Placed by"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Posted entries only"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Prior period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Proceeds from debt securities, loans, sukuk and murabaha"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Proceeds from issuing shares"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Proceeds from sale of property, plant and equipment"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Profit (loss) attributable to non-controlling interests"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Profit (loss) attributable to owners of the parent"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Profit (loss) before zakat and income tax"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Profit (loss) for the period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Profit before expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Property, plant and equipment"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Purchase of property, plant and equipment"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Repayment of debt securities, loans, sukuk and murabaha"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Retained earnings (accumulated losses)"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Rounding"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Sales / revenue"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Selling and distribution expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Separate financial statements"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Share of profit (loss) of associates"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.model.fields,field_description:ia_financial_statements.field_ia_fs_account_map__line
+#: model_terms:ir.ui.view,arch_db:ia_financial_statements.view_ia_fs_account_map_search
+msgid "Statement Line"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Statement of Cash Flows"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Statement of Changes in Equity"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Statement of Financial Position"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.module.module,summary:base.module_ia_financial_statements
+msgid "Statement of financial position, profit or loss, other comprehensive income, cash flows and changes in equity, with checks before filing, in PDF and Excel"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Statement of Other Comprehensive Income"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Statement of Profit or Loss"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Statutory reserve"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Taxes payable"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_fs_account_map.py:0
+msgid "The account %s is a balance sheet account: map it to a line of the statement of financial position, other comprehensive income or dividends."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_fs_account_map.py:0
+msgid "The account %s is an income or expense account: map it to a line of the statement of profit or loss."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "The date %s is not valid."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "The prior period has no journal items. If these are the first statements since the company was founded, untick the prior period."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "The start date must be on or before the end date."
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Thousands"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "To"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total comprehensive income for the period"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total current assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total current liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total equity"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total equity and liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total expenses"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total increase (decrease) in equity"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total non-current assets"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Total non-current liabilities"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Transfer to (from) the statutory reserve"
+msgstr ""
+
+#. module: ia_financial_statements
+#: model:ir.model.fields,field_description:ia_financial_statements.field_ia_fs_account_map__account_type
+msgid "Type"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Your mapping"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Zakat"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/statement_lines.py:0
+msgid "Zakat payable"
+msgstr ""
+
+#. module: ia_financial_statements
+#. odoo-python
+#: code:addons/ia_financial_statements/models/ia_financial_statement.py:0
+msgid "Zakat payable has a balance but the period has no zakat expense: check that the zakat expense account is mapped to the Zakat line."
+msgstr ""

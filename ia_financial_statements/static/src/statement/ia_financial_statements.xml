@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates xml:space="preserve">
+
+    <t t-name="ia_financial_statements.Statements">
+        <div class="o_action ia_financial_statements">
+            <ControlPanel>
+                <t t-set-slot="control-panel-buttons">
+                    <t t-if="this.data">
+                        <button class="btn btn-primary" t-on-click="() => this.printPdf()" t-out="this.data.labels.pdf"/>
+                        <button class="btn btn-secondary ms-1" t-on-click="() => this.exportXlsx()" t-out="this.data.labels.xlsx"/>
+                        <button class="btn btn-secondary ms-1" t-on-click="() => this.openMapping()" t-out="this.data.labels.mapping"/>
+                    </t>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <t t-if="this.data" t-call="ia_financial_statements.Filters"/>
+                </t>
+            </ControlPanel>
+            <div class="o_content p-3" t-if="this.data">
+                <ul class="nav nav-tabs mb-3">
+                    <li t-foreach="this.data.statements" t-as="s" t-key="s.key" class="nav-item">
+                        <a href="#" t-att-class="'nav-link' + (s.key === this.state.options.statement ? ' active' : '')"
+                           t-on-click.prevent="() => this.showStatement(s.key)" t-out="s.title"/>
+                    </li>
+                </ul>
+                <div class="mb-2">
+                    <h4 class="mb-0"><t t-out="this.statement.title"/> · <t t-out="this.data.company"/></h4>
+                    <div class="text-muted small">
+                        <t t-out="this.data.labels.nature"/> · <t t-out="this.data.labels.current"/> ·
+                        <t t-out="this.data.labels.level"/>
+                    </div>
+                </div>
+                <t t-call="ia_financial_statements.Checks"/>
+                <t t-if="this.statement.key === 'equity'" t-call="ia_financial_statements.Equity"/>
+                <t t-else="" t-call="ia_financial_statements.Lines"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ia_financial_statements.Filters">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <label class="d-flex align-items-center gap-1">
+                <span t-out="this.data.labels.from"/>
+                <div style="width: 9rem;"><DateTimeInput type="'date'" value="this.dateValue('date_from')" onChange="(date) => this.onDate('date_from', date)"/></div>
+            </label>
+            <label class="d-flex align-items-center gap-1">
+                <span t-out="this.data.labels.to"/>
+                <div style="width: 9rem;"><DateTimeInput type="'date'" value="this.dateValue('date_to')" onChange="(date) => this.onDate('date_to', date)"/></div>
+            </label>
+            <label class="d-flex align-items-center gap-1 text-nowrap">
+                <span t-out="this.data.labels.rounding"/>
+                <select class="form-select form-select-sm w-auto" t-on-change="(ev) => this.setOption('rounding', ev.target.value)">
+                    <option value="units" t-att-selected="this.state.options.rounding === 'units'" t-out="this.data.labels.units"/>
+                    <option value="thousands" t-att-selected="this.state.options.rounding === 'thousands'" t-out="this.data.labels.thousands"/>
+                </select>
+            </label>
+            <label class="d-flex align-items-center gap-1 text-nowrap">
+                <input type="checkbox" t-att-checked="this.state.options.comparative"
+                       t-on-change="(ev) => this.setOption('comparative', ev.target.checked)"/>
+                <span t-out="this.data.labels.comparative"/>
+            </label>
+            <label class="d-flex align-items-center gap-1 text-nowrap">
+                <input type="checkbox" t-att-checked="this.state.options.posted_only"
+                       t-on-change="(ev) => this.setOption('posted_only', ev.target.checked)"/>
+                <span t-out="this.data.labels.posted_only"/>
+            </label>
+        </div>
+    </t>
+
+    <t t-name="ia_financial_statements.Checks">
+        <details class="mb-3" t-att-open="this.data.checks.some((c) => c.level === 'danger')">
+            <summary class="fw-bold">
+                <t t-out="this.data.labels.checks"/> (<t t-out="this.data.checks.length"/>)
+            </summary>
+            <div t-if="!this.data.checks.length" class="text-success small mt-1" t-out="this.data.labels.no_checks"/>
+            <div t-foreach="this.data.checks" t-as="check" t-key="check_index"
+                 t-att-class="'alert py-2 mt-1 mb-1 alert-' + check.level" role="alert">
+                <div t-out="check.message"/>
+                <div t-foreach="check.accounts || []" t-as="account" t-key="account_index" class="small ms-3" t-out="account"/>
+            </div>
+        </details>
+    </t>
+
+    <t t-name="ia_financial_statements.Lines">
+        <table class="table table-sm table-hover o_list_table" style="max-width: 1000px;">
+            <thead>
+                <tr>
+                    <th t-out="this.data.labels.line"/>
+                    <th class="text-center d-none d-md-table-cell" style="width: 70px;" t-out="this.data.labels.note"/>
+                    <th t-foreach="this.periods" t-as="p" t-key="p" class="text-end text-nowrap ps-3" style="width: 1%;"
+                        t-out="this.data.labels[p + '_end']"/>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="this.statement.rows" t-as="row" t-key="row.code">
+                    <tr t-att-class="(row.kind === 'title' || row.kind === 'total' ? 'fw-bold ' : '') + (row.accounts.length ? 'cursor-pointer' : '')"
+                        t-on-click="() => this.toggleLine(row)">
+                        <td>
+                            <i t-if="row.accounts.length" class="oi me-1" role="img" aria-hidden="true" t-att-data-icon="this.state.unfolded[row.code] ? 'arrow_drop_down' : 'chevron_forward'"/>
+                            <t t-out="row.label"/>
+                        </td>
+                        <td class="d-none d-md-table-cell"/>
+                        <t t-if="row.kind !== 'title'">
+                            <td t-foreach="this.periods" t-as="p" t-key="p" class="text-end text-nowrap"
+                                t-att-style="row.kind === 'total' ? 'border-top: 1px solid #333;' : ''" t-out="row.fmt[p]"/>
+                        </t>
+                        <t t-else="">
+                            <td t-foreach="this.periods" t-as="p" t-key="p"/>
+                        </t>
+                    </tr>
+                    <t t-if="this.state.unfolded[row.code]">
+                        <tr t-foreach="row.accounts" t-as="account" t-key="account_index" class="small text-muted">
+                            <td class="ps-4">
+                                <a t-if="account.account_id" href="#" t-on-click.prevent="() => this.openLedger(account)">
+                                    <t t-out="account.code"/> <t t-out="account.name"/>
+                                </a>
+                                <t t-else="" t-out="account.name"/>
+                                <span t-att-class="'badge ms-2 ' + (account.source === 'check' ? 'text-bg-warning' : 'text-bg-light')"
+                                      t-out="account.source_label"/>
+                            </td>
+                            <td class="d-none d-md-table-cell"/>
+                            <td t-foreach="this.periods" t-as="p" t-key="p" class="text-end text-nowrap" t-out="account.fmt[p]"/>
+                        </tr>
+                    </t>
+                </t>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="ia_financial_statements.Equity">
+        <div class="table-responsive">
+            <table t-foreach="this.statement.equity.blocks" t-as="block" t-key="block.period" class="table table-sm mb-4">
+                <thead>
+                    <tr>
+                        <th t-out="block.title"/>
+                        <th t-foreach="this.statement.equity.columns" t-as="column" t-key="column.code" class="text-end" t-out="column.label"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="block.rows" t-as="row" t-key="row.key" t-att-class="row.total ? 'fw-bold' : ''">
+                        <td t-out="row.label"/>
+                        <td t-foreach="row.fmt" t-as="value" t-key="value_index" class="text-end" t-out="value"/>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

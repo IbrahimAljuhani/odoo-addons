@@ -2,7 +2,7 @@
 
 **Trial Balance and General Ledger on screen, in PDF and in Excel, for Odoo Community.**
 
-[العربية](README.ar.md) · Version `20.0.1.0.0` · License LGPL-3
+[العربية](README.ar.md) · Version `20.0.1.0.1` · License LGPL-3
 
 ## Features
 
@@ -51,10 +51,10 @@ This module is made for the Saudi market: we follow up notes and requests from u
 Send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `ia_account_reports`
-- the module version: `20.0.1.0.0`
+- the module version: `20.0.1.0.1`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `ia_account_reports 20.0.1.0.0 - Odoo 20 Community`
+Example subject: `ia_account_reports 20.0.1.0.1 - Odoo 20 Community`
 
 ## Changelog
 

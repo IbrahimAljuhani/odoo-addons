@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_ia_financial_statement_readonly,ia.financial.statement readonly,ia.financial.statement,account.group_account_readonly,r,
+access_ia_fs_pdf_readonly,financial statements pdf readonly,report.ia_financial_statements.report_ia_financial_statements,account.group_account_readonly,r,
+access_ia_fs_account_map_readonly,ia.fs.account.map readonly,ia.fs.account.map,account.group_account_readonly,r,
+access_ia_fs_account_map_manager,ia.fs.account.map manager,ia.fs.account.map,account.group_account_manager,crud,
+ia_fs_account_map_company_rule,Financial statements mapping company rule,ia.fs.account.map,,crud,"[('company_id', 'in', company_ids)]"
