@@ -45,7 +45,7 @@ Your version is shown in Odoo under **Settings**, at the bottom of the page.
 | [ia_fiscal_year](../../tree/18.0/ia_fiscal_year) | Community only: fiscal years, year-end closing entry, reopening and lock dates (Saudi market) | – | ✓ | ✓ | ✓ |
 | [pos_pager_number](../../tree/18.0/pos_pager_number) | POS: records the guest pager number on the order and prints it on the receipt | ✓ | ✓ | ✓ | ✓ |
 | [sa_vat_return](../../tree/18.0/sa_vat_return) | Saudi ZATCA VAT return: official form, corrections, checks, PDF and Excel | ✓ | ✓ | ✓ | ✓ |
-| [sa_wht_return](../../tree/18.0/sa_wht_return) | Saudi ZATCA withholding tax return: the ZATCA form with its 13 types, and Odoo's 8 lines, in the month of payment, payments annex, checks, PDF and Excel | ✓ | ✓ | ✓ | ✓ |
+| [sa_wht_return](../../tree/18.0/sa_wht_return) | Saudi ZATCA withholding tax return: the ZATCA form with its 13 types, the reconciliation with Odoo's 8 lines, in the month of payment, payments annex, checks, PDF and Excel | ✓ | ✓ | ✓ | ✓ |
 | [web_modern_ui](../../tree/18.0/web_modern_ui) | Community only: full-screen home menu, branded navbar, dark mode and a language switch | ✓ | ✓ | ✓ | ✓ |
 
 `–` means the module is not available for that Odoo version yet.
