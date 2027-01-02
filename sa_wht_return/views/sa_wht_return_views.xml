@@ -84,8 +84,28 @@
                                 </group>
                             </group>
                         </page>
-                        <page string="Odoo Lines" name="return">
-                            <p class="text-muted mb-2">The 8 lines of Odoo's withholding tax report, to reconcile with the books.</p>
+                        <page string="Payments" name="payments">
+                            <p class="text-muted mb-2">Every payment to a supplier with withholding in this month, as ZATCA asks for it: supplier, country, type of payment, amount paid and tax.</p>
+                            <field name="item_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="date"/>
+                                    <field name="partner_id"/>
+                                    <field name="country_id"/>
+                                    <field name="portal_type"/>
+                                    <field name="code" optional="hide"/>
+                                    <field name="kind" optional="show"/>
+                                    <field name="rate" optional="hide"/>
+                                    <field name="documents" optional="show"/>
+                                    <field name="move_id" optional="hide"/>
+                                    <field name="base" sum="Total"/>
+                                    <field name="tax" string="Tax" sum="Total"/>
+                                    <button name="action_open_move" type="object" icon="fa-search" title="Journal entry"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reconciliation with Odoo" name="return">
+                            <p class="text-muted mb-2">The same payments in the 8 lines of Odoo's withholding tax report, to reconcile with the books. It is not a second return: its total tax equals the ZATCA form's, and the PDF has only the ZATCA form.</p>
                             <field name="line_ids" nolabel="1" readonly="1">
                                 <list create="0" delete="0">
                                     <field name="currency_id" column_invisible="1"/>
@@ -109,26 +129,6 @@
                                     <field name="deducted_tax"/>
                                 </group>
                             </group>
-                        </page>
-                        <page string="Payments" name="payments">
-                            <p class="text-muted mb-2">Every payment to a supplier with withholding in this month, as ZATCA asks for it: supplier, country, type of payment, amount paid and tax.</p>
-                            <field name="item_ids" readonly="1">
-                                <list create="0" delete="0">
-                                    <field name="currency_id" column_invisible="1"/>
-                                    <field name="date"/>
-                                    <field name="partner_id"/>
-                                    <field name="country_id"/>
-                                    <field name="portal_type"/>
-                                    <field name="code" optional="hide"/>
-                                    <field name="kind" optional="show"/>
-                                    <field name="rate" optional="hide"/>
-                                    <field name="documents" optional="show"/>
-                                    <field name="move_id" optional="hide"/>
-                                    <field name="base" sum="Total"/>
-                                    <field name="tax" string="Tax" sum="Total"/>
-                                    <button name="action_open_move" type="object" icon="fa-search" title="Journal entry"/>
-                                </list>
-                            </field>
                         </page>
                     </notebook>
                 </sheet>
