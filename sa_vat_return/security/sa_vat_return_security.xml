@@ -46,4 +46,9 @@
         <field name="model_id" ref="model_sa_vat_return_ai_export"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="sa_vat_return_settings_rule_company" model="ir.rule">
+        <field name="name">Saudi VAT Return settings window: multi-company</field>
+        <field name="model_id" ref="model_sa_vat_return_settings"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

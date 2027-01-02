@@ -13,3 +13,5 @@ access_sa_vat_return_settings_log_readonly,sa.vat.return.settings.log readonly,m
 access_sa_vat_return_settings_log_settings,sa.vat.return.settings.log settings,model_sa_vat_return_settings_log,group_sa_vat_settings,1,0,0,0
 access_sa_vat_return_ai_export_manager,sa.vat.return.ai.export manager,model_sa_vat_return_ai_export,account.group_account_manager,1,1,1,0
 access_sa_vat_return_ai_export_settings,sa.vat.return.ai.export settings,model_sa_vat_return_ai_export,group_sa_vat_settings,1,1,1,0
+access_sa_vat_return_settings_manager,sa.vat.return.settings manager,model_sa_vat_return_settings,account.group_account_manager,1,1,1,0
+access_sa_vat_return_settings_settings,sa.vat.return.settings settings,model_sa_vat_return_settings,group_sa_vat_settings,1,1,1,0
