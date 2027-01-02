@@ -112,30 +112,6 @@
                             </table>
                             </div>
                         </t>
-                        <h4 style="margin-top: 22px;">Odoo Lines</h4>
-                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-                            <thead>
-                                <tr>
-                                    <th t-att-style="head">Type of payment</th>
-                                    <th t-att-style="head_num">Rate (%)</th>
-                                    <th t-att-style="head_num">Amount paid (SAR)</th>
-                                    <th t-att-style="head_num">Tax withheld (SAR)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr t-foreach="doc.line_ids" t-as="line">
-                                    <td t-att-style="cell"><span t-field="line.code"/></td>
-                                    <td t-att-style="num"><span t-out="'%g' % line.rate"/></td>
-                                    <td t-att-style="num"><span t-out="doc._fmt_amount(line.base)"/></td>
-                                    <td t-att-style="num"><span t-out="doc._fmt_amount(line.tax)"/></td>
-                                </tr>
-                                <tr>
-                                    <td t-att-style="cell + total" colspan="2">9. Total</td>
-                                    <td t-att-style="num + total"><span t-out="doc._fmt_amount(doc.total_base)"/></td>
-                                    <td t-att-style="num + total"><span t-out="doc._fmt_amount(doc.total_tax)"/></td>
-                                </tr>
-                            </tbody>
-                        </table>
                     </div>
                 </t>
             </t>

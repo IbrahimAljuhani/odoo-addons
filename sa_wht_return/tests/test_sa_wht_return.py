@@ -264,7 +264,34 @@ class TestSaWhtReturn(AccountTestInvoicingCommon):
         content = jan._xlsx_content()
         with zipfile.ZipFile(io.BytesIO(content)) as book:
             names = book.namelist()
-        self.assertEqual(len([n for n in names if n.startswith("xl/worksheets/sheet")]), 6)
+        self.assertEqual(len([n for n in names if n.startswith("xl/worksheets/sheet")]), 6)  # sheets: see test_pdf_has_only_the_zatca_form
+
+    def test_pdf_has_only_the_zatca_form(self):
+        """The PDF is what is kept with the filing: the ZATCA form and its schedules, never Odoo's 8 lines
+        (1.1.1: they read as a second return). The Excel file keeps them, as a reconciliation sheet after
+        the payments."""
+        self._pay(self._bill(10000.0, "2026-01-05", self.rent_gross), "2026-01-06")
+        jan = self._return("2026-01-01")
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "sa_wht_return.action_report_sa_wht_return", jan.ids)[0].decode()
+        self.assertIn("ZATCA Form", html)
+        self.assertIn("Schedule:", html)
+        self.assertNotIn("Odoo Lines", html)
+        self.assertNotIn("9. Total", html)
+        with zipfile.ZipFile(io.BytesIO(jan._xlsx_content())) as book:
+            workbook = book.read("xl/workbook.xml").decode()
+        order = [workbook.index(f'name="{name}"') for name in (
+            "ZATCA Form", "Schedules", "Payments", "Reconciliation with Odoo", "Journal items", "Checks")]
+        self.assertEqual(order, sorted(order))
+
+    def test_check_form_and_odoo_totals_agree(self):
+        self._pay(self._bill(10000.0, "2026-01-05", self.rent_gross), "2026-01-06")
+        jan = self._return("2026-01-01")
+        self.assertFalse([m for m in jan._get_checks() if "differs from the total" in m])
+        self._line(jan, "1").gross_tax += 0.01   # a rounding halala: no check
+        self.assertFalse([m for m in jan._get_checks() if "differs from the total" in m])
+        self._line(jan, "1").gross_tax += 10.0   # as if a line had been computed from other entries
+        self.assertTrue([m for m in jan._get_checks() if "differs from the total" in m])
 
     # ------------------------------------------------------------------ reminders
     def test_cron_creates_next_month_and_reminds(self):
