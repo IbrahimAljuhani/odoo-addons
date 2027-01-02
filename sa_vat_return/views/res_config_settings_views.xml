@@ -67,11 +67,13 @@
         <field name="model">sa.vat.return.check.level</field>
         <field name="arch" type="xml">
             <list editable="bottom" create="false" delete="false">
+                <field name="applies" column_invisible="1"/>
                 <field name="code" readonly="1"/>
-                <field name="level" decoration-danger="level == 'block'"
+                <field name="level" readonly="not applies" decoration-danger="level == 'block'"
                        decoration-warning="level == 'warning'" decoration-muted="level == 'off'"/>
                 <field name="default_level" optional="show"/>
                 <field name="reason" placeholder="Required when a check is made weaker"/>
+                <field name="note" class="text-muted"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
@@ -109,4 +111,60 @@
             </form>
         </field>
     </record>
+
+    <!-- Accounting > Configuration: the same settings for accounting managers, who cannot open
+         Odoo's Settings page (Settings administrators only). -->
+    <record id="sa_vat_return_settings_view_form" model="ir.ui.view">
+        <field name="name">sa.vat.return.settings.form</field>
+        <field name="model">sa.vat.return.settings</field>
+        <field name="arch" type="xml">
+            <form string="Saudi VAT Return Settings">
+                <!-- company_id with no group: sa_vat_can_manage depends on it, and Odoo 17/18 compute it at
+                     the first onchange only when company_id is in the view for this user -->
+                <field name="company_id" invisible="1"/>
+                <field name="sa_vat_can_manage" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="sa_vat_can_manage">Read-only: only the group “Saudi VAT Return: manage settings” changes these settings.</div>
+                <group>
+                    <group string="Corrections (box 14)">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="sa_vat_correction_limit" readonly="not sa_vat_can_manage"/>
+                        <field name="sa_vat_correction_basis" readonly="not sa_vat_can_manage" required="1"/>
+                    </group>
+                    <group string="The return">
+                        <field name="sa_vat_carry_forward" widget="radio" readonly="not sa_vat_can_manage" required="1"/>
+                        <field name="sa_vat_negative_style" widget="radio" options="{'horizontal': true}"
+                               readonly="not sa_vat_can_manage" required="1"/>
+                    </group>
+                </group>
+                <div class="d-flex flex-column align-items-start">
+                    <button name="action_sa_vat_check_levels" type="object" string="Checks before filing"
+                            icon="oi-arrow-right" class="btn-link"/>
+                    <button name="action_sa_vat_settings_log" type="object" string="Change log"
+                            icon="oi-arrow-right" class="btn-link"/>
+                    <button name="action_sa_vat_restore_defaults" type="object" string="Restore defaults"
+                            icon="fa-undo" class="btn-link" invisible="not sa_vat_can_manage"
+                            confirm="Restore the default settings and check levels of the VAT return for this company? The change is logged."/>
+                    <button name="action_sa_vat_settings_guide" type="object" string="Settings guide"
+                            icon="fa-book" class="btn-link"/>
+                    <button name="action_sa_vat_ai_export" type="object" string="Copy for an AI assistant"
+                            icon="fa-clipboard" class="btn-link"/>
+                </div>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"
+                            invisible="not sa_vat_can_manage"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="sa_vat_return_settings_action" model="ir.actions.act_window">
+        <field name="name">Saudi VAT Return Settings</field>
+        <field name="res_model">sa.vat.return.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_sa_vat_return_settings" action="sa_vat_return_settings_action"
+              parent="account.account_account_menu" sequence="3" groups="account.group_account_manager"/>
 </odoo>

@@ -28,6 +28,12 @@ msgstr "يوجد %(count)s من فواتير العملاء بتاريخ داخ�
 
 #. module: sa_vat_return
 #. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "%(when)s: %(setting)s, from %(old)s to %(new)s"
+msgstr "%(when)s: %(setting)s، من %(old)s إلى %(new)s"
+
+#. module: sa_vat_return
+#. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "%s draft journal entries are dated in this period and are not in the return."
 msgstr "يوجد %s من قيود اليومية في حالة مسودة بتاريخ داخل هذه الفترة، وهي غير محسوبة في الإقرار."
@@ -43,6 +49,12 @@ msgstr "يوجد %s من عناصر اليومية بالوسم 14(T) أو 15(T)
 #: code:addons/sa_vat_return/models/res_company.py:0
 msgid "(changed from the default)"
 msgstr "(مغير عن الافتراضي)"
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "(reason: %s)"
+msgstr "(السبب: %s)"
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_line__box__1
@@ -255,6 +267,11 @@ msgid "Any date in the tax period where the error was made."
 msgstr "أي تاريخ داخل الفترة الضريبية التي وقع فيها الخطأ."
 
 #. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__applies
+msgid "Applies"
+msgstr "ينطبق"
+
+#. module: sa_vat_return
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "April"
@@ -264,8 +281,9 @@ msgstr "أبريل"
 #: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_correction_limit
 #: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_correction_limit
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__sa_vat_correction_limit
-msgid "Article 63: corrections of a filed return below this amount go in box 14 of the next return; from it, the original return is amended. SAR 15,000 by default."
-msgstr "المادة 63: تصحيحات الإقرار المقدم الأقل من هذا المبلغ تدرج في البند 14 من الإقرار التالي، ومن هذا المبلغ فأكثر يعدل الإقرار الأصلي. الافتراضي 15,000 ريال."
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_settings__sa_vat_correction_limit
+msgid "Article 63: corrections of a filed return below this amount go in box 14 of the next return; from it, the original return is amended. SAR 15,000 by default. Zero: no limit, every correction goes in box 14."
+msgstr "المادة 63: تصحيحات الإقرار المقدم الأقل من هذا المبلغ تدرج في البند 14 من الإقرار التالي، ومن هذا المبلغ فأكثر يعدل الإقرار الأصلي. الافتراضي 15,000 ريال. والصفر يعني بلا حد: كل تصحيح يدرج في البند 14."
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_attachment_count
@@ -284,8 +302,8 @@ msgid "Before"
 msgstr "قبل"
 
 #. module: sa_vat_return
-#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__block
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__default_level__block
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__block
 msgid "Blocking"
 msgstr "مانع"
 
@@ -348,11 +366,13 @@ msgstr "عملاء منشآت بلا رقم ضريبي في البند 1: %s. ي
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_can_manage
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__sa_vat_can_manage
 msgid "Can manage VAT return settings"
 msgstr "يدير إعدادات الإقرار"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Change log"
 msgstr "سجل التغييرات"
 
@@ -373,14 +393,14 @@ msgstr "التغييرات والإعدادات الافتراضية"
 
 #. module: sa_vat_return
 #. odoo-python
-#: code:addons/sa_vat_return/models/res_config_settings.py:0
+#: code:addons/sa_vat_return/models/sa_vat_return_settings.py:0
 msgid "Changes to the VAT return settings"
 msgstr "تغييرات إعدادات الإقرار"
 
 #. module: sa_vat_return
 #. odoo-python
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__code
 #: code:addons/sa_vat_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__code
 msgid "Check"
 msgstr "الفحص"
 
@@ -399,9 +419,16 @@ msgstr "الفحوصات"
 
 #. module: sa_vat_return
 #. odoo-python
-#: code:addons/sa_vat_return/models/res_config_settings.py:0
-#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "Checks are not run on a filed return."
+msgstr "لا تجرى الفحوص على إقرار مقدّم."
+
+#. module: sa_vat_return
+#. odoo-python
 #: code:addons/sa_vat_return/models/res_company.py:0
+#: code:addons/sa_vat_return/models/sa_vat_return_settings.py:0
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Checks before filing"
 msgstr "الفحوص قبل التقديم"
 
@@ -417,6 +444,7 @@ msgstr "اختر الفترة: تقرأ بنود نموذج الهيئة من ق
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_ai_export_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Close"
 msgstr "إغلاق"
 
@@ -430,10 +458,11 @@ msgstr "العمود"
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__company_id
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__company_id
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__company_id
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__company_id
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__company_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -450,8 +479,9 @@ msgstr "نسخ"
 
 #. module: sa_vat_return
 #. odoo-python
-#: code:addons/sa_vat_return/models/res_config_settings.py:0
+#: code:addons/sa_vat_return/models/sa_vat_return_settings.py:0
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Copy for an AI assistant"
 msgstr "نسخ للمساعد الذكي"
 
@@ -470,6 +500,7 @@ msgstr "التصحيح %(name)s: لا يجوز بعد الآن تصحيح ضري
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_correction_limit
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_correction_limit
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__sa_vat_correction_limit
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__sa_vat_correction_limit
 msgid "Correction limit"
 msgstr "حد التصحيح"
 
@@ -482,8 +513,9 @@ msgstr "التصحيحات"
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
-#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
 msgid "Corrections (box 14)"
 msgstr "التصحيحات (البند 14)"
 
@@ -527,6 +559,28 @@ msgid "Create your first VAT return"
 msgstr "أنشئ أول إقرار ضريبي"
 
 #. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__create_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__create_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__create_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__create_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__create_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__create_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__create_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__create_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__create_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__create_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__create_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__create_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__credit_note_origin
 msgid "Credit notes without their original invoice"
 msgstr "إشعارات دائنة دون فاتورتها الأصلية"
@@ -551,6 +605,11 @@ msgid "Customer"
 msgstr "العميل"
 
 #. module: sa_vat_return
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__late_invoices
+msgid "Customer invoices of a filed period booked in this one"
+msgstr "فواتير عملاء من فترة مقدمة مسجلة في هذه الفترة"
+
+#. module: sa_vat_return
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__date
@@ -565,8 +624,8 @@ msgstr "ديسمبر"
 
 #. module: sa_vat_return
 #. odoo-python
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__default_level
 #: code:addons/sa_vat_return/models/res_company.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__default_level
 msgid "Default"
 msgstr "الافتراضي"
 
@@ -592,8 +651,21 @@ msgstr "الاتجاه"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__display_name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_mixin__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "Does not apply: the e-invoicing module (l10n_sa_edi) is not installed."
+msgstr "لا ينطبق: موديل الفوترة الإلكترونية (l10n_sa_edi) غير مثبت."
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__state__draft
@@ -626,6 +698,8 @@ msgstr "تاريخ الانتهاء"
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_carry_forward__manual
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_config_settings__sa_vat_carry_forward__manual
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_settings__sa_vat_carry_forward__manual
 msgid "Entered by hand"
 msgstr "يدويا"
 
@@ -695,12 +769,15 @@ msgstr "أيقونة من Font awesome مثال: fa-tasks"
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_carry_forward__auto
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_config_settings__sa_vat_carry_forward__auto
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_settings__sa_vat_carry_forward__auto
 msgid "From the previous return"
 msgstr "من الإقرار السابق"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_carry_forward
 #: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_carry_forward
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_settings__sa_vat_carry_forward
 msgid "From the previous return: a new return starts with the previous one's net VAT claimed (negative box 16). By hand: box 15 starts at zero, e.g. when credits are refunded rather than carried forward."
 msgstr "من الإقرار السابق: يبدأ الإقرار الجديد بصافي الضريبة المطالب بها في الإقرار السابق (البند 16 السالب). يدويا: يبدأ البند 15 بصفر، مثلا عند استرداد الرصيد بدلا من ترحيله."
 
@@ -744,6 +821,7 @@ msgstr "له عمود ضريبة"
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_negative_style
 #: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_negative_style
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_settings__sa_vat_negative_style
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
 msgid "How negative amounts are written in the PDF and the Excel file of the return."
 msgstr "طريقة كتابة المبالغ السالبة في ملف PDF وملف Excel للإقرار."
@@ -755,11 +833,6 @@ msgid "I use the Saudi VAT Return module in Odoo. Below are my company's setting
 msgstr "أستخدم موديل إقرار ضريبة القيمة المضافة في Odoo، وهذه إعدادات شركتي فيه. ساعدني في فهمها وهل تناسب منشأتي. أنت تساعد، والقرار لمحاسبي. دليل الإعدادات يشرح كل إعداد وقيمته الافتراضية:"
 
 #. module: sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__id
-msgid "ID"
-msgstr "المعرف"
-
-#. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
@@ -768,6 +841,18 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_mixin__id
+msgid "ID"
+msgstr "المعرف"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__message_needaction
@@ -818,11 +903,6 @@ msgstr "فواتير لم تعتمد أو لم يبلغ عنها لدى الهي
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "Invoices not yet cleared or reported to ZATCA (e-invoicing): %s."
 msgstr "فواتير لم تعتمدها الهيئة أو لم يبلغ عنها بعد (الفوترة الإلكترونية): %s."
-
-#. module: sa_vat_return
-#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__code__late_invoices
-msgid "Customer invoices of a filed period booked in this one"
-msgstr "فواتير عملاء من فترة مقدمة مسجلة في هذه الفترة"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__message_is_follower
@@ -877,10 +957,32 @@ msgid "Label"
 msgstr "بطاقة عنوان"
 
 #. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__write_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__write_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__write_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__write_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__write_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__write_uid
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__write_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_ai_export__write_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__write_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__write_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__write_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__write_date
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: sa_vat_return
 #. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
 #: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__level
-#: code:addons/sa_vat_return/models/res_company.py:0
 msgid "Level"
 msgstr "المستوى"
 
@@ -888,6 +990,7 @@ msgstr "المستوى"
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_correction_basis
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_correction_basis
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__sa_vat_correction_basis
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__sa_vat_correction_basis
 msgid "Limit applies to"
 msgstr "يطبق الحد على"
 
@@ -967,12 +1070,16 @@ msgstr "الاسم"
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_negative_style
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_negative_style
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__sa_vat_negative_style
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
 msgid "Negative amounts"
 msgstr "المبالغ السالبة"
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_correction_basis__net
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_config_settings__sa_vat_correction_basis__net
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__sa_vat_correction_basis__net
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_settings__sa_vat_correction_basis__net
 msgid "Net"
 msgstr "صافي الاتجاهين"
 
@@ -983,15 +1090,15 @@ msgid "Net VAT"
 msgstr "صافي الضريبة"
 
 #. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__new_value
+msgid "New value key"
+msgstr "مفتاح القيمة الجديدة"
+
+#. module: sa_vat_return
 #. odoo-python
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "New VAT Return"
 msgstr "إقرار ضريبي جديد"
-
-#. module: sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__new_value
-msgid "New value key"
-msgstr "مفتاح القيمة الجديدة"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__activity_date_deadline
@@ -1010,9 +1117,9 @@ msgstr "نوع النشاط التالي"
 
 #. module: sa_vat_return
 #. odoo-python
-#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
-msgid "Checks are not run on a filed return."
-msgstr "لا تجرى الفحوص على إقرار مقدّم."
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "no"
+msgstr "لا"
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1024,6 +1131,11 @@ msgstr "لا توجد ملاحظات."
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
 msgid "No journal entry with taxes can be posted in this period anymore. Continue?"
 msgstr "لن يمكن بعد الآن ترحيل أي قيد فيه ضريبة داخل هذه الفترة. هل تريد المتابعة؟"
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__note
+msgid "Note"
+msgstr "الملاحظات"
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1064,8 +1176,8 @@ msgid "October"
 msgstr "أكتوبر"
 
 #. module: sa_vat_return
-#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__off
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__default_level__off
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__off
 msgid "Off"
 msgstr "معطل"
 
@@ -1079,6 +1191,12 @@ msgstr "مفتاح القيمة السابقة"
 #: code:addons/sa_vat_return/models/sa_vat_return.py:0
 msgid "Only a draft VAT return can be updated from the books."
 msgstr "لا يحدّث من الدفاتر إلا إقرار بحالة مسودة."
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return.py:0
+msgid "Only accounting managers can lock the taxes of a period."
+msgstr "لا يقفل ضرائب الفترة إلا مدير المحاسبة."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1105,6 +1223,9 @@ msgstr "الشريك"
 
 #. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__res_company__sa_vat_correction_basis__direction
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__res_config_settings__sa_vat_correction_basis__direction
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return__sa_vat_correction_basis__direction
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_settings__sa_vat_correction_basis__direction
 msgid "Per direction"
 msgstr "كل اتجاه على حدة"
 
@@ -1112,6 +1233,7 @@ msgstr "كل اتجاه على حدة"
 #: model:ir.model.fields,help:sa_vat_return.field_res_company__sa_vat_correction_basis
 #: model:ir.model.fields,help:sa_vat_return.field_res_config_settings__sa_vat_correction_basis
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__sa_vat_correction_basis
+#: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return_settings__sa_vat_correction_basis
 msgid "Per direction: underpaid and overpaid corrections are each compared with the limit. Net: their difference is."
 msgstr "كل اتجاه: تقارن تصحيحات الضريبة المدفوعة بالنقص والمدفوعة بالزيادة بالحد كل منهما على حدة. الصافي: يقارن الفرق بينهما."
 
@@ -1162,17 +1284,18 @@ msgstr "ربع سنوي"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Read-only: only the group “Saudi VAT Return: manage settings” changes these settings."
 msgstr "للقراءة فقط: لا يغير هذه الإعدادات إلا أعضاء مجموعة «إقرار ضريبة القيمة المضافة: إدارة الإعدادات»."
 
 #. module: sa_vat_return
 #. odoo-python
-#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__name
-#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__reason
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__reason
 #: code:addons/sa_vat_return/models/res_company.py:0
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__reason
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__name
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings_log__reason
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
 msgid "Reason"
 msgstr "السبب"
 
@@ -1186,18 +1309,6 @@ msgstr "يتلقى التذكير بتقديم الإقرار قبل تاريخ 
 #: code:addons/sa_vat_return/models/res_company.py:0
 msgid "Recent changes, oldest first"
 msgstr "آخر التغييرات، الأقدم أولا"
-
-#. module: sa_vat_return
-#. odoo-python
-#: code:addons/sa_vat_return/models/res_company.py:0
-msgid "%(when)s: %(setting)s, from %(old)s to %(new)s"
-msgstr "%(when)s: %(setting)s، من %(old)s إلى %(new)s"
-
-#. module: sa_vat_return
-#. odoo-python
-#: code:addons/sa_vat_return/models/res_company.py:0
-msgid "(reason: %s)"
-msgstr "(السبب: %s)"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_check_level_view_list
@@ -1226,11 +1337,13 @@ msgstr "المستخدم المسؤول"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Restore defaults"
 msgstr "استعادة الإعدادات الافتراضية"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Restore the default settings and check levels of the VAT return for this company? The change is logged."
 msgstr "استعادة الإعدادات الافتراضية ومستويات الفحوص للإقرار في هذه الشركة؟ سيسجل التغيير."
 
@@ -1292,8 +1405,9 @@ msgstr "مبيعات لمواطنين دون رقم هوية العميل"
 
 #. module: sa_vat_return
 #: model:ir.model,name:sa_vat_return.model_sa_vat_return
-#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
 #: model:ir.module.category,name:sa_vat_return.module_category_sa_vat_return
+#: model:ir.module.module,shortdesc:base.module_sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
 msgid "Saudi VAT Return"
 msgstr "إقرار ضريبة القيمة المضافة (السعودية)"
 
@@ -1313,9 +1427,17 @@ msgid "Saudi VAT Return Correction (box 14)"
 msgstr "تصحيح في إقرار ضريبة القيمة المضافة (البند 14)"
 
 #. module: sa_vat_return
-#: model:ir.model,name:sa_vat_return.model_sa_vat_return_settings_log
-msgid "Saudi VAT Return Settings Log"
-msgstr "سجل تغييرات إعدادات إقرار ضريبة القيمة المضافة"
+#: model:ir.actions.act_window,name:sa_vat_return.sa_vat_return_settings_action
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_settings
+#: model:ir.ui.menu,name:sa_vat_return.menu_sa_vat_return_settings
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
+msgid "Saudi VAT Return Settings"
+msgstr "إعدادات إقرار ضريبة القيمة المضافة (السعودية)"
+
+#. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_settings_mixin
+msgid "Saudi VAT Return settings buttons"
+msgstr "أزرار إعدادات إقرار ضريبة القيمة المضافة (السعودية)"
 
 #. module: sa_vat_return
 #: model:ir.model,name:sa_vat_return.model_sa_vat_return_ai_export
@@ -1323,9 +1445,19 @@ msgid "Saudi VAT Return settings for an AI assistant"
 msgstr "إعدادات إقرار ضريبة القيمة المضافة للمساعد الذكي"
 
 #. module: sa_vat_return
+#: model:ir.model,name:sa_vat_return.model_sa_vat_return_settings_log
+msgid "Saudi VAT Return Settings Log"
+msgstr "سجل تغييرات إعدادات إقرار ضريبة القيمة المضافة"
+
+#. module: sa_vat_return
 #: model:ir.actions.server,name:sa_vat_return.ir_cron_sa_vat_return_reminders_ir_actions_server
 msgid "Saudi VAT Return: next return and reminders"
 msgstr "إقرار ضريبة القيمة المضافة (السعودية): الإقرار التالي والتذكيرات"
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
+msgid "Save"
+msgstr "حفظ"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__section
@@ -1339,8 +1471,8 @@ msgid "September"
 msgstr "سبتمبر"
 
 #. module: sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__sequence
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_check_level__sequence
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__sequence
 msgid "Sequence"
 msgstr "تسلسل"
 
@@ -1362,6 +1494,7 @@ msgstr "الإعدادات"
 
 #. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
 msgid "Settings guide"
 msgstr "دليل الإعدادات"
 
@@ -1429,9 +1562,26 @@ msgid "The books changed after the figures were read, in box(es) %s. Update from
 msgstr "تغيرت الدفاتر بعد قراءة الأرقام في البند (البنود) %s. حدّث الإقرار من الدفاتر (أعده إلى مسودة أولا إن تمت مراجعته)."
 
 #. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "The correction limit cannot be negative. Zero means no limit."
+msgstr "لا يمكن أن يكون حد التصحيح سالبا. والصفر يعني بلا حد."
+
+#. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__date_due
 msgid "The last day of the month following the period."
 msgstr "آخر يوم من الشهر التالي لنهاية الفترة."
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_settings_view_form
+msgid "The return"
+msgstr "الإقرار"
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_settings.py:0
+msgid "The VAT return settings are saved."
+msgstr "تم حفظ إعدادات إقرار ضريبة القيمة المضافة."
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1454,24 +1604,24 @@ msgid "Total"
 msgstr "الإجمالي"
 
 #. module: sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box12_vat
-msgid "Total purchases VAT"
-msgstr "إجمالي ضريبة المشتريات"
-
-#. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box12_adjustment
 msgid "Total purchases adjustment"
 msgstr "إجمالي تعديلات المشتريات"
 
 #. module: sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box6_vat
-msgid "Total sales VAT"
-msgstr "إجمالي ضريبة المبيعات"
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box12_vat
+msgid "Total purchases VAT"
+msgstr "إجمالي ضريبة المشتريات"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box6_adjustment
 msgid "Total sales adjustment"
 msgstr "إجمالي تعديلات المبيعات"
+
+#. module: sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return__box6_vat
+msgid "Total sales VAT"
+msgstr "إجمالي ضريبة المبيعات"
 
 #. module: sa_vat_return
 #: model:ir.model.fields,help:sa_vat_return.field_sa_vat_return__activity_exception_decoration
@@ -1529,30 +1679,6 @@ msgid "VAT Amount"
 msgstr "مبلغ ضريبة القيمة المضافة"
 
 #. module: sa_vat_return
-#. odoo-python
-#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
-msgid "VAT Number"
-msgstr "رقم ضريبة القيمة المضافة"
-
-#. module: sa_vat_return
-#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
-msgid "VAT Number:"
-msgstr "رقم ضريبة القيمة المضافة:"
-
-#. module: sa_vat_return
-#: model:ir.actions.report,name:sa_vat_return.action_report_sa_vat_return
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__return_id
-#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__return_id
-msgid "VAT Return"
-msgstr "إقرار ضريبة القيمة المضافة"
-
-#. module: sa_vat_return
-#: model:ir.actions.act_window,name:sa_vat_return.sa_vat_return_action
-#: model:ir.ui.menu,name:sa_vat_return.menu_sa_vat_return
-msgid "VAT Returns (Saudi Arabia)"
-msgstr "إقرارات ضريبة القيمة المضافة (السعودية)"
-
-#. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__vat_form_unadjusted
 msgid "VAT before adjustment"
 msgstr "الضريبة قبل التعديل"
@@ -1565,6 +1691,7 @@ msgstr "الضريبة المرحّلة"
 #. module: sa_vat_return
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_company__sa_vat_carry_forward
 #: model:ir.model.fields,field_description:sa_vat_return.field_res_config_settings__sa_vat_carry_forward
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_settings__sa_vat_carry_forward
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.res_config_settings_view_form
 msgid "VAT credit carried forward (box 15)"
 msgstr "الضريبة المرحّلة (البند 15)"
@@ -1591,6 +1718,17 @@ msgid "VAT in the books differs from the form's 15%"
 msgstr "ضريبة الدفاتر تختلف عن 15% في النموذج"
 
 #. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
+msgid "VAT Number"
+msgstr "رقم ضريبة القيمة المضافة"
+
+#. module: sa_vat_return
+#: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
+msgid "VAT Number:"
+msgstr "رقم ضريبة القيمة المضافة:"
+
+#. module: sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.report_sa_vat_return
 #: model_terms:ir.ui.view,arch_db:sa_vat_return.sa_vat_return_view_form
 msgid "VAT on purchases"
@@ -1608,6 +1746,19 @@ msgid "VAT overpaid (reduces the VAT due)"
 msgstr "ضريبة مدفوعة بالزيادة (تخصم من المستحق)"
 
 #. module: sa_vat_return
+#: model:ir.actions.report,name:sa_vat_return.action_report_sa_vat_return
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_correction__return_id
+#: model:ir.model.fields,field_description:sa_vat_return.field_sa_vat_return_line__return_id
+msgid "VAT Return"
+msgstr "إقرار ضريبة القيمة المضافة"
+
+#. module: sa_vat_return
+#: model:ir.actions.act_window,name:sa_vat_return.sa_vat_return_action
+#: model:ir.ui.menu,name:sa_vat_return.menu_sa_vat_return
+msgid "VAT Returns (Saudi Arabia)"
+msgstr "إقرارات ضريبة القيمة المضافة (السعودية)"
+
+#. module: sa_vat_return
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_correction__direction__under
 msgid "VAT underpaid (adds to the VAT due)"
 msgstr "ضريبة مدفوعة بالنقص (تضاف إلى المستحق)"
@@ -1619,8 +1770,8 @@ msgid "Vendor"
 msgstr "المورد"
 
 #. module: sa_vat_return
-#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__warning
 #: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__default_level__warning
+#: model:ir.model.fields.selection,name:sa_vat_return.selection__sa_vat_return_check_level__level__warning
 msgid "Warning"
 msgstr "تحذير"
 
@@ -1630,6 +1781,12 @@ msgstr "تحذير"
 #: code:addons/sa_vat_return/models/sa_vat_return_xlsx.py:0
 msgid "Warning:"
 msgstr "تحذير:"
+
+#. module: sa_vat_return
+#. odoo-python
+#: code:addons/sa_vat_return/models/res_company.py:0
+msgid "yes"
+msgstr "نعم"
 
 #. module: sa_vat_return
 #. odoo-python
@@ -1644,13 +1801,6 @@ msgid "ZATCA Reference:"
 msgstr "مرجع الهيئة:"
 
 #. module: sa_vat_return
-#. odoo-python
-#: code:addons/sa_vat_return/models/res_company.py:0
-msgid "no"
-msgstr "لا"
-
-#. module: sa_vat_return
-#. odoo-python
-#: code:addons/sa_vat_return/models/res_company.py:0
-msgid "yes"
-msgstr "نعم"
+#: model:ir.module.module,summary:base.module_sa_vat_return
+msgid "ZATCA VAT return for Saudi companies: the official form, corrections, checks, PDF and Excel"
+msgstr "إقرار ضريبة القيمة المضافة للشركات السعودية وفق نموذج ZATCA: النموذج الرسمي والتصحيحات والفحوص وملفا PDF وExcel"

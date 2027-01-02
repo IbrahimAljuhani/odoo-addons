@@ -1,7 +1,7 @@
 # Copyright 2026 Ibrahim Aljuhani <odoo@ia.sa>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .boxes import CHECK_DEFAULT_LEVEL, CHECK_SELECTION, CORRECTION_LIMIT, LEVEL_SELECTION
 
@@ -15,6 +15,22 @@ COMPANY_DEFAULTS = {
 }
 LEVEL_RANK = {"off": 0, "warning": 1, "block": 2}
 
+# The settings fields, shared by the company and the settings window of accounting managers
+# (sa.vat.return.settings).
+LIMIT_HELP = ("Article 63: corrections of a filed return below this amount go in box 14 of the next "
+              "return; from it, the original return is amended. SAR 15,000 by default. Zero: no limit, "
+              "every correction goes in box 14.")
+BASIS_SELECTION = [("direction", "Per direction"), ("net", "Net")]
+BASIS_HELP = ("Per direction: underpaid and overpaid corrections are each compared with the limit. "
+              "Net: their difference is.")
+CARRY_SELECTION = [("auto", "From the previous return"), ("manual", "Entered by hand")]
+CARRY_HELP = ("From the previous return: a new return starts with the previous one's net VAT "
+              "claimed (negative box 16). By hand: box 15 starts at zero, e.g. when credits are "
+              "refunded rather than carried forward.")
+# The left-to-right mark keeps the minus before the number in Arabic (right-to-left) screens.
+NEGATIVE_SELECTION = [("minus", "\u200e-1,200.00"), ("parentheses", "(1,200.00)")]
+NEGATIVE_HELP = "How negative amounts are written in the PDF and the Excel file of the return."
+
 
 def _check_settings_right(env):
     if not env.su and not env.user.has_group(SETTINGS_GROUP):
@@ -26,26 +42,21 @@ class ResCompany(models.Model):
     _inherit = "res.company"
 
     sa_vat_correction_limit = fields.Float(
-        string="Correction limit", default=CORRECTION_LIMIT,
-        help="Article 63: corrections of a filed return below this amount go in box 14 of the next "
-             "return; from it, the original return is amended. SAR 15,000 by default.")
+        string="Correction limit", default=CORRECTION_LIMIT, help=LIMIT_HELP)
     sa_vat_correction_basis = fields.Selection(
-        [("direction", "Per direction"), ("net", "Net")],
-        string="Limit applies to", default="direction", required=True,
-        help="Per direction: underpaid and overpaid corrections are each compared with the limit. "
-             "Net: their difference is.")
+        BASIS_SELECTION, string="Limit applies to", default="direction", required=True, help=BASIS_HELP)
     sa_vat_carry_forward = fields.Selection(
-        [("auto", "From the previous return"), ("manual", "Entered by hand")],
-        string="VAT credit carried forward (box 15)", default="auto", required=True,
-        help="From the previous return: a new return starts with the previous one's net VAT "
-             "claimed (negative box 16). By hand: box 15 starts at zero, e.g. when credits are "
-             "refunded rather than carried forward.")
+        CARRY_SELECTION, string="VAT credit carried forward (box 15)", default="auto", required=True,
+        help=CARRY_HELP)
     sa_vat_negative_style = fields.Selection(
-        [("minus", "-1,200.00"), ("parentheses", "(1,200.00)")],
-        string="Negative amounts", default="minus", required=True,
-        help="How negative amounts are written in the PDF and the Excel file of the return.")
+        NEGATIVE_SELECTION, string="Negative amounts", default="minus", required=True, help=NEGATIVE_HELP)
     sa_vat_check_level_ids = fields.One2many(
         "sa.vat.return.check.level", "company_id", string="Check levels")
+
+    @api.constrains("sa_vat_correction_limit")
+    def _check_sa_vat_correction_limit(self):
+        if any(company.sa_vat_correction_limit < 0 for company in self):
+            raise ValidationError(_("The correction limit cannot be negative. Zero means no limit."))
 
     def write(self, vals):
         """Only the settings group changes the return's settings; every change is logged."""
@@ -89,7 +100,9 @@ class ResCompany(models.Model):
         reason = _("Defaults restored")
         ctx = dict(self.env.context, sa_vat_settings_reason=reason)
         for company in self:
-            company.with_context(ctx).write(dict(COMPANY_DEFAULTS))
+            # sudo: an accounting manager of the settings group may not write the company itself
+            # (checked above; the log still names the user)
+            company.sudo().with_context(ctx).write(dict(COMPANY_DEFAULTS))
             for rec in company.sa_vat_check_level_ids:
                 if rec.level != rec.default_level:
                     rec.with_context(ctx).write({"level": rec.default_level, "reason": reason})
@@ -108,6 +121,8 @@ class SaVatReturnCheckLevel(models.Model):
     default_level = fields.Selection(LEVEL_SELECTION, string="Default", compute="_compute_default_level")
     reason = fields.Char(
         string="Reason", help="Required when a check is made weaker (blocking to warning, or to off).")
+    applies = fields.Boolean(string="Applies", compute="_compute_applies")
+    note = fields.Char(string="Note", compute="_compute_applies")
 
     _sql_constraints = [
         ("company_code_unique", "UNIQUE (company_id, code)", "Each check has one level per company."),
@@ -118,6 +133,16 @@ class SaVatReturnCheckLevel(models.Model):
         order = [code for code, _label in CHECK_SELECTION]
         for rec in self:
             rec.sequence = order.index(rec.code) if rec.code in order else 0
+
+    @api.depends("code")
+    def _compute_applies(self):
+        """The e-invoicing check reads l10n_sa_edi: without it, it never finds anything."""
+        edi = bool(self.env["ir.module.module"].sudo().search_count(
+            [("name", "=", "l10n_sa_edi"), ("state", "=", "installed")]))
+        for rec in self:
+            rec.applies = rec.code != "einvoice" or edi
+            rec.note = False if rec.applies else _(
+                "Does not apply: the e-invoicing module (l10n_sa_edi) is not installed.")
 
     @api.depends("code")
     def _compute_default_level(self):
@@ -214,7 +239,7 @@ class ResCompanyAiSummary(models.Model):
         """Markdown text for an AI assistant (see SaVatReturnAiExport)."""
         self.ensure_one()
         from odoo import release
-        from .res_config_settings import GUIDE_URL
+        from .sa_vat_return_settings import GUIDE_URL
 
         env = self.env
         lang = "ar" if (env.lang or "").startswith("ar") else "en"
