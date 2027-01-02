@@ -1,0 +1,1535 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ia_zakat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__date_due
+msgid "120 days after the end of the zakat year (art. 102)."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "<span>Provision entry</span>"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "A filed zakat return cannot be deleted."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_line.py:0
+msgid "A line added by hand needs its reason (%s)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_line.py:0
+msgid "A line read from the books cannot be deleted."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_line.py:0
+msgid "A line read from the books changes only when the return is computed again. Add a line by hand to correct it, with the reason."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "A provision entry already exists for this return: %s."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_owner.py:0
+msgid "A share is a percentage above 0 and at most 100 (%s)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_owner.py:0
+msgid "A share stays in its list: add a new line instead."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "A zakat return starts as a draft; its buttons compute, review and file it."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "A zakat year is at most one fiscal year; a first year may be longer, but not this long."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__account_ids
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__account_ids
+msgid "Accounts"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__check_account_ids
+msgid "Accounts to confirm"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+msgid "Added by hand"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__adjusted_profit
+msgid "Adjusted net profit"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__adjustment_line_ids
+msgid "Adjustment Line"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__adjustment_total
+msgid "Adjustments"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_line__section__adjustment
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Adjustments to the net profit"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__amount
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+msgid "Amounts in %s"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "An investment is deducted only when it is not a current asset, not held for trading, and its zakat is paid in the Kingdom: by the investee registered with ZATCA, or by the company in this return (art. 42-47). An investment not deducted stays in the base, and the non-current liabilities are apportioned to it (art. 25/2). Open a line to answer its questions."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_investment.py:0
+msgid "An investment stays on its return: add a new line instead."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Another zakat return of %s covers part of these dates."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__capital_treatment
+msgid "Art. 55."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__statutory_ok
+msgid "Art. 56."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+msgid "Article"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__assets_not_deducted
+msgid "Assets not deducted"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__liability_added
+msgid "At most the assets deducted (art. 25/4)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Base"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zakat_base_share
+msgid "Base of the share"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__base_rule
+msgid "Base taken"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__base_calculated
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__base_rule__calculated
+msgid "Calculated base"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__category
+msgid "Category"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Choose the journal, the zakat expense account and the zakat provision account."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__code
+msgid "Code"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__company_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__company_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__company_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Computation"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Compute again"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Compute from the books"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Compute the return first."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__computed_by_id
+msgid "Computed by"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__computed_at
+msgid "Computed on"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Create the provision entry"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.actions.act_window,help:ia_zakat.action_ia_zakat_return
+msgid "Create the zakat return of a year"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__create_uid
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__create_uid
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__create_uid
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__create_date
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__create_date
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__create_date
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__currency_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__currency_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__is_current
+msgid "Current asset"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__current
+msgid "Current asset: never deducted (art. 42/3)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_line__section__current
+msgid "Current assets deducted"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Current assets deducted (art. 25/3): spare parts not for sale"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Current items (art. 25/3)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__cl_added
+msgid "Current liabilities added"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__current_line_ids
+msgid "Current Line"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__deduct_investment_property
+msgid "Deduct investment properties"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__deducted
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__deducted
+msgid "Deducted"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Deducting %(names)s needs the certificate of a licensed accountant in the Kingdom with its zakat (art. 44/3): enter the zakat of the certificate."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__deduction_line_ids
+msgid "Deduction Line"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Delete"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__deposit
+msgid "Deposits and murabahas"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__name
+msgid "Description"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__display_name
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__display_name
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__display_name
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__state__draft
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+msgid "Draft: not reviewed yet."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__date_due
+msgid "Due Date"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.res_config_settings_view_form
+msgid "Edit the shares"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__date_to
+msgid "End of the zakat year"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Enter the number the ZATCA portal gave the return."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__saudi
+msgid "Entity in the Kingdom"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__kind
+msgid "Entity in the Kingdom: a company or entity registered with ZATCA that pays its own zakat (art. 43). Financing fund: a direct or indirect financing fund licensed by the Capital Market Authority (art. 45/2). Entity outside the Kingdom: a company resident abroad, GCC countries included (art. 44). Investment fund: any other investment fund (art. 77). Entity not subject to zakat: an entity in the Kingdom that is not registered or not subject (art. 47)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__not_subject
+msgid "Entity not subject to zakat"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__foreign
+msgid "Entity outside the Kingdom"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__equity_total
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_line__section__equity
+msgid "Equity and its equivalents"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Equity and its equivalents (art. 23/1, 24, 30)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__base_maximum
+msgid "Equity and its equivalents plus the adjustments (art. 28)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__equity_line_ids
+msgid "Equity Line"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__ncl_excluded
+msgid "Excluded for assets not deducted"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__state__filed
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_search
+msgid "Filed"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Filed return reset to draft to prepare an amendment."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__filed_date
+msgid "Filing date"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__financing_fund
+msgid "Financing fund"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__investee_base
+msgid "From the certificate of the licensed accountant, both limits applied."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__gov_sukuk
+msgid "Government sukuk and bonds"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Government sukuk are not deducted: the state bears their zakat, which the company claims back by refund (ministerial decision 2218)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__trading
+msgid "Held for trading"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__trading
+msgid "Held for trading when the company trades in investments, a manager buys and sells for it, it is classified as current, listed shares were sold and bought within the year in the same portfolio, the company decided to sell it within a year, or the statements do not show it held more than a year (art. 42/3)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__trading
+msgid "Held for trading: not deducted (art. 42)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__hijri_year
+msgid "Hijri year"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__id
+msgid "ID"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__partner_id
+msgid "Investee"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__name
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Investment"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__fund
+msgid "Investment fund"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__deduct_investment_property
+msgid "Investment properties held to earn rent, not for sale, are deducted like fixed assets. Untick when they are held for sale: they then stay in the base."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__investment_ids
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Investments"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__investment_deducted
+msgid "Investments deducted"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__is_manual
+msgid "Is Manual"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__is_pay_kind
+msgid "Is Pay Kind"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__registered
+msgid "Its distinct number or registration certificate is the evidence (art. 43/c)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Journal Items"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__kept_line_ids
+msgid "Kept Line"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__kind
+msgid "Kind"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__write_uid
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__write_uid
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__write_uid
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__write_date
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__write_date
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__write_date
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__liability_added
+msgid "Liabilities added"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__liability_line_ids
+msgid "Liability Line"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Limits"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Mark as filed"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Mark as reviewed"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__base_maximum
+msgid "Maximum limit"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__base_rule__maximum
+msgid "Maximum limit (art. 28)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__base_minimum
+msgid "Minimum limit"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__base_rule__minimum
+msgid "Minimum limit (art. 27)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__investment_deducted
+msgid "Moved from the assets not deducted to the deducted ones (art. 43-47)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__name
+msgid "Name"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__book_profit
+msgid "Net profit per the books"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__never
+msgid "Never deducted (deposits, derivatives, currencies)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__base_rule__none
+msgid "No base (art. 27/3)"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "No earlier return of this company has investments."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "No manual line: partners' loans, spare parts not for sale, advances for fixed assets or disallowed costs are not in the books as such; add them when they exist."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_line__section__deduction
+msgid "Non-current assets deducted"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Non-current assets deducted (art. 26)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_line__section__kept
+msgid "Non-current assets not deducted"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Non-current assets not deducted (art. 25/2)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__liability_total
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_line__section__liability
+msgid "Non-current liabilities"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Non-current liabilities (art. 23/2, 25, 29)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__not_paid
+msgid "Not deducted: its zakat is not paid in this return (art. 44, 47, 77)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__statutory_no
+msgid "Not deducted: not required by law, or earns a return (art. 56)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__not_registered
+msgid "Not deducted: the investee is not registered with ZATCA (art. 43)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__not_capital
+msgid "Not deducted: the issuer does not treat them as capital (art. 55)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__reason__gov_sukuk
+msgid "Not deducted: the state bears their zakat by refund (decision 2218)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Only a draft return can be reviewed."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Only accounting managers can review, file or reset a zakat return."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_line.py:0
+msgid "Only the computation adds lines read from the books; add a line by hand with the reason."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__other
+msgid "Other (derivatives, currencies)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__ownership
+msgid "Ownership (%)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__owner_ids
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Ownership at the end of the year"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__name
+msgid "Partner or shareholder"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:ia_zakat.res_config_settings_view_form
+msgid "Partners and shareholders"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__pay_zakat
+msgid "Pay its zakat in this return"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Print the worksheet"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Provision"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__provision_move_id
+msgid "Provision entry"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__provision_difference
+msgid "Provision to record"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__reason
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__reason
+msgid "Reason"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__registered
+msgid "Registered with ZATCA and subject to zakat"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__statutory_ok
+msgid "Required by law, no return earned"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Reset the return to draft to change it."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_investment.py:0
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Reset the return to draft to change its investments."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_owner.py:0
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Reset the return to draft to change its ownership."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_line.py:0
+msgid "Reset the return to draft to change its worksheet."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Reset the return to draft to compute it again."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Reset to draft"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__return_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__return_id
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__return_id
+msgid "Return"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zatca_reference
+msgid "Return number"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Review the return before marking it as filed."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_return__state__reviewed
+msgid "Reviewed"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__reviewed_by_id
+msgid "Reviewed by"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__zakat_share
+msgid "Saudi and GCC partners and shareholders at the end of the year; 100 when the ownership is empty."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__section
+msgid "Section"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__sequence
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_line__sequence
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_owner__share
+msgid "Share (%)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__cl_added
+msgid "Share of the current liabilities financing current assets deducted (art. 25/3)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__ncl_excluded
+msgid "Share of the non-current liabilities financing non-current assets that stay in the base (art. 25/2)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__income_tax_share
+msgid "Share subject to income tax (%)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zakat_share
+msgid "Share subject to zakat (%)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__rate_percent
+msgid "Shown to four decimals; the zakat uses the exact rate."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__date_from
+msgid "Start of the zakat year"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__state
+msgid "State"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__activity_state
+msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__statutory_deposit
+msgid "Statutory deposit"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_owner__category__income_tax
+msgid "Subject to income tax"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_owner__category__zakat
+msgid "Subject to zakat"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_owner__category
+msgid "Subject to zakat: a Saudi partner or shareholder, or a citizen of a GCC country (treated as Saudi), a government body, and in a company listed on the Saudi market the traded shares of non-Saudi shareholders (art. 3). Subject to income tax: a non-Saudi partner, the non-Saudi founders of a listed company, and a person working in the production of oil and hydrocarbons outside a listed company (art. 6)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields.selection,name:ia_zakat.selection__ia_zakat_investment__kind__sukuk
+msgid "Sukuk and bonds, not government"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Take the company's shares again"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Take the investments of the previous return"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_res_company__ia_zakat_separate_review
+#: model:ir.model.fields,help:ia_zakat.field_res_config_settings__ia_zakat_separate_review
+#: model_terms:ir.ui.view,arch_db:ia_zakat.res_config_settings_view_form
+msgid "The accounting manager who reviews a zakat return must not be the one who computed it."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__account_ids
+msgid "The amount is the balance of these accounts at the end of the year, read again at each computation."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_investment.py:0
+msgid "The amount of an investment and the zakat of its certificate cannot be negative (%s)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__amount
+msgid "The balance at the end of the year (art. 43/b)."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.actions.act_window,help:ia_zakat.action_ia_zakat_return
+msgid "The base is read from the financial statements: equity and its equivalents, non-current liabilities, fixed assets and the adjustments of the profit. Add by hand, with the reason, what the books do not show."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The books already hold the zakat due: no entry is needed."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__hijri_year
+msgid "The books follow a Hijri year: the rate is 2.5%. Otherwise the rate is 2.5% of the actual days of the year divided by 354 (art. 15/2)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The books hold non-current investments or other non-current assets, and no investment is listed: they stay in the base (the safe side). List each investment in the tab Investments to deduct the ones the Regulation allows (art. 43-47)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__pay_zakat
+msgid "The company deducts the investment and pays its share of the zakat of the investee, computed by the Regulation and certified by a licensed accountant in the Kingdom (art. 44/3, 47, 77)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The figures of a zakat return are computed: change its lines, its answers or the books."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "The income tax of this share is computed in its own return, not in this one."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The investments deducted (%(deducted)s) exceed the non-current assets not deducted in the books (%(kept)s): an investment is counted twice, or its account sits in a line already deducted. Correct it before the review."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The investments deducted exceed the non-current assets not deducted in the books: correct the amounts of the tab Investments."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__capital_treatment
+msgid "The issuer treats them as capital"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_line__code
+msgid "The line of the financial statements this amount comes from."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__zatca_reference
+msgid "The number the ZATCA portal gave the filed return."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_investment.py:0
+msgid "The ownership is a percentage from 0 to 100 (%s)."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__owner_ids
+msgid "The partners and shareholders at the end of the zakat year, whatever the shares were during it (art. 13/4). Empty: the company is wholly Saudi."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "The partners and shareholders at the end of the zakat year, whatever the shares were during it (art. 13/4). The zakat is due on the share subject to zakat; the share subject to income tax pays it in its own return. Empty: the company is wholly Saudi."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.res_config_settings_view_form
+msgid "The partners and shareholders of the company and their shares: a zakat return takes them at the end of its year. Leave empty for a wholly Saudi company."
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "The return goes back to draft to be computed and reviewed again. Continue?"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The return must be reviewed by another person than the one who computed it. A company with one accountant can turn this off in the settings."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The shares of the ownership add up to %(total)s%%, not 100%%."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The state, the authors and the book totals of a zakat return are set by its buttons."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The whole company is subject to income tax: no zakat is due (art. 6/1)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The year is shorter than 354 days: zakat is due on a first year of activity, not on the last period before the activity stops (art. 15/3-4). The rate follows the days."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__zakat_base_share
+msgid "The zakat base times the share subject to zakat: the share applies after both limits."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The zakat of the investments is multiplied by the share subject to zakat, like the base. The guides do not state this case: confirm it with your zakat accountant."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__other_choice_total
+msgid "The zakat of the return if this investment were treated the other way: compare before choosing."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_investment__certificate_zakat
+msgid "The zakat of this investment as the certificate states it: the amount filed. When empty, the base of the investee x the ownership x the rate of the return."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__investment_zakat
+msgid "The zakat the company pays for the investments it deducts, added after the limits of the base (art. 44/3, 47, 77). With mixed ownership it follows the share subject to zakat, like the base."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "The zakat year ends before it starts."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "These accounts were placed by their type only; confirm their line in the financial statements mapping: %s"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__income_tax_share
+msgid "This share pays income tax in its own return, not zakat (art. 6/1)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+msgid "This worksheet is not a return: enter its figures in the ZATCA portal yourself. Articles are those of the Implementing Regulation for Zakat Collection (1445H)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_owner_view_list
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_list
+msgid "Total"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__total_assets
+msgid "Total assets"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__current_assets
+msgid "Total current assets"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__current_liabilities
+msgid "Total current liabilities"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__deduction_total
+msgid "Total deductions"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__other_choice_total
+msgid "Total zakat with the other choice"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__warning_html
+msgid "Warning Html"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__base_minimum
+msgid "When the base is below the adjusted net profit: the lower of the assets not deducted plus the adjustments, and the adjusted net profit (art. 27)."
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_investment.py:0
+msgid "Whether an investment is deducted and its zakat follow from its answers: change the answers."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_line__reason
+msgid "Why this amount is added: the article, the document, the account."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__line_ids
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Worksheet"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Worksheet in Excel"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Zakat"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Zakat %(start)s - %(end)s"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Zakat %(year)s"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zakat_base
+msgid "Zakat base"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.module.module,summary:base.module_ia_zakat
+msgid "Zakat base of a Saudi company from its financial statements: worksheet, limits, rate by days, provision"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__investee_base
+msgid "Zakat base of the investee"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zakat_charged
+msgid "Zakat charged in the books"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__zakat_computed
+msgid "Zakat computed"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zakat_amount
+msgid "Zakat due"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__provision_difference
+msgid "Zakat due less the zakat already charged in the books."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__expense_account_id
+msgid "Zakat expense account"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,help:ia_zakat.field_ia_zakat_return__zakat_charged
+msgid "Zakat expense of the year already posted."
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__certificate_zakat
+msgid "Zakat in the certificate"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__zakat_base_amount
+msgid "Zakat of the base"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_investment__zakat_due
+msgid "Zakat of the investment"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__investment_zakat
+msgid "Zakat of the investments"
+msgstr ""
+
+#. module: ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.ia_zakat_return_view_form
+msgid "Zakat paid by the company (art. 44/3)"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model,name:ia_zakat.model_ia_zakat_owner
+msgid "Zakat Partner or Shareholder"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Zakat provision %(name)s"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__payable_account_id
+msgid "Zakat provision account"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_ia_zakat_return__rate_percent
+msgid "Zakat rate (%)"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_return.py:0
+msgid "Zakat return"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model,name:ia_zakat.model_ia_zakat_return
+#: model:ir.module.module,shortdesc:base.module_ia_zakat
+#: model_terms:ir.ui.view,arch_db:ia_zakat.res_config_settings_view_form
+msgid "Zakat Return"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model,name:ia_zakat.model_ia_zakat_investment
+msgid "Zakat Return Investment"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model.fields,field_description:ia_zakat.field_res_company__ia_zakat_separate_review
+#: model:ir.model.fields,field_description:ia_zakat.field_res_config_settings__ia_zakat_separate_review
+msgid "Zakat return reviewed by another person"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.actions.act_window,name:ia_zakat.action_ia_zakat_return
+#: model:ir.ui.menu,name:ia_zakat.menu_ia_zakat_return
+msgid "Zakat Returns"
+msgstr ""
+
+#. module: ia_zakat
+#. odoo-python
+#: code:addons/ia_zakat/models/ia_zakat_worksheet.py:0
+msgid "Zakat worksheet"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.actions.report,name:ia_zakat.action_report_ia_zakat_worksheet
+msgid "Zakat Worksheet"
+msgstr ""
+
+#. module: ia_zakat
+#: model:ir.model,name:ia_zakat.model_ia_zakat_line
+msgid "Zakat Worksheet Line"
+msgstr ""

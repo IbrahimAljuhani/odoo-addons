@@ -14,6 +14,7 @@ the other versions: [main branch](../../tree/main).
 | [ia_accounting](ia_accounting) | Community only: the Accounting app with Odoo's full accounting menus, and the Bookkeeper and Read-only access levels; made for the Saudi market | `19.0.1.0.0` |
 | [ia_financial_statements](ia_financial_statements) | The five financial statements of a small company, with checks before filing, on screen, in PDF and in Excel; made for the Saudi market | `19.0.1.0.0` |
 | [ia_assets](ia_assets) | Fixed assets: straight-line depreciation posted by Odoo, assets from vendor bills, sale and disposal, the depreciation schedule in PDF and Excel; Community only, made for the Saudi market | `19.0.1.0.0` |
+| [ia_zakat](ia_zakat) | The zakat return of a company keeping accounts: the base from the financial statements in the order of the ZATCA return, the limits, the rate by days, mixed ownership, investments, the provision entry, the worksheet in PDF and Excel; made for the Saudi market | `19.0.1.0.0` |
 | [ia_fiscal_year](ia_fiscal_year) | Community only: fiscal years, the year-end closing entry (net income to retained earnings), reopening, and a lock dates screen; made for the Saudi market | `19.0.1.0.1` |
 | [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `19.0.1.2.2` |
 | [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `19.0.1.2.3` |
