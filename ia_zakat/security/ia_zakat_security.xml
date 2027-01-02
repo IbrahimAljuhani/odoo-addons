@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_zakat_return_rule_company" model="ir.rule">
+        <field name="name">Zakat return: multi-company</field>
+        <field name="model_id" ref="model_ia_zakat_return"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_zakat_line_rule_company" model="ir.rule">
+        <field name="name">Zakat worksheet line: multi-company</field>
+        <field name="model_id" ref="model_ia_zakat_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_zakat_investment_rule_company" model="ir.rule">
+        <field name="name">Zakat investment: multi-company</field>
+        <field name="model_id" ref="model_ia_zakat_investment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="ia_zakat_owner_rule_company" model="ir.rule">
+        <field name="name">Zakat ownership: multi-company</field>
+        <field name="model_id" ref="model_ia_zakat_owner"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- an accountant changes the ownership of a return, not the list of the company (accounting managers) -->
+    <record id="ia_zakat_owner_rule_user" model="ir.rule">
+        <field name="name">Zakat ownership: accountants change the ownership of a return</field>
+        <field name="model_id" ref="model_ia_zakat_owner"/>
+        <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+        <field name="domain_force">[('return_id', '!=', False)]</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="ia_zakat_owner_rule_manager" model="ir.rule">
+        <field name="name">Zakat ownership: accounting managers change every list</field>
+        <field name="model_id" ref="model_ia_zakat_owner"/>
+        <field name="groups" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="paperformat_ia_zakat_worksheet" model="report.paperformat">
+        <field name="name">Zakat Worksheet (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ia_zakat_worksheet" model="ir.actions.report">
+        <field name="name">Zakat Worksheet</field>
+        <field name="model">ia.zakat.return</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ia_zakat.report_ia_zakat_worksheet</field>
+        <field name="print_report_name">'%s - %s' % (object.name, object.company_id.name)</field>
+        <field name="paperformat_id" ref="paperformat_ia_zakat_worksheet"/>
+        <field name="binding_model_id" ref="model_ia_zakat_return"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Articles such as "23/1, 24, 30" are left-to-right text: without dir="ltr" an Arabic page reorders the numbers.
+         The worksheet in the order of the return: the lines of each section, the computation step by step with its
+         article, then the ownership and the investments. The figures come from _worksheet_data, as in the Excel. -->
+    <template id="report_ia_zakat_worksheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <t t-set="ws" t-value="doc._worksheet_data()"/>
+                    <t t-set="lab" t-value="ws['labels']"/>
+                    <style>.ia_zk td, .ia_zk th { padding: 2px 4px !important; line-height: 1.35; }</style>
+                    <div class="page ia_zk" style="font-size: 12px;">
+                        <h4 class="mb-0"><t t-out="ws['title']"/>: <t t-out="ws['name']"/></h4>
+                        <p class="mb-1"><t t-out="ws['company']"/> <t t-out="ws['vat']"/></p>
+                        <p class="text-muted mb-1" t-out="lab['currency']"/>
+                        <table class="table table-sm table-borderless mb-2" style="width: auto;">
+                            <t t-foreach="ws['header']" t-as="item">
+                                <tr t-if="item[1]">
+                                    <td class="text-muted" t-out="item[0]"/>
+                                    <td t-out="item[1]"/>
+                                </tr>
+                            </t>
+                        </table>
+                        <p t-if="lab['draft']" class="fw-bold" t-out="lab['draft']"/>
+
+                        <table t-foreach="ws['sections']" t-as="section" class="table table-sm mb-2">
+                            <thead>
+                                <tr>
+                                    <th><t t-out="section['title']"/>
+                                        <span t-if="section['article']" class="text-muted" dir="ltr" style="unicode-bidi: embed;">(<t t-out="section['article']"/>)</span></th>
+                                    <th style="width: 35%;" t-out="lab['reason']"/>
+                                    <th class="text-end" style="width: 18%;" t-out="lab['amount']"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="section['rows']" t-as="row">
+                                    <td t-out="row['name']"/>
+                                    <td class="text-muted" t-out="row['reason']"/>
+                                    <td class="text-end" t-out="row['fmt']"/>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td colspan="2" t-out="lab['total']"/>
+                                    <td class="text-end" t-out="section['total_fmt']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="table table-sm mb-2" style="page-break-inside: avoid;">
+                            <thead>
+                                <tr>
+                                    <th t-out="lab['computation']"/>
+                                    <th class="text-center" style="width: 15%;" t-out="lab['article']"/>
+                                    <th class="text-end" style="width: 18%;" t-out="lab['amount']"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="ws['steps']" t-as="step" t-att-class="'fw-bold' if step['bold'] else None">
+                                    <td t-out="step['label']"/>
+                                    <td class="text-center text-muted"><span dir="ltr" style="unicode-bidi: embed;" t-out="step['article']"/></td>
+                                    <td class="text-end" t-out="step['fmt']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table t-if="ws['owners']" class="table table-sm mb-2" style="page-break-inside: avoid;">
+                            <thead>
+                                <tr>
+                                    <th t-out="lab['owner']"/>
+                                    <th t-out="lab['category']"/>
+                                    <th class="text-end" style="width: 18%;" t-out="lab['share']"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="ws['owners']" t-as="owner">
+                                    <td t-out="owner['name']"/>
+                                    <td t-out="owner['category']"/>
+                                    <td class="text-end" t-out="owner['share_fmt']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table t-if="ws['investments']" class="table table-sm mb-2" style="page-break-inside: avoid;">
+                            <thead>
+                                <tr>
+                                    <th t-out="lab['investment']"/>
+                                    <th t-out="lab['kind']"/>
+                                    <th t-out="lab['investment_reason']"/>
+                                    <th class="text-end" t-out="lab['amount']"/>
+                                    <th class="text-end" t-out="lab['zakat_due']"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="ws['investments']" t-as="inv">
+                                    <td t-out="inv['name']"/>
+                                    <td t-out="inv['kind']"/>
+                                    <td t-out="inv['reason']"/>
+                                    <td class="text-end" t-out="inv['amount_fmt']"/>
+                                    <td class="text-end" t-out="inv['zakat_due_fmt']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="text-muted" style="font-size: 10px;" t-out="lab['portal']"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

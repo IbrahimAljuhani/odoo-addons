@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ia_zakat_return_user,ia.zakat.return user,model_ia_zakat_return,account.group_account_user,1,1,1,0
+access_ia_zakat_return_manager,ia.zakat.return manager,model_ia_zakat_return,account.group_account_manager,1,1,1,1
+access_ia_zakat_return_readonly,ia.zakat.return readonly,model_ia_zakat_return,account.group_account_readonly,1,0,0,0
+access_ia_zakat_line_user,ia.zakat.line user,model_ia_zakat_line,account.group_account_user,1,1,1,1
+access_ia_zakat_line_manager,ia.zakat.line manager,model_ia_zakat_line,account.group_account_manager,1,1,1,1
+access_ia_zakat_line_readonly,ia.zakat.line readonly,model_ia_zakat_line,account.group_account_readonly,1,0,0,0
+access_ia_zakat_owner_user,ia.zakat.owner user,model_ia_zakat_owner,account.group_account_user,1,1,1,1
+access_ia_zakat_owner_manager,ia.zakat.owner manager,model_ia_zakat_owner,account.group_account_manager,1,1,1,1
+access_ia_zakat_owner_readonly,ia.zakat.owner readonly,model_ia_zakat_owner,account.group_account_readonly,1,0,0,0
+access_ia_zakat_investment_user,ia.zakat.investment user,model_ia_zakat_investment,account.group_account_user,1,1,1,1
+access_ia_zakat_investment_manager,ia.zakat.investment manager,model_ia_zakat_investment,account.group_account_manager,1,1,1,1
+access_ia_zakat_investment_readonly,ia.zakat.investment readonly,model_ia_zakat_investment,account.group_account_readonly,1,0,0,0
