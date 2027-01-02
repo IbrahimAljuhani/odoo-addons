@@ -1,5 +1,24 @@
 # Changelog — sa_vat_return (Odoo 17)
 
+## 17.0.1.2.3 — 2027-01-02
+
+### Fixed
+- **Lock taxes of this period:** an accounting manager who is not a Settings administrator got "You are not
+  allowed to modify Company". The button now checks the accounting manager right, then sets the tax lock
+  date as Odoo's own lock date tool does. Other users are refused with a clear message.
+  In Odoo 17 and 18 it also failed for a user without an email address; the note it writes is now a log note, which sends no email.
+- **Settings for accounting managers:** Odoo's Settings page opens only for Settings administrators, so the
+  group *Saudi VAT Return: manage settings* gave an accountant nothing. A new window, *Accounting →
+  Configuration → Saudi VAT Return Settings*, shows the same settings and buttons to every accounting
+  manager; members of the group change them, the others see them read-only. Changes are logged as before.
+- **Negative amounts setting:** the option `-1,200.00` showed as `1,200.00-` on Arabic screens.
+- **Correction limit:** a negative limit is refused; the help says that zero means no limit.
+
+### Changed
+- **Checks before filing:** the e-invoicing check says "Does not apply" and cannot be changed when the
+  e-invoicing module (`l10n_sa_edi`) is not installed.
+- **Return form:** the magnifier is hidden on boxes with no amount and no VAT in the books.
+
 ## 17.0.1.2.2 — 2026-12-26
 
 ### Fixed

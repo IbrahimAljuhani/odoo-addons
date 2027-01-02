@@ -572,3 +572,67 @@ class TestSaVatReturn(AccountTestInvoicingCommon):
         """17.0: a cron runs numbercall times (default 1); ours must not stop after the first day."""
         cron = self.env.ref("sa_vat_return.ir_cron_sa_vat_return_reminders")
         self.assertEqual(cron.numbercall, -1)
+
+    def test_accounting_manager_without_settings_rights(self):
+        """1.2.3: an accounting manager who is not a Settings administrator, with no email address,
+        locks the period and changes the settings from Accounting > Configuration."""
+        company = self.env.company
+        accountant = new_test_user(
+            self.env, login="sa_vat_accountant", company_id=company.id, company_ids=company.ids, email=False,
+            groups="account.group_account_manager,sa_vat_return.group_sa_vat_settings")
+        self.assertFalse(accountant.has_group("base.group_system"))
+        self._move("out_invoice", [(1000, ["sa_sales_tax_15"])], "2026-08-10")
+        ret = self._return("2026-08-01", periodicity="monthly")
+        ret.action_review()
+        ret.action_file()
+        reader = new_test_user(self.env, login="sa_vat_reader", company_id=company.id, company_ids=company.ids,
+                               groups="account.group_account_readonly")
+        with self.assertRaises(AccessError):
+            ret.with_user(reader).action_lock_period()
+        ret.with_user(accountant).action_lock_period()
+        self.assertEqual(company.tax_lock_date, ret.date_to)
+        self.assertTrue(ret.message_ids.filtered(lambda m: "Tax lock date" in str(m.body)))
+
+        # The settings window: same values as the company, saved on it and logged under the user.
+        window = self.env["sa.vat.return.settings"].with_user(accountant).create({})
+        self.assertTrue(window.sa_vat_can_manage)
+        self.assertEqual((window.sa_vat_correction_limit, window.sa_vat_negative_style), (15000, "minus"))
+        window.write({"sa_vat_correction_limit": 5000, "sa_vat_negative_style": "parentheses"})
+        window.action_save()
+        self.assertEqual((company.sa_vat_correction_limit, company.sa_vat_negative_style), (5000, "parentheses"))
+        log = self.env["sa.vat.return.settings.log"].search([("company_id", "=", company.id)], limit=1)
+        self.assertEqual(log.user_id, accountant)
+        window.action_sa_vat_restore_defaults()
+        self.assertEqual(company.sa_vat_correction_limit, 15000)
+        levels = window.action_sa_vat_check_levels()
+        self.assertEqual(levels["res_model"], "sa.vat.return.check.level")
+
+        # Without the settings group: read-only, and saving is refused.
+        manager = new_test_user(self.env, login="sa_vat_plain_manager", company_id=company.id,
+                                company_ids=company.ids, groups="account.group_account_manager")
+        window = self.env["sa.vat.return.settings"].with_user(manager).create({"sa_vat_correction_limit": 1})
+        self.assertFalse(window.sa_vat_can_manage)
+        with self.assertRaises(AccessError):
+            window.action_save()
+        self.assertEqual(company.sa_vat_correction_limit, 15000)
+        # Another company cannot be reached through the window.
+        other = self.env["res.company"].create({"name": "Other SA Co"})
+        with self.assertRaises(AccessError):
+            self.env["sa.vat.return.settings"].with_user(accountant).create({"company_id": other.id})
+
+    def test_settings_fixes_1_2_3(self):
+        company = self.env.company
+        with self.assertRaises(ValidationError):
+            company.sa_vat_correction_limit = -1
+        company.sa_vat_correction_limit = 0  # zero: no limit
+        # The minus stays before the number on right-to-left screens.
+        label = dict(company._fields["sa_vat_negative_style"].selection)["minus"]
+        self.assertTrue(label.startswith("\u200e-1,200.00"))
+        # The e-invoicing check says when it does not apply.
+        company._sa_vat_ensure_check_levels()
+        edi = bool(self.env["ir.module.module"].search_count(
+            [("name", "=", "l10n_sa_edi"), ("state", "=", "installed")]))
+        einvoice = company.sa_vat_check_level_ids.filtered(lambda r: r.code == "einvoice")
+        self.assertEqual((einvoice.applies, bool(einvoice.note)), (edi, not edi))
+        gap = company.sa_vat_check_level_ids.filtered(lambda r: r.code == "gap")
+        self.assertEqual((gap.applies, gap.note), (True, False))
