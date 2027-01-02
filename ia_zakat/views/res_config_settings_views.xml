@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ia_zakat</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']/block[@name='default_taxes_setting_container']" position="after">
+                <block title="Zakat Return" name="ia_zakat_setting_container">
+                    <setting id="ia_zakat_separate_review" company_dependent="1"
+                             help="The accounting manager who reviews a zakat return must not be the one who computed it.">
+                        <field name="ia_zakat_separate_review"/>
+                    </setting>
+                    <setting id="ia_zakat_owners" company_dependent="1" string="Partners and shareholders"
+                             help="The partners and shareholders of the company and their shares: a zakat return takes them at the end of its year. Leave empty for a wholly Saudi company.">
+                        <button name="action_ia_zakat_owners" type="object" string="Edit the shares"
+                                class="btn-link" icon="east"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

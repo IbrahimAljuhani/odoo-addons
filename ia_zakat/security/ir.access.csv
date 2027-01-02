@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_ia_zakat_return_user,ia.zakat.return user,ia.zakat.return,account.group_account_user,cru,
+access_ia_zakat_return_manager,ia.zakat.return manager,ia.zakat.return,account.group_account_manager,crud,
+access_ia_zakat_return_readonly,ia.zakat.return readonly,ia.zakat.return,account.group_account_readonly,r,
+access_ia_zakat_line_user,ia.zakat.line user,ia.zakat.line,account.group_account_user,crud,
+access_ia_zakat_line_manager,ia.zakat.line manager,ia.zakat.line,account.group_account_manager,crud,
+access_ia_zakat_line_readonly,ia.zakat.line readonly,ia.zakat.line,account.group_account_readonly,r,
+ia_zakat_return_rule_company,Zakat return: multi-company,ia.zakat.return,,crud,"[('company_id', 'in', company_ids)]"
+ia_zakat_line_rule_company,Zakat worksheet line: multi-company,ia.zakat.line,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_zakat_owner_user_read,ia.zakat.owner user read,ia.zakat.owner,account.group_account_user,r,
+access_ia_zakat_owner_user_return,ia.zakat.owner user: ownership of a return,ia.zakat.owner,account.group_account_user,cud,"[('return_id', '!=', False)]"
+access_ia_zakat_owner_manager,ia.zakat.owner manager,ia.zakat.owner,account.group_account_manager,crud,
+access_ia_zakat_owner_readonly,ia.zakat.owner readonly,ia.zakat.owner,account.group_account_readonly,r,
+ia_zakat_owner_rule_company,Zakat ownership: multi-company,ia.zakat.owner,,crud,"[('company_id', 'in', company_ids)]"
+access_ia_zakat_investment_user,ia.zakat.investment user,ia.zakat.investment,account.group_account_user,crud,
+access_ia_zakat_investment_manager,ia.zakat.investment manager,ia.zakat.investment,account.group_account_manager,crud,
+access_ia_zakat_investment_readonly,ia.zakat.investment readonly,ia.zakat.investment,account.group_account_readonly,r,
+ia_zakat_investment_rule_company,Zakat investment: multi-company,ia.zakat.investment,,crud,"[('company_id', 'in', company_ids)]"

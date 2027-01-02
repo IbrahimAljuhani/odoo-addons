@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2027 Ibrahim Aljuhani <odoo@ia.sa>
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="ia_zakat_owner_view_list" model="ir.ui.view">
+        <field name="name">ia.zakat.owner.list</field>
+        <field name="model">ia.zakat.owner</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="category"/>
+                <field name="share" width="110px" sum="Total"/>
+                <field name="company_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ia_zakat_return_view_list" model="ir.ui.view">
+        <field name="name">ia.zakat.return.list</field>
+        <field name="model">ia.zakat.return</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <!-- Odoo gives a date column a narrow fixed width: the Arabic headers were cut (18-20) -->
+                <field name="date_from" width="130px"/>
+                <field name="date_to" width="130px"/>
+                <field name="date_due" width="110px"/>
+                <field name="zakat_base" sum="Total"/>
+                <field name="zakat_amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'reviewed'" decoration-success="state == 'filed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ia_zakat_return_view_search" model="ir.ui.view">
+        <field name="name">ia.zakat.return.search</field>
+        <field name="model">ia.zakat.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Filed" name="filed" domain="[('state', '=', 'filed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ia_zakat_return_view_form" model="ir.ui.view">
+        <field name="name">ia.zakat.return.form</field>
+        <field name="model">ia.zakat.return</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Compute from the books" class="btn-primary"
+                            invisible="state != 'draft' or computed_at"/>
+                    <button name="action_compute" type="object" string="Compute again"
+                            invisible="state != 'draft' or not computed_at"/>
+                    <button name="action_review" type="object" string="Mark as reviewed" class="btn-primary"
+                            invisible="state != 'draft' or not computed_at" groups="account.group_account_manager"/>
+                    <button name="action_file" type="object" string="Mark as filed" class="btn-primary"
+                            invisible="state != 'reviewed'" groups="account.group_account_manager"/>
+                    <button name="action_draft" type="object" string="Reset to draft" invisible="state == 'draft'"
+                            groups="account.group_account_manager"
+                            confirm="The return goes back to draft to be computed and reviewed again. Continue?"/>
+                    <button name="action_create_provision" type="object" string="Create the provision entry"
+                            invisible="not computed_at or provision_move_id"/>
+                    <button name="action_print_worksheet" type="object" string="Print the worksheet"
+                            invisible="not computed_at"/>
+                    <button name="action_export_worksheet" type="object" string="Worksheet in Excel"
+                            invisible="not computed_at"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_provision" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="not provision_move_id">
+                            <span>Provision entry</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not warning_html">
+                        <field name="warning_html" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="hijri_year" readonly="state != 'draft'"/>
+                            <field name="date_due"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="zakat_base"/>
+                            <field name="zakat_share" invisible="zakat_share == 100"/>
+                            <field name="rate_percent"/>
+                            <field name="zakat_amount" class="fw-bold"/>
+                            <field name="computed_at"/>
+                            <field name="computed_by_id" widget="many2one_avatar_user" invisible="not computed_by_id"/>
+                            <field name="reviewed_by_id" widget="many2one_avatar_user" invisible="not reviewed_by_id"/>
+                            <field name="zatca_reference" invisible="state == 'draft'" readonly="state == 'filed'"/>
+                            <field name="filed_date" invisible="state != 'filed'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Worksheet" name="worksheet">
+                            <group>
+                                <field name="deduct_investment_property" readonly="state != 'draft'"/>
+                            </group>
+                            <separator string="Equity and its equivalents (art. 23/1, 24, 30)"/>
+                            <field name="equity_line_ids" nolabel="1" readonly="state != 'draft'"
+                                   context="{'default_section': 'equity'}">
+                                <list editable="bottom" delete="0" decoration-muted="not is_manual">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_manual" column_invisible="1"/>
+                                    <field name="name" readonly="not is_manual"/>
+                                    <field name="reason" invisible="not is_manual" required="is_manual"/>
+                                    <field name="amount" readonly="not is_manual" sum="Total" width="160px"/>
+                                    <button name="action_open_entries" type="object" string="Journal Items" icon="fa-list"
+                                            invisible="is_manual"/>
+                                    <button name="action_remove" type="object" title="Delete" icon="fa-trash-o"
+                                            invisible="not is_manual or parent.state != 'draft'"/>
+                                </list>
+                            </field>
+                            <separator string="Non-current liabilities (art. 23/2, 25, 29)"/>
+                            <field name="liability_line_ids" nolabel="1" readonly="state != 'draft'"
+                                   context="{'default_section': 'liability'}">
+                                <list editable="bottom" delete="0" decoration-muted="not is_manual">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_manual" column_invisible="1"/>
+                                    <field name="name" readonly="not is_manual"/>
+                                    <field name="reason" invisible="not is_manual" required="is_manual"/>
+                                    <field name="amount" readonly="not is_manual" sum="Total" width="160px"/>
+                                    <button name="action_open_entries" type="object" string="Journal Items" icon="fa-list"
+                                            invisible="is_manual"/>
+                                    <button name="action_remove" type="object" title="Delete" icon="fa-trash-o"
+                                            invisible="not is_manual or parent.state != 'draft'"/>
+                                </list>
+                            </field>
+                            <separator string="Non-current assets deducted (art. 26)"/>
+                            <field name="deduction_line_ids" nolabel="1" readonly="state != 'draft'"
+                                   context="{'default_section': 'deduction'}">
+                                <list editable="bottom" delete="0" decoration-muted="not is_manual">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_manual" column_invisible="1"/>
+                                    <field name="name" readonly="not is_manual"/>
+                                    <field name="reason" invisible="not is_manual" required="is_manual"/>
+                                    <field name="amount" readonly="not is_manual" sum="Total" width="160px"/>
+                                    <button name="action_open_entries" type="object" string="Journal Items" icon="fa-list"
+                                            invisible="is_manual"/>
+                                    <button name="action_remove" type="object" title="Delete" icon="fa-trash-o"
+                                            invisible="not is_manual or parent.state != 'draft'"/>
+                                </list>
+                            </field>
+                            <separator string="Non-current assets not deducted (art. 25/2)"/>
+                            <field name="kept_line_ids" nolabel="1" readonly="state != 'draft'"
+                                   context="{'default_section': 'kept'}">
+                                <list editable="bottom" delete="0" decoration-muted="not is_manual">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_manual" column_invisible="1"/>
+                                    <field name="name" readonly="not is_manual"/>
+                                    <field name="reason" invisible="not is_manual" required="is_manual"/>
+                                    <field name="amount" readonly="not is_manual" sum="Total" width="160px"/>
+                                    <button name="action_open_entries" type="object" string="Journal Items" icon="fa-list"
+                                            invisible="is_manual"/>
+                                    <button name="action_remove" type="object" title="Delete" icon="fa-trash-o"
+                                            invisible="not is_manual or parent.state != 'draft'"/>
+                                </list>
+                            </field>
+                            <separator string="Current assets deducted (art. 25/3): spare parts not for sale"/>
+                            <field name="current_line_ids" nolabel="1" readonly="state != 'draft'"
+                                   context="{'default_section': 'current'}">
+                                <list editable="bottom">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_manual" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="reason" required="1"/>
+                                    <field name="amount" sum="Total" width="160px"/>
+                                </list>
+                            </field>
+                            <separator string="Adjustments to the net profit"/>
+                            <field name="adjustment_line_ids" nolabel="1" readonly="state != 'draft'"
+                                   context="{'default_section': 'adjustment'}">
+                                <list editable="bottom" delete="0" decoration-muted="not is_manual">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="is_manual" column_invisible="1"/>
+                                    <field name="name" readonly="not is_manual"/>
+                                    <field name="reason" invisible="not is_manual" required="is_manual"/>
+                                    <field name="amount" readonly="not is_manual" sum="Total" width="160px"/>
+                                    <button name="action_open_entries" type="object" string="Journal Items" icon="fa-list"
+                                            invisible="is_manual"/>
+                                    <button name="action_remove" type="object" title="Delete" icon="fa-trash-o"
+                                            invisible="not is_manual or parent.state != 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ownership at the end of the year" name="ownership">
+                            <p class="text-muted">
+                                The partners and shareholders at the end of the zakat year, whatever the shares were during it (art. 13/4). The zakat is due on the share subject to zakat; the share subject to income tax pays it in its own return. Empty: the company is wholly Saudi.
+                            </p>
+                            <field name="owner_ids" readonly="state != 'draft'" context="{'default_company_id': company_id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="partner_id" optional="hide"/>
+                                    <field name="category"/>
+                                    <field name="share" width="110px" sum="Total"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <button name="action_take_company_owners" type="object" string="Take the company's shares again"
+                                    class="btn-secondary" invisible="state != 'draft'"/>
+                        </page>
+                        <page string="Investments" name="investments">
+                            <p class="text-muted">
+                                An investment is deducted only when it is not a current asset, not held for trading, and its zakat is paid in the Kingdom: by the investee registered with ZATCA, or by the company in this return (art. 42-47). An investment not deducted stays in the base, and the non-current liabilities are apportioned to it (art. 25/2). Open a line to answer its questions.
+                            </p>
+                            <field name="investment_ids" readonly="state != 'draft'">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                    <field name="amount" sum="Total" width="120px"/>
+                                    <field name="reason"/>
+                                    <field name="zakat_due" sum="Total" width="110px"/>
+                                    <field name="other_choice_total" optional="show" width="180px"
+                                           invisible="not other_choice_total"/>
+                                </list>
+                                <form string="Investment">
+                                    <group>
+                                        <group>
+                                            <field name="currency_id" invisible="1"/>
+                                            <field name="is_pay_kind" invisible="1"/>
+                                            <field name="name"/>
+                                            <field name="partner_id"/>
+                                            <field name="kind"/>
+                                            <field name="account_ids" widget="many2many_tags"/>
+                                            <field name="amount" readonly="account_ids" force_save="1"/>
+                                        </group>
+                                        <group>
+                                            <field name="is_current"/>
+                                            <field name="trading" invisible="is_current or kind in ('deposit', 'other', 'gov_sukuk', 'statutory_deposit')"/>
+                                            <field name="registered" invisible="kind not in ('saudi', 'financing_fund')"/>
+                                            <field name="capital_treatment" invisible="kind != 'sukuk'"/>
+                                            <field name="statutory_ok" invisible="kind != 'statutory_deposit'"/>
+                                            <field name="pay_zakat" invisible="not is_pay_kind"/>
+                                            <field name="deducted"/>
+                                            <field name="reason"/>
+                                        </group>
+                                    </group>
+                                    <group string="Zakat paid by the company (art. 44/3)" invisible="not is_pay_kind">
+                                        <group>
+                                            <field name="ownership"/>
+                                            <field name="investee_base"/>
+                                            <field name="zakat_computed"/>
+                                        </group>
+                                        <group>
+                                            <field name="certificate_zakat"/>
+                                            <field name="zakat_due" class="fw-bold"/>
+                                            <field name="other_choice_total" invisible="not other_choice_total"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                            <button name="action_take_previous_investments" type="object"
+                                    string="Take the investments of the previous return" class="btn-secondary"
+                                    invisible="state != 'draft'"/>
+                        </page>
+                        <page string="Computation" name="computation">
+                            <group>
+                                <group string="Base">
+                                    <field name="equity_total"/>
+                                    <field name="liability_total"/>
+                                    <field name="ncl_excluded"/>
+                                    <field name="cl_added"/>
+                                    <field name="liability_added"/>
+                                    <field name="deduction_total"/>
+                                    <field name="adjustment_total"/>
+                                    <field name="base_calculated" class="fw-bold"/>
+                                </group>
+                                <group string="Limits">
+                                    <field name="book_profit"/>
+                                    <field name="adjusted_profit"/>
+                                    <field name="total_assets"/>
+                                    <field name="assets_not_deducted"/>
+                                    <field name="base_minimum"/>
+                                    <field name="base_maximum"/>
+                                    <field name="base_rule"/>
+                                    <field name="zakat_base" class="fw-bold"/>
+                                </group>
+                                <group string="Current items (art. 25/3)">
+                                    <field name="current_assets"/>
+                                    <field name="current_liabilities"/>
+                                </group>
+                                <group string="Zakat">
+                                    <field name="zakat_share"/>
+                                    <field name="zakat_base_share"/>
+                                    <field name="income_tax_share" invisible="not income_tax_share"/>
+                                    <div class="text-muted" colspan="2" invisible="not income_tax_share">
+                                        The income tax of this share is computed in its own return, not in this one.
+                                    </div>
+                                    <field name="rate_percent"/>
+                                    <field name="investment_deducted" invisible="not investment_deducted"/>
+                                    <field name="zakat_base_amount" invisible="not investment_zakat"/>
+                                    <field name="investment_zakat" invisible="not investment_zakat"/>
+                                    <field name="zakat_amount" class="fw-bold"/>
+                                    <field name="zakat_charged"/>
+                                    <field name="provision_difference"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Provision" name="provision">
+                            <group>
+                                <field name="journal_id" readonly="provision_move_id"/>
+                                <field name="expense_account_id" readonly="provision_move_id"/>
+                                <field name="payable_account_id" readonly="provision_move_id"/>
+                                <field name="provision_move_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ia_zakat_return" model="ir.actions.act_window">
+        <field name="name">Zakat Returns</field>
+        <field name="res_model">ia.zakat.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the zakat return of a year</p>
+            <p>The base is read from the financial statements: equity and its equivalents, non-current liabilities, fixed assets and the adjustments of the profit. Add by hand, with the reason, what the books do not show.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_ia_zakat_return" action="action_ia_zakat_return"
+              parent="account.account_reports_taxes_and_fiscal_menu" sequence="20"
+              groups="account.group_account_user,account.group_account_manager,account.group_account_readonly"/>
+</odoo>
