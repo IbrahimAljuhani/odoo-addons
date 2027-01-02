@@ -1,8 +1,8 @@
 # Saudi Withholding Tax Return
 
-**ZATCA monthly withholding tax return for Saudi companies: the ZATCA portal form with its 13 payment types and their schedules, Odoo's 8 lines to reconcile, checks, PDF and Excel.**
+**ZATCA monthly withholding tax return for Saudi companies: the ZATCA portal form with its 13 payment types and their schedules, the reconciliation with Odoo's 8 lines, checks, PDF and Excel.**
 
-[العربية](README.ar.md) · Version `17.0.1.1.0` · License LGPL-3
+[العربية](README.ar.md) · Version `17.0.1.1.1` · License LGPL-3
 
 ## Features
 
@@ -10,20 +10,20 @@
 - **A schedule for every type:** the magnifier on a row lists its payments (supplier, country, payment date, amount paid, tax): the schedule the portal asks you to attach.
 - **Counted in the month of payment, as ZATCA asks:** Odoo 17 books the withholding tax on the bill; the return counts each bill in the month it is paid, through the withholding tags of Odoo's Saudi localization. A partly paid bill counts in each month for the part paid in it, and a refunded credit note lowers the return.
 - **The 13 withholding taxes of Odoo 17 are the 13 types of the form**, one tax per type. Odoo's *Paid Services from another branch* is the form's *services paid to a related company*.
-- **Odoo's 8 lines, to reconcile:** the lines of Odoo's own withholding report, in their own tab, with the same monthly total (up to rounding).
+- **Reconciliation with Odoo:** the same payments in the 8 lines of Odoo's own withholding report, in a tab after the payments, with the same monthly total (up to rounding; a check warns when they differ by more). It is not a second return.
 - **Payments annex:** every payment with withholding in the month, with its supplier, the supplier's country, the type of payment, Odoo's line, the bills paid, the amount paid and the tax.
-- **Checks before filing:** suppliers in Saudi Arabia (withholding is for non-residents), suppliers without a country, withholding without a supplier, a rate other than the line's, draft entries, bills with withholding not fully paid, suppliers marked for withholding paid without it, a missing month, and an estimate of ZATCA's late fine (1% of the unpaid tax for every 30 days).
+- **Checks before filing:** suppliers in Saudi Arabia (withholding is for non-residents), suppliers without a country, withholding without a supplier, a rate other than the line's, draft entries, bills with withholding not fully paid, suppliers marked for withholding paid without it, a missing month, a total that differs from Odoo's withholding report, and an estimate of ZATCA's late fine (1% of the unpaid tax for every 30 days).
 - **Withholding type on the supplier:** set the type of payment on a non-resident supplier (Sales & Purchase tab); the return warns about payments to them without withholding. The row of the form comes from the tax of the bill.
 - **Review and file:** Draft, Reviewed, Filed. Filing attaches the PDF to the return, with the ZATCA reference and the SADAD bill number. A filed return cannot be changed or deleted.
 - **Reminders:** once a month ends, its draft return is created, and the responsible person gets a to-do 5 days before the 10th. To change the number of days, activate the developer mode, open Settings > Technical > System Parameters, and create the key `sa_wht_return.reminder_days` with the number (for example `7`).
-- **PDF and Excel:** the PDF has the ZATCA form, the schedule of every type that applies, then Odoo's lines; the Excel working paper has the ZATCA form, the schedules, Odoo's lines, the payments, the journal items of every line and the checks.
+- **PDF and Excel:** the PDF has the ZATCA form and the schedule of every type that applies: the document to keep with the filing. The Excel working paper has the ZATCA form, the schedules, the payments, the reconciliation with Odoo's lines, the journal items of every line and the checks.
 - **Arabic and English**, and multi-company: each company has its own returns.
 
 ## How to use
 
 1. Go to *Accounting > Reporting > Withholding Tax Returns (Saudi Arabia)* and create a return. Choose any day of the month.
 2. Read the checks at the top, then the *ZATCA Form* tab: the magnifier on a row opens its schedule.
-3. In the *Odoo Lines* tab, the magnifier on a line opens the bill items behind it (at their full amount: a partly paid bill counts its paid share).
+3. In the *Reconciliation with Odoo* tab, the magnifier on a line opens the bill items behind it (at their full amount: a partly paid bill counts its paid share).
 4. *Mark as reviewed*, enter the form on the ZATCA portal row by row and attach the schedules, then *Mark as filed* with the ZATCA reference and the SADAD bill number.
 
 ## Setting up the taxes (Odoo 17)
@@ -71,10 +71,10 @@ It backs up the database first and rolls back if the install fails.
 Accountants and users: send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `sa_wht_return`
-- the module version: `17.0.1.1.0`
+- the module version: `17.0.1.1.1`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `sa_wht_return 17.0.1.1.0 - Odoo 17 Community`
+Example subject: `sa_wht_return 17.0.1.1.1 - Odoo 17 Community`
 
 ## Changelog
 

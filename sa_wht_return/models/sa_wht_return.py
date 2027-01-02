@@ -316,6 +316,13 @@ class SaWhtReturn(models.Model):
         if missing:
             checks.append(_("Payments to suppliers marked for withholding, with no withholding this month: %s.",
                             self._names(missing)))
+        # Each side rounds its own rows (Odoo's lines per part, the form per type): up to a halala per row.
+        rounding = 0.01 * (len(self.portal_ids.filtered("tax")) + len(self.line_ids.filtered("tax")))
+        if abs(self.portal_tax - self.total_tax) > rounding + 0.001:
+            checks.append(_("The ZATCA form's total tax (%(form)s) differs from the total of Odoo's withholding tax "
+                            "report (%(odoo)s). Update the return, then compare the payments with the journal items.",
+                            form=formatLang(self.env, self.portal_tax, currency_obj=self.currency_id),
+                            odoo=formatLang(self.env, self.total_tax, currency_obj=self.currency_id)))
         previous = self._previous_return()
         if previous and previous.date_to + relativedelta(days=1) != self.date_from:
             checks.append(_("No return between %(previous)s and this one.", previous=previous.name))

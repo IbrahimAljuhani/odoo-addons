@@ -1,5 +1,15 @@
 # Changelog — sa_wht_return (Odoo 17)
 
+## 17.0.1.1.1 — 2027-01-02
+
+### Changed
+- **The PDF has only the ZATCA form** and the schedules of the types that apply: it is the document kept with the filing. Odoo's 8 lines left it, because they read as a second return.
+- The *Odoo Lines* tab is now *Reconciliation with Odoo*, after *Payments*, with a line saying it is the same payments grouped as Odoo's withholding tax report, not a second return. In the Excel file its sheet moves after *Payments* with the same note.
+- The store page uses colours that read in light and dark themes.
+
+### Added
+- A check when the ZATCA form's total tax differs from the total of Odoo's withholding tax report (they come from the same entries and must agree; rounding differences of a halala per row are ignored).
+
 ## 17.0.1.1.0 — 2026-12-26
 
 ### Added

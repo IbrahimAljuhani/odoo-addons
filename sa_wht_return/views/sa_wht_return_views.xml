@@ -84,28 +84,6 @@
                                 </group>
                             </group>
                         </page>
-                        <page string="Odoo Lines" name="return">
-                            <p class="text-muted mb-2">The 8 lines of Odoo's withholding tax report, to reconcile with the books.</p>
-                            <field name="line_ids" nolabel="1" readonly="1">
-                                <tree create="0" delete="0">
-                                    <field name="currency_id" column_invisible="1"/>
-                                    <field name="code"/>
-                                    <field name="rate" optional="show"/>
-                                    <field name="gross_base" optional="hide"/>
-                                    <field name="gross_tax" optional="hide"/>
-                                    <field name="base" sum="Total"/>
-                                    <field name="tax" string="Tax" sum="Total"/>
-                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"
-                                            invisible="not base and not tax"/>
-                                </tree>
-                            </field>
-                            <group>
-                                <group>
-                                    <field name="total_base"/>
-                                    <field name="total_tax" class="fw-bold"/>
-                                </group>
-                            </group>
-                        </page>
                         <page string="Payments" name="payments">
                             <p class="text-muted mb-2">Every payment to a supplier with withholding in this month, as ZATCA asks for it: supplier, country, type of payment, amount paid and tax.</p>
                             <field name="item_ids" readonly="1">
@@ -125,6 +103,28 @@
                                     <button name="action_open_move" type="object" icon="fa-search" title="Journal entry"/>
                                 </tree>
                             </field>
+                        </page>
+                        <page string="Reconciliation with Odoo" name="return">
+                            <p class="text-muted mb-2">The same payments in the 8 lines of Odoo's withholding tax report, to reconcile with the books. It is not a second return: its total tax equals the ZATCA form's, and the PDF has only the ZATCA form.</p>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <tree create="0" delete="0">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="code"/>
+                                    <field name="rate" optional="show"/>
+                                    <field name="gross_base" optional="hide"/>
+                                    <field name="gross_tax" optional="hide"/>
+                                    <field name="base" sum="Total"/>
+                                    <field name="tax" string="Tax" sum="Total"/>
+                                    <button name="action_open_items" type="object" icon="fa-search" title="Journal items"
+                                            invisible="not base and not tax"/>
+                                </tree>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="total_base"/>
+                                    <field name="total_tax" class="fw-bold"/>
+                                </group>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>

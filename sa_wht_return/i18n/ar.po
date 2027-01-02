@@ -70,7 +70,6 @@ msgstr "8. أتعاب الإدارة"
 #. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
 msgid "9. Total"
 msgstr "9. الإجمالي"
 
@@ -618,14 +617,6 @@ msgstr "بند Odoo"
 
 #. module: sa_wht_return
 #. odoo-python
-#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.report_sa_wht_return
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
-msgid "Odoo Lines"
-msgstr "بنود Odoo"
-
-#. module: sa_wht_return
-#. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "Only a draft withholding tax return can be updated from the books."
 msgstr "لا يحدث من الدفاتر إلا إقرار في حالة مسودة."
@@ -681,6 +672,13 @@ msgid "Receives the reminder to file the return before its due date."
 msgstr "يتلقى التذكير بتقديم الإقرار قبل تاريخ استحقاقه."
 
 #. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "Reconciliation with Odoo"
+msgstr "المطابقة مع Odoo"
+
+#. module: sa_wht_return
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__res_partner__sa_wht_type__rent
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_item__portal_type__rent
 #: model:ir.model.fields.selection,name:sa_wht_return.selection__sa_wht_return_portal__portal_type__rent
@@ -732,6 +730,7 @@ msgstr "رقم فاتورة سداد:"
 
 #. module: sa_wht_return
 #: model:ir.model,name:sa_wht_return.model_sa_wht_return
+#: model:ir.module.module,shortdesc:base.module_sa_wht_return
 msgid "Saudi Withholding Tax Return"
 msgstr "إقرار ضريبة الاستقطاع (السعودية)"
 
@@ -868,11 +867,6 @@ msgid "The 10th of the month following the month of the return: filing and payme
 msgstr "اليوم العاشر من الشهر التالي لشهر الإقرار: للتقديم والسداد."
 
 #. module: sa_wht_return
-#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
-msgid "The 8 lines of Odoo's withholding tax report, to reconcile with the books."
-msgstr "بنود تقرير ضريبة الاستقطاع الثمانية في Odoo، للمطابقة مع الدفاتر."
-
-#. module: sa_wht_return
 #. odoo-python
 #: code:addons/sa_wht_return/models/sa_wht_return.py:0
 msgid "The due date has passed. ZATCA charges 1%% of the unpaid tax for every 30 days of delay: about %s so far."
@@ -898,6 +892,23 @@ msgstr "صف نموذج الهيئة الذي فيه هذه الدفعة."
 #: model:ir.model.fields,help:sa_wht_return.field_sa_wht_return__sadad_number
 msgid "The SADAD bill ZATCA issues once the return is filed, to pay the tax."
 msgstr "فاتورة سداد التي تصدرها الهيئة بعد تقديم الإقرار، لدفع الضريبة."
+
+#. module: sa_wht_return
+#: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
+msgid "The same payments in the 8 lines of Odoo's withholding tax report, to reconcile with the books. It is not a second return: its total tax equals the ZATCA form's, and the PDF has only the ZATCA form."
+msgstr "الدفعات نفسها في بنود تقرير ضريبة الاستقطاع الثمانية في Odoo، للمطابقة مع الدفاتر. وهي ليست إقرارا ثانيا: إجمالي ضريبتها يساوي إجمالي نموذج الهيئة، وملف PDF فيه نموذج الهيئة فقط."
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return_xlsx.py:0
+msgid "The same payments in the 8 lines of Odoo's withholding tax report, to reconcile with the books: not a second return."
+msgstr "الدفعات نفسها في بنود تقرير ضريبة الاستقطاع الثمانية في Odoo، للمطابقة مع الدفاتر: ليست إقرارا ثانيا."
+
+#. module: sa_wht_return
+#. odoo-python
+#: code:addons/sa_wht_return/models/sa_wht_return.py:0
+msgid "The ZATCA form's total tax (%(form)s) differs from the total of Odoo's withholding tax report (%(odoo)s). Update the return, then compare the payments with the journal items."
+msgstr "إجمالي ضريبة نموذج الهيئة (%(form)s) يختلف عن إجمالي تقرير ضريبة الاستقطاع في Odoo (%(odoo)s). حدّث الإقرار، ثم قارن الدفعات بعناصر اليومية."
 
 #. module: sa_wht_return
 #. odoo-python
@@ -1040,6 +1051,11 @@ msgstr "استقطاع بلا مورد في %s. تطلب الهيئة المور
 #: model_terms:ir.ui.view,arch_db:sa_wht_return.sa_wht_return_view_form
 msgid "ZATCA Form"
 msgstr "نموذج الهيئة"
+
+#. module: sa_wht_return
+#: model:ir.module.module,summary:base.module_sa_wht_return
+msgid "ZATCA monthly withholding tax return for Saudi companies: the portal form with its 13 payment types, schedules, checks, PDF and Excel"
+msgstr "إقرار ضريبة الاستقطاع الشهري للشركات السعودية لهيئة الزكاة والضريبة والجمارك: نموذج البوابة بأنواع الدفعات الـ13، والجداول، والفحوص، وPDF وExcel"
 
 #. module: sa_wht_return
 #: model:ir.model.fields,field_description:sa_wht_return.field_sa_wht_return__zatca_reference

@@ -118,28 +118,7 @@ class SaWhtReturn(models.Model):
             ws.write_number(row, 6, sum(schedule.mapped("tax")), f["total"])
             row += 2
 
-        # ---- 3. Odoo's lines
-        ws = sheet(_("Odoo Lines"), [60, 22, 16, 16, 16, 16, 16, 16])
-        ws.write(0, 0, self.name, f["title"])
-        ws.write(1, 0, _("Company"), f["label"])
-        ws.write(1, 1, self.company_id.name)
-        ws.write(2, 0, _("Due Date"), f["label"])
-        ws.write_datetime(2, 1, self._xlsx_dt(self.date_due), book.add_format({"num_format": "yyyy-mm-dd"}))
-        fields_ = ["code", "rate", "gross_base", "gross_tax", "deducted_base", "deducted_tax", "base", "tax"]
-        header(ws, 4, [line_str[x]["string"] for x in fields_])
-        row = 5
-        for line in self.line_ids:
-            ws.write(row, 0, codes.get(line.code, line.code), f["wrap"])
-            ws.write_number(row, 1, line.rate, f["text"])
-            for col, fname in enumerate(fields_[2:], start=2):
-                ws.write_number(row, col, line[fname], f["money"])
-            row += 1
-        ws.write(row, 0, _("9. Total"), f["total_text"])
-        ws.write(row, 1, "", f["total_text"])
-        for col, fname in enumerate(fields_[2:], start=2):
-            ws.write_number(row, col, sum(self.line_ids.mapped(fname)), f["total"])
-
-        # ---- 4. Payments
+        # ---- 3. Payments
         ws = sheet(_("Payments"), [12, 34, 16, 44, 50, 26, 8, 30, 22, 16, 16])
         cols = ["date", "partner_id", "country_id", "portal_type", "code", "kind", "rate", "documents", "move_id",
                 "base", "tax"]
@@ -163,6 +142,29 @@ class SaWhtReturn(models.Model):
             ws.write(row, col, "", f["total_text"])
         ws.write_number(row, 9, sum(self.item_ids.mapped("base")), f["total"])
         ws.write_number(row, 10, sum(self.item_ids.mapped("tax")), f["total"])
+
+        # ---- 4. Odoo's lines, to reconcile with the books (not a second return)
+        ws = sheet(_("Reconciliation with Odoo"), [60, 22, 16, 16, 16, 16, 16, 16])
+        ws.write(0, 0, self.name, f["title"])
+        ws.write(1, 0, _("Company"), f["label"])
+        ws.write(1, 1, self.company_id.name)
+        ws.write(2, 0, _("Due Date"), f["label"])
+        ws.write_datetime(2, 1, self._xlsx_dt(self.date_due), book.add_format({"num_format": "yyyy-mm-dd"}))
+        ws.write(3, 0, _("The same payments in the 8 lines of Odoo's withholding tax report, to reconcile "
+                         "with the books: not a second return."))
+        fields_ = ["code", "rate", "gross_base", "gross_tax", "deducted_base", "deducted_tax", "base", "tax"]
+        header(ws, 4, [line_str[x]["string"] for x in fields_])
+        row = 5
+        for line in self.line_ids:
+            ws.write(row, 0, codes.get(line.code, line.code), f["wrap"])
+            ws.write_number(row, 1, line.rate, f["text"])
+            for col, fname in enumerate(fields_[2:], start=2):
+                ws.write_number(row, col, line[fname], f["money"])
+            row += 1
+        ws.write(row, 0, _("9. Total"), f["total_text"])
+        ws.write(row, 1, "", f["total_text"])
+        for col, fname in enumerate(fields_[2:], start=2):
+            ws.write_number(row, col, sum(self.line_ids.mapped(fname)), f["total"])
 
         # ---- 5. Journal items behind the lines
         ws = sheet(_("Journal items"), [12, 22, 34, 30, 50, 12, 16])
