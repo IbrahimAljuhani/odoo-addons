@@ -3,7 +3,7 @@
 {
     "name": "Saudi Withholding Tax Return",
     "summary": "ZATCA monthly withholding tax return for Saudi companies: the portal form with its 13 payment types, schedules, checks, PDF and Excel",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "category": "Accounting/Localizations",
     "author": "Ibrahim Aljuhani",
     "maintainer": "Ibrahim Aljuhani",
