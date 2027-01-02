@@ -2,7 +2,7 @@
 
 **ZATCA VAT return for Saudi companies: the official form, corrections, checks, PDF and Excel.**
 
-[العربية](README.ar.md) · Version `20.0.1.2.2` · License LGPL-3
+[العربية](README.ar.md) · Version `20.0.1.2.3` · License LGPL-3
 
 ## Features
 
@@ -31,11 +31,11 @@
 - **A clear workflow:** Draft → Reviewed → Filed.
   - **Filing** attaches the PDF to the return.
   - **A filed return** cannot be changed, reset or deleted.
-  - **Lock taxes of this period:** a button that sets the tax lock date once the return is filed.
+  - **Lock taxes of this period:** a button that sets the tax lock date once the return is filed (accounting managers only; no Settings rights needed).
 - **PDF in Arabic or English,** ready to keep with your records, with the corrections listed.
 - **Excel working paper:** the return, the journal items of every box, sales and purchase registers, the corrections and the checks, in Arabic (right-to-left) or English.
 - **Reminders:** the responsible person gets an activity 10 days before the due date. When a period ends, the next draft return is created for them, while it can still be filed on time.
-- **Settings per company:** the level of each check, the correction limit, box 15 carried forward automatically or by hand, and negative amounts as `-1,200.00` or `(1,200.00)`.
+- **Settings per company:** the level of each check, the correction limit, box 15 carried forward automatically or by hand, and negative amounts as `-1,200.00` or `(1,200.00)`. A correction limit of zero means no limit.
 - **Multi-company:** each company sees only its own returns. Periods of one company may not overlap.
 
 ## How to use
@@ -53,6 +53,8 @@
 **Settings:** *Settings → Invoicing (or Accounting) → Saudi VAT Return*, shown when the company's fiscal country is Saudi Arabia. *Check levels* opens the list of checks: change the level of any of them. Talk to your accountant before turning a check off.
 
 Only members of the group *Saudi VAT Return / Manage settings* (on the user form) change these settings; making a check weaker needs a reason. *Change log* lists every change; *Restore defaults* puts everything back. *Copy for an AI assistant* gives the settings as text (no amounts or names) to paste into an AI assistant. The [settings guide](https://odoo.ia.sa/en/docs/sa-vat-return-settings/) explains each setting.
+
+Accounting managers who cannot open Odoo's Settings find the same settings and buttons in *Accounting → Configuration → Saudi VAT Return Settings*: members of the group change them there, the others see them read-only.
 
 **Government entities:** add the tag *Government entity (procurement law)* to customers that are government entities contracting under the Government Tenders and Procurement Law.
 
@@ -94,10 +96,10 @@ It backs up the database first and rolls back if the install fails.
 Accountants and users: send any note on this module to odoo@ia.sa. Please include:
 
 - the module name: `sa_vat_return`
-- the module version: `20.0.1.2.2`
+- the module version: `20.0.1.2.3`
 - your Odoo version and edition (Community or Enterprise)
 
-Example subject: `sa_vat_return 20.0.1.2.2 - Odoo 20 Community`
+Example subject: `sa_vat_return 20.0.1.2.3 - Odoo 20 Community`
 
 ## Changelog
 

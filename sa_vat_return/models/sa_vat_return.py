@@ -8,7 +8,7 @@ from dateutil.relativedelta import relativedelta
 from markupsafe import Markup, escape
 
 from odoo import SUPERUSER_ID, _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import date_utils, format_date
 from odoo.tools.misc import formatLang
 
@@ -574,11 +574,16 @@ class SaVatReturn(models.Model):
         self.ensure_one()
         if self.state != "filed":
             raise UserError(_("Only the period of a filed VAT return can be locked."))
+        # Locking is an accounting manager's decision, but only Settings administrators may write
+        # the company: check the group, then write with sudo, as Odoo's own lock date wizard does.
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise AccessError(_("Only accounting managers can lock the taxes of a period."))
         company = self.company_id
         if company.tax_lock_date and company.tax_lock_date >= self.date_to:
             raise UserError(_("Taxes are already locked up to %s.", company.tax_lock_date))
-        company.tax_lock_date = self.date_to
-        self.message_post(body=_("Tax lock date set to %s.", self.date_to))
+        company.sudo().write({"tax_lock_date": self.date_to})
+        # A log note: it sends no email, so it also works for a user without an email address.
+        self._message_log(body=_("Tax lock date set to %s.", self.date_to))
 
     def _fmt_amount(self, value):
         """An amount of the PDF, negative as the company chose: -1,200.00 or (1,200.00)."""

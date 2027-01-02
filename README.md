@@ -16,7 +16,7 @@ the other versions: [main branch](../../tree/main).
 | [ia_assets](ia_assets) | Fixed assets: straight-line depreciation posted by Odoo, assets from vendor bills, sale and disposal, the depreciation schedule in PDF and Excel; Community only, made for the Saudi market | `20.0.1.0.0` |
 | [ia_fiscal_year](ia_fiscal_year) | Community only: fiscal years, the year-end closing entry (net income to retained earnings), reopening, and a lock dates screen; made for the Saudi market | `20.0.1.0.1` |
 | [pos_pager_number](pos_pager_number) | POS: records the guest pager number on the order and prints it large on the receipt | `20.0.1.2.2` |
-| [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `20.0.1.2.2` |
+| [sa_vat_return](sa_vat_return) | Saudi Arabia: the ZATCA VAT return from posted entries: the official form, corrections (box 14), pre-filing checks, PDF and Excel | `20.0.1.2.3` |
 | [sa_wht_return](sa_wht_return) | Saudi Arabia: the ZATCA monthly withholding tax return, counted in the month of payment: the ZATCA form with its 13 types and their schedules, the reconciliation with Odoo's 8 lines, a payments annex, pre-filing checks, PDF and Excel | `20.0.1.1.1` |
 | [web_modern_ui](web_modern_ui) | Community only: full-screen home menu with live search and drag-to-reorder apps, a branded navbar, dark mode, a language switch and one Arabic/Latin font | `20.0.1.1.2` |
 

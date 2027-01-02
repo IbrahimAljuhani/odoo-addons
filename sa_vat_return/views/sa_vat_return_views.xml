@@ -78,7 +78,8 @@
                                     <field name="adjustment_note" optional="show"/>
                                     <field name="vat" string="VAT" invisible="not has_vat"/>
                                     <field name="ledger_vat" optional="hide" invisible="not has_vat"/>
-                                    <button name="action_open_items" type="object" icon="search" title="Journal items"/>
+                                    <button name="action_open_items" type="object" icon="search" title="Journal items"
+                                            invisible="not amount and not ledger_vat"/>
                                 </list>
                             </field>
                             <group class="text-end">
@@ -99,7 +100,8 @@
                                     <field name="adjustment_note" optional="show"/>
                                     <field name="vat" string="VAT" invisible="not has_vat"/>
                                     <field name="ledger_vat" optional="hide" invisible="not has_vat"/>
-                                    <button name="action_open_items" type="object" icon="search" title="Journal items"/>
+                                    <button name="action_open_items" type="object" icon="search" title="Journal items"
+                                            invisible="not amount and not ledger_vat"/>
                                 </list>
                             </field>
                             <group>
